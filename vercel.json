@@ -1,16 +1,132 @@
 {
+  "cleanUrls": true,
+  "trailingSlash": true,
+  "functions": {
+    "api/page.js": {
+      "includeFiles": "{lesson.html,courses.html,404.html,curriculum.js}"
+    },
+    "api/sitemap.js": {
+      "includeFiles": "curriculum.js"
+    }
+  },
+  "redirects": [
+    {
+      "source": "/lesson.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "(?<id>[a-z0-9-]+)"
+        }
+      ],
+      "destination": "/lessons/:id/",
+      "permanent": true
+    },
+    {
+      "source": "/lesson",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "(?<id>[a-z0-9-]+)"
+        }
+      ],
+      "destination": "/lessons/:id/",
+      "permanent": true
+    },
+    {
+      "source": "/lesson.html",
+      "destination": "/courses/",
+      "permanent": true
+    },
+    {
+      "source": "/lesson",
+      "destination": "/courses/",
+      "permanent": true
+    },
+    {
+      "source": "/certificate.html",
+      "destination": "/certificates/",
+      "permanent": true
+    },
+    {
+      "source": "/certificate",
+      "destination": "/certificates/",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    }
+  ],
   "rewrites": [
-    { "source": "/invite=:id", "destination": "/signup.html?invite=:id" },
-    { "source": "/robots.txt", "destination": "/api/robots" }
+    {
+      "source": "/invite=:id",
+      "destination": "/signup.html?invite=:id"
+    },
+    {
+      "source": "/robots.txt",
+      "destination": "/api/robots"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap?type=index"
+    },
+    {
+      "source": "/sitemap-:type.xml",
+      "destination": "/api/sitemap?type=:type"
+    },
+    {
+      "source": "/lessons/:slug/",
+      "destination": "/api/page?kind=lesson&slug=:slug"
+    },
+    {
+      "source": "/courses/:slug/",
+      "destination": "/api/page?kind=course&slug=:slug"
+    },
+    {
+      "source": "/certificates/",
+      "destination": "/certificate.html"
+    },
+    {
+      "source": "/verify/:id/",
+      "destination": "/api/verify?id=:id"
+    }
   ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "X-Frame-Options", "value": "DENY" },
-        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
+      ]
+    },
+    {
+      "source": "/admindecankonnect/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
       ]
     }
   ]

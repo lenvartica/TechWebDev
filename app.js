@@ -88,11 +88,11 @@ function renderHeader() {
   const header = document.querySelector(".app-header");
   if (!header) return;
   const accountLink = session
-    ? `<a class="header-cta" href="account.html">My desk <span aria-hidden="true">↗</span></a>`
-    : `<a class="header-cta" href="login.html">Sign in <span aria-hidden="true">↗</span></a>`;
-  header.innerHTML = `<a class="brand" href="index.html" aria-label="TechsWebDev home"><img class="brand-mark" src="/favicon.svg" alt=""/><span>Techs<span class="brand-light">WebDev</span></span></a><nav class="main-nav" aria-label="Main navigation"><a class="nav-link ${page === "courses" || page === "lesson" ? "is-current" : ""}" href="courses.html">Courses</a><a class="nav-link ${page === "playground" ? "is-current" : ""}" href="playground.html">Playground</a><a class="nav-link ${page === "tutor" ? "is-current" : ""}" href="tutor.html">AI tutor</a><a class="nav-link ${page === "pro" ? "is-current" : ""}" href="pro.html">Pro</a><a class="nav-link ${page === "certificate" ? "is-current" : ""}" href="certificate.html">Certificates</a></nav>${accountLink}`;
+    ? `<a class="header-cta" href="/account/">My desk <span aria-hidden="true">↗</span></a>`
+    : `<a class="header-cta" href="/login/">Sign in <span aria-hidden="true">↗</span></a>`;
+  header.innerHTML = `<a class="brand" href="/" aria-label="TechsWebDev home"><img class="brand-mark" src="/favicon.svg" alt=""/><span>Techs<span class="brand-light">WebDev</span></span></a><nav class="main-nav" aria-label="Main navigation"><a class="nav-link ${page === "courses" || page === "lesson" ? "is-current" : ""}" href="/courses/">Courses</a><a class="nav-link ${page === "playground" ? "is-current" : ""}" href="/playground/">Playground</a><a class="nav-link ${page === "tutor" ? "is-current" : ""}" href="/tutor/">AI tutor</a><a class="nav-link ${page === "pro" ? "is-current" : ""}" href="/pro/">Pro</a><a class="nav-link ${page === "certificate" ? "is-current" : ""}" href="/certificates/">Certificates</a></nav>${accountLink}`;
   const footer = document.querySelector(".app-footer");
-  if (footer) footer.innerHTML = `<div class="footer-identity"><a class="brand footer-brand" href="index.html"><img class="brand-mark" src="/favicon.svg" alt=""/><span>Techs<span class="brand-light">WebDev</span></span></a><span>BUILT IN KENYA BY LENNY MURIUKI / DECAN KONNECT TECHNOLOGIES</span></div><section class="footer-contact" aria-label="Contact and support"><p class="eyebrow">CONTACT / LENNY MURIUKI</p><div class="footer-contact-links"><a href="mailto:lennymuriuki7@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>Email</a><a href="tel:+254758176628"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16.4v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 1.1 3.7 2 2 0 0 1 3.1 1.5h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L7 9.5a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg>Call Lenny</a><a href="https://lenny-decan-konnect.vercel.app/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>Website</a><a href="https://lenny-muriuki.netlify.app/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 9h8M8 13h5M8 17h8"/></svg>Portfolio</a><a href="https://chat.whatsapp.com/GEIVBf7Mx21EBqZn2FOaHF" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.7a8.5 8.5 0 1 1 16.3-3.8Z"/><path d="M8 8.2c.4-.7.8-.6 1.1-.6l.7 1.7-.8 1a7.2 7.2 0 0 0 2.8 2.8l1-.8 1.7.7c0 .3.1.7-.6 1.1-.7.5-1.6.5-2.5.2a9.8 9.8 0 0 1-3.6-2.7c-.9-1.1-1.3-2.2-.8-3.4Z"/></svg>WhatsApp group</a><a class="footer-report" href="mailto:lennymuriuki7@gmail.com?subject=TechsWebDev%20bug%20or%20abnormality"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l1 3 3 1v6l-3 1-1 3H9l-1-3-3-1V7l3-1 1-3Z"/><path d="M12 8v4m0 3h.01"/></svg>Report bugs or abnormalities</a></div></section><nav class="footer-links" aria-label="Site information"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="pro.html">Pro</a></nav><a class="back-top" href="index.html">BACK TO TOP ↑</a>`;
+  if (footer) footer.innerHTML = `<div class="footer-identity"><a class="brand footer-brand" href="/"><img class="brand-mark" src="/favicon.svg" alt=""/><span>Techs<span class="brand-light">WebDev</span></span></a><span>BUILT IN KENYA BY LENNY MURIUKI / DECAN KONNECT TECHNOLOGIES</span></div><section class="footer-contact" aria-label="Contact and support"><p class="eyebrow">CONTACT / LENNY MURIUKI</p><div class="footer-contact-links"><a href="mailto:lennymuriuki7@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>Email</a><a href="tel:+254758176628"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16.4v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 1.1 3.7 2 2 0 0 1 3.1 1.5h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L7 9.5a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg>Call Lenny</a><a href="https://lenny-decan-konnect.vercel.app/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>Website</a><a href="https://lenny-muriuki.netlify.app/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 9h8M8 13h5M8 17h8"/></svg>Portfolio</a><a href="https://chat.whatsapp.com/GEIVBf7Mx21EBqZn2FOaHF" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.7a8.5 8.5 0 1 1 16.3-3.8Z"/><path d="M8 8.2c.4-.7.8-.6 1.1-.6l.7 1.7-.8 1a7.2 7.2 0 0 0 2.8 2.8l1-.8 1.7.7c0 .3.1.7-.6 1.1-.7.5-1.6.5-2.5.2a9.8 9.8 0 0 1-3.6-2.7c-.9-1.1-1.3-2.2-.8-3.4Z"/></svg>WhatsApp group</a><a class="footer-report" href="mailto:lennymuriuki7@gmail.com?subject=TechsWebDev%20bug%20or%20abnormality"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l1 3 3 1v6l-3 1-1 3H9l-1-3-3-1V7l3-1 1-3Z"/><path d="M12 8v4m0 3h.01"/></svg>Report bugs or abnormalities</a></div></section><nav class="footer-links" aria-label="Site information"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/pro/">Pro</a></nav><a class="back-top" href="/">BACK TO TOP ↑</a>`;
 }
 
 function updateFooterContactLabels() {
@@ -142,7 +142,7 @@ async function renderCourses() {
       return `<article class="course-card"><div class="course-card-top"><span class="lesson-tag ${course.color}">${course.label}</span><span class="course-count">${completedCount}/${courseCount(course.slug)} DONE</span></div><h2>${escapeHtml(course.title)}</h2><p>${escapeHtml(course.description)}</p><ol class="course-lesson-links">${displayLessons.map((lesson) => {
         const unlocked = canAccessLesson(lesson, profile);
         const state = progress[lesson.slug]?.completed ? "DONE ✓" : unlocked ? "OPEN ↗" : `LOCKED · ${proLessonIndex(lesson) * 100} PTS`;
-        return `<li><a class="${unlocked ? "" : "is-locked"}" href="lesson.html?id=${encodeURIComponent(lesson.slug)}"><span>${escapeHtml(lesson.title)}</span><span class="course-lesson-state">${state}</span></a></li>`;
+        return `<li><a class="${unlocked ? "" : "is-locked"}" href="/lessons/${encodeURIComponent(lesson.slug)}/"><span>${escapeHtml(lesson.title)}</span><span class="course-lesson-state">${state}</span></a></li>`;
       }).join("")}</ol></article>`;
     }).join("");
     empty.hidden = visibleCourses.length > 0;
@@ -166,9 +166,10 @@ async function renderCourses() {
 async function renderLesson() {
   const root = document.querySelector("#lesson-content");
   if (!root) return;
-  const lesson = lessonFor(new URLSearchParams(location.search).get("id"));
+  const pathMatch = location.pathname.match(/^\/lessons\/([a-z0-9-]+)\/?$/);
+  const lesson = lessonFor(document.body.dataset.lesson || (pathMatch && pathMatch[1]) || new URLSearchParams(location.search).get("id"));
   if (!lesson) {
-    root.innerHTML = `<section class="page-intro"><p class="eyebrow">LESSON NOT FOUND</p><h1>Let's find your next step<span class="hero-period">.</span></h1><p>Choose a course to browse the full learning path.</p><a class="button button-lime" href="courses.html">Browse courses ↗</a></section>`;
+    root.innerHTML = `<section class="page-intro"><p class="eyebrow">LESSON NOT FOUND</p><h1>Let's find your next step<span class="hero-period">.</span></h1><p>Choose a course to browse the full learning path.</p><a class="button button-lime" href="/courses/">Browse courses ↗</a></section>`;
     return;
   }
   const course = courseFor(lesson.courseSlug);
@@ -181,23 +182,23 @@ async function renderLesson() {
     const points = Number(profile?.invite_points || 0);
     const requiredPoints = proLessonIndex(lesson) * 100;
     const permanentLock = getPermanentProLocks()[lesson.slug];
-    const inviteHref = session ? "account.html#invite-rewards" : "signup.html";
-    root.innerHTML = `<section class="pro-gate"><p class="eyebrow">PRO COURSE / INVITE REWARD</p><h1>Unlock this lesson<span class="hero-period">.</span></h1><p>${permanentLock ? "This lesson is locked after completion until Pro access is active again." : `Each confirmed invite earns 100 points. This lesson unlocks at ${requiredPoints} points; your current balance is ${points}.`}</p><a class="button button-lime" href="${inviteHref}">${session ? "Get your invite link" : "Create an account"} <span aria-hidden="true">↗</span></a><a class="text-link" href="courses.html">Back to all courses</a></section>`;
+    const inviteHref = session ? "/account/#invite-rewards" : "/signup/";
+    root.innerHTML = `<section class="pro-gate"><p class="eyebrow">PRO COURSE / INVITE REWARD</p><h1>Unlock this lesson<span class="hero-period">.</span></h1><p>${permanentLock ? "This lesson is locked after completion until Pro access is active again." : `Each confirmed invite earns 100 points. This lesson unlocks at ${requiredPoints} points; your current balance is ${points}.`}</p><a class="button button-lime" href="${inviteHref}">${session ? "Get your invite link" : "Create an account"} <span aria-hidden="true">↗</span></a><a class="text-link" href="/courses/">Back to all courses</a></section>`;
     showToast(permanentLock ? "This pro lesson is locked until Pro is active again." : "Pro lesson locked. Earn more invite points or activate Pro.", "error");
     return;
   }
-  document.title = `${lesson.title} | ${course.title} | TechsWebDev`;
+  document.title = `${lesson.title} | ${course.title} | TECHS WEB DEV SCHOOL`;
   const descriptionMeta = document.querySelector('meta[name="description"]');
   if (descriptionMeta) descriptionMeta.content = `${lesson.description} A web development lesson in ${course.title} at TechsWebDev, Kenya.`;
   const order = lessons.filter((item) => item.courseSlug === lesson.courseSlug);
   const previous = order[order.findIndex((item) => item.slug === lesson.slug) - 1];
   const next = order[order.findIndex((item) => item.slug === lesson.slug) + 1];
-  const videoId = lesson.videoId || "qz0aGYrrlhU";
-  const videoTitle = lesson.videoTitle || "HTML Tutorial for Beginners: HTML Crash Course";
-  const videoChannel = lesson.videoChannel || "Programming with Mosh";
-  const video = `<iframe class="video-frame" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?rel=0" title="${escapeHtml(videoTitle)} by ${escapeHtml(videoChannel)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><p class="video-credit">Reference: <a href="https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}" target="_blank" rel="noopener noreferrer">${escapeHtml(videoTitle)} · ${escapeHtml(videoChannel)}</a></p>`;
-  root.innerHTML = `<a class="back-link" href="courses.html">← All courses</a><section class="lesson-heading"><p class="eyebrow">${escapeHtml(lesson.label)} / ${lesson.duration} MIN / ${escapeHtml(lesson.level)}</p><h1>${escapeHtml(lesson.title)}<span class="hero-period">.</span></h1><p>${escapeHtml(lesson.description)}</p></section><div class="lesson-layout"><article class="lesson-content-column"><section class="lesson-block"><p class="eyebrow">THE IDEA</p><h2>Learn it by trying it.</h2><p>${escapeHtml(lesson.description)} Make a small version first. You can always add polish once the idea works.</p></section><section class="lesson-block task-block"><p class="eyebrow">YOUR BUILD CHALLENGE</p><h2>Give it a go<span class="hero-period">.</span></h2><p>${escapeHtml(lesson.task)}</p><a class="text-link" href="playground.html?lesson=${encodeURIComponent(lesson.slug)}">Open the code playground ↗</a></section><section class="lesson-block quiz-block"><p class="eyebrow">QUICK CHECK / 2 QUESTIONS</p><h2>Check what stuck<span class="hero-period">.</span></h2><form id="lesson-quiz" data-lesson="${escapeHtml(lesson.slug)}">${lesson.quiz.map((question, index) => `<fieldset class="quiz-question"><legend>${index + 1}. ${escapeHtml(question.question)}</legend>${question.options.map((option, optionIndex) => `<label class="quiz-option"><input type="radio" name="answer-${index}" value="${optionIndex}" required/><span>${escapeHtml(option)}</span></label>`).join("")}</fieldset>`).join("")}<button class="button button-lime" type="submit">Check my answers <span aria-hidden="true">↗</span></button><p class="form-status" id="quiz-status" role="status"></p></form></section><nav class="lesson-pagination" aria-label="Course lessons">${previous ? `<a href="lesson.html?id=${encodeURIComponent(previous.slug)}">← ${escapeHtml(previous.title)}</a>` : `<a href="courses.html">← ${escapeHtml(course.title)}</a>`}${next ? `<a href="lesson.html?id=${encodeURIComponent(next.slug)}">Next: ${escapeHtml(next.title)} →</a>` : `<a href="courses.html">Course complete →</a>`}</nav></article><aside class="lesson-aside"><p class="eyebrow">A HELPFUL REFERENCE</p>${video}<div class="lesson-progress-box"><span class="progress-mark">✳</span><p>Pass the check to save progress. You need 70% to complete this lesson.</p></div><a class="pro-inline-link" href="tutor.html">Want a hint? Ask the AI tutor ↗</a></aside></div>`;
-  root.innerHTML = `<a class="back-link" href="courses.html">← All courses</a><section class="lesson-heading"><p class="eyebrow">${escapeHtml(lesson.label)} / ${lesson.duration} MIN / ${escapeHtml(lesson.level)}</p><h1>${escapeHtml(lesson.title)}<span class="hero-period">.</span></h1><p>${escapeHtml(lesson.description)}</p></section><div class="lesson-layout"><article class="lesson-content-column"><section class="lesson-block"><p class="eyebrow">THE IDEA</p><h2>Learn it by trying it.</h2><p>${escapeHtml(lesson.description)} Make a small version first. You can always add polish once the idea works.</p></section><section class="lesson-block task-block"><p class="eyebrow">YOUR BUILD CHALLENGE</p><h2>Give it a go<span class="hero-period">.</span></h2><p>${escapeHtml(lesson.task)}</p><a class="text-link" href="playground.html?lesson=${encodeURIComponent(lesson.slug)}">Open the code playground ↗</a></section><section class="lesson-block quiz-block"><p class="eyebrow">QUICK CHECK / 2 QUESTIONS</p><h2>Check what stuck<span class="hero-period">.</span></h2><form id="lesson-quiz" data-lesson="${escapeHtml(lesson.slug)}">${lesson.quiz.map((question, index) => `<fieldset class="quiz-question"><legend>${index + 1}. ${escapeHtml(question.question)}</legend>${question.options.map((option, optionIndex) => `<label class="quiz-option"><input type="radio" name="answer-${index}" value="${optionIndex}" required/><span>${escapeHtml(option)}</span></label>`).join("")}</fieldset>`).join("")}<button class="button button-lime" type="submit">Check my answers <span aria-hidden="true">↗</span></button><p class="form-status" id="quiz-status" role="status"></p></form></section><nav class="lesson-pagination" aria-label="Course lessons">${previous ? `<a href="lesson.html?id=${encodeURIComponent(previous.slug)}">← ${escapeHtml(previous.title)}</a>` : `<a href="courses.html">← ${escapeHtml(course.title)}</a>`}${next ? `<a href="lesson.html?id=${encodeURIComponent(next.slug)}">Next: ${escapeHtml(next.title)} →</a>` : `<a href="courses.html">Course complete →</a>`}</nav></article><aside class="lesson-aside"><p class="eyebrow">A HELPFUL REFERENCE</p>${video}<div class="lesson-progress-box"><span class="progress-mark">✳</span><p>Pass the check to save progress. You need 70% to complete this lesson.</p></div><a class="pro-inline-link" href="tutor.html">Want a hint? Ask the AI tutor ↗</a></aside></div>`;
+  const videoId = /^[A-Za-z0-9_-]{11}$/.test(lesson.videoId || "") ? lesson.videoId : "";
+  const videoTitle = lesson.videoTitle || "";
+  const videoChannel = lesson.videoChannel || "";
+  const video = videoId ? `<iframe class="video-frame" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?rel=0" title="${escapeHtml(videoTitle)} by ${escapeHtml(videoChannel)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><p class="video-credit">Reference: <a href="https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}" target="_blank" rel="noopener noreferrer">${escapeHtml(videoTitle)} · ${escapeHtml(videoChannel)}</a></p>` : `<p class="video-credit">A lesson-specific video has not been assigned to this lesson yet.</p>`;
+  root.innerHTML = `<a class="back-link" href="/courses/">← All courses</a><section class="lesson-heading"><p class="eyebrow">${escapeHtml(lesson.label)} / ${lesson.duration} MIN / ${escapeHtml(lesson.level)}</p><h1>${escapeHtml(lesson.title)}<span class="hero-period">.</span></h1><p>${escapeHtml(lesson.description)}</p></section><div class="lesson-layout"><article class="lesson-content-column"><section class="lesson-block"><p class="eyebrow">THE IDEA</p><h2>Learn it by trying it.</h2><p>${escapeHtml(lesson.description)} Make a small version first. You can always add polish once the idea works.</p></section><section class="lesson-block task-block"><p class="eyebrow">YOUR BUILD CHALLENGE</p><h2>Give it a go<span class="hero-period">.</span></h2><p>${escapeHtml(lesson.task)}</p><a class="text-link" href="/playground/?lesson=${encodeURIComponent(lesson.slug)}">Open the code playground ↗</a></section><section class="lesson-block quiz-block"><p class="eyebrow">QUICK CHECK / 2 QUESTIONS</p><h2>Check what stuck<span class="hero-period">.</span></h2><form id="lesson-quiz" data-lesson="${escapeHtml(lesson.slug)}">${lesson.quiz.map((question, index) => `<fieldset class="quiz-question"><legend>${index + 1}. ${escapeHtml(question.question)}</legend>${question.options.map((option, optionIndex) => `<label class="quiz-option"><input type="radio" name="answer-${index}" value="${optionIndex}" required/><span>${escapeHtml(option)}</span></label>`).join("")}</fieldset>`).join("")}<button class="button button-lime" type="submit">Check my answers <span aria-hidden="true">↗</span></button><p class="form-status" id="quiz-status" role="status"></p></form></section><nav class="lesson-pagination" aria-label="Course lessons">${previous ? `<a href="/lessons/${encodeURIComponent(previous.slug)}/">← ${escapeHtml(previous.title)}</a>` : `<a href="/courses/">← ${escapeHtml(course.title)}</a>`}${next ? `<a href="/lessons/${encodeURIComponent(next.slug)}/">Next: ${escapeHtml(next.title)} →</a>` : `<a href="/courses/">Course complete →</a>`}</nav></article><aside class="lesson-aside"><p class="eyebrow">A HELPFUL REFERENCE</p>${video}<div class="lesson-progress-box"><span class="progress-mark">✳</span><p>Pass the check to save progress. You need 70% to complete this lesson.</p></div><a class="pro-inline-link" href="/tutor/">Want a hint? Ask the AI tutor ↗</a></aside></div>`;
+  root.innerHTML = `<a class="back-link" href="/courses/">← All courses</a><section class="lesson-heading"><p class="eyebrow">${escapeHtml(lesson.label)} / ${lesson.duration} MIN / ${escapeHtml(lesson.level)}</p><h1>${escapeHtml(lesson.title)}<span class="hero-period">.</span></h1><p>${escapeHtml(lesson.description)}</p></section><div class="lesson-layout"><article class="lesson-content-column"><section class="lesson-block"><p class="eyebrow">THE IDEA</p><h2>Learn it by trying it.</h2><p>${escapeHtml(lesson.description)} Make a small version first. You can always add polish once the idea works.</p></section><section class="lesson-block task-block"><p class="eyebrow">YOUR BUILD CHALLENGE</p><h2>Give it a go<span class="hero-period">.</span></h2><p>${escapeHtml(lesson.task)}</p><a class="text-link" href="/playground/?lesson=${encodeURIComponent(lesson.slug)}">Open the code playground ↗</a></section><section class="lesson-block quiz-block"><p class="eyebrow">QUICK CHECK / 2 QUESTIONS</p><h2>Check what stuck<span class="hero-period">.</span></h2><form id="lesson-quiz" data-lesson="${escapeHtml(lesson.slug)}">${lesson.quiz.map((question, index) => `<fieldset class="quiz-question"><legend>${index + 1}. ${escapeHtml(question.question)}</legend>${question.options.map((option, optionIndex) => `<label class="quiz-option"><input type="radio" name="answer-${index}" value="${optionIndex}" required/><span>${escapeHtml(option)}</span></label>`).join("")}</fieldset>`).join("")}<button class="button button-lime" type="submit">Check my answers <span aria-hidden="true">↗</span></button><p class="form-status" id="quiz-status" role="status"></p></form></section><nav class="lesson-pagination" aria-label="Course lessons">${previous ? `<a href="/lessons/${encodeURIComponent(previous.slug)}/">← ${escapeHtml(previous.title)}</a>` : `<a href="/courses/">← ${escapeHtml(course.title)}</a>`}${next ? `<a href="/lessons/${encodeURIComponent(next.slug)}/">Next: ${escapeHtml(next.title)} →</a>` : `<a href="/courses/">Course complete →</a>`}</nav></article><aside class="lesson-aside"><p class="eyebrow">A HELPFUL REFERENCE</p>${video}<div class="lesson-progress-box"><span class="progress-mark">✳</span><p>Pass the check to save progress. You need 70% to complete this lesson.</p></div><a class="pro-inline-link" href="/tutor/">Want a hint? Ask the AI tutor ↗</a></aside></div>`;
   const teachingBlock = document.createElement("section");
   teachingBlock.className = "lesson-block teaching-block";
   const lessonNotes = typeof course.lessonNotes === "string" ? course.lessonNotes : "";
@@ -316,7 +317,7 @@ async function initAuthForms() {
       if (!db) return setMessage(status, "Google sign-in needs Supabase setup. See the deployment guide.", true);
       googleButton.disabled = true;
       setMessage(status, "Connecting to Google…");
-      const redirectTo = new URL("account.html", location.href);
+      const redirectTo = new URL("/account/", location.href);
       const invitedBy = inviteFromUrl();
       if (invitedBy) redirectTo.searchParams.set("invite", invitedBy);
       const { error } = await db.auth.signInWithOAuth({ provider: "google", options: { redirectTo: redirectTo.href } });
@@ -336,7 +337,7 @@ async function initAuthForms() {
     const invitedBy = inviteFromUrl();
     const userMetadata = { display_name: String(form.get("name")).trim() };
     if (invitedBy) userMetadata.invited_by = invitedBy;
-    const emailRedirectTo = new URL("account.html", location.href);
+    const emailRedirectTo = new URL("/account/", location.href);
     if (invitedBy) emailRedirectTo.searchParams.set("invite", invitedBy);
     const { data, error } = await db.auth.signUp({ email: String(form.get("email")).trim(), password: String(form.get("password")), options: { data: userMetadata, emailRedirectTo: emailRedirectTo.href } });
     if (!error && data.session) {
@@ -355,7 +356,7 @@ async function initAuthForms() {
       const isInvalidCredentials = error.message.toLowerCase().includes("invalid login credentials");
       return setMessage(status, isInvalidCredentials ? "We couldn't sign you in. If you're new here, create an account; otherwise check your password and try again." : error.message, true);
     }
-    location.href = "account.html";
+    location.href = "/account/";
   });
 }
 
@@ -363,7 +364,7 @@ async function renderAccount() {
   const root = document.querySelector("#account-content");
   if (!root) return;
   if (!db || !session) {
-    root.innerHTML = `<section class="account-empty"><p>Sign in to view synced progress. Accounts require Supabase configuration.</p><a class="button button-lime" href="login.html">Sign in ↗</a></section>`;
+    root.innerHTML = `<section class="account-empty"><p>Sign in to view synced progress. Accounts require Supabase configuration.</p><a class="button button-lime" href="/login/">Sign in ↗</a></section>`;
     return;
   }
   document.querySelector("#account-email").textContent = session.user.email;
@@ -383,11 +384,11 @@ async function renderAccount() {
   const inviteLink = `${location.origin}/invite=${session.user.id}`;
   const invitePoints = Number(profile?.invite_points || 0);
   const unlockedProLessons = Math.min(3, Math.floor(invitePoints / 100));
-  root.innerHTML = `<div class="account-welcome"><div><p class="eyebrow">SIGNED IN AS</p><h2>${escapeHtml(name)}</h2><p>${profile?.is_pro ? "PRO MEMBER" : "LEARNER ACCOUNT"}</p></div><button class="small-button" id="sign-out" type="button">Sign out</button></div><div class="account-stats"><div><strong>${done}</strong><span>LESSONS PASSED</span></div><div><strong>${lessons.length ? Math.round(done / lessons.length * 100) : 0}%</strong><span>OVERALL PROGRESS</span></div><div><strong>${(certificates || []).length}</strong><span>CERTIFICATES</span></div></div><div class="account-links"><a href="courses.html">Keep learning <span>↗</span></a><a href="certificate.html">Your certificates <span>↗</span></a><a href="pro.html">${profile?.is_pro ? "Pro access active" : "Explore Pro"} <span>↗</span></a></div><section class="account-danger"><div><h3>Delete account</h3><p>This permanently removes your saved progress, drafts, tutor sessions, and certificates.</p></div><button class="small-button" id="delete-account" type="button">Delete my account</button></section><p class="form-status" id="account-action-status" role="status"></p>`;
+  root.innerHTML = `<div class="account-welcome"><div><p class="eyebrow">SIGNED IN AS</p><h2>${escapeHtml(name)}</h2><p>${profile?.is_pro ? "PRO MEMBER" : "LEARNER ACCOUNT"}</p></div><button class="small-button" id="sign-out" type="button">Sign out</button></div><div class="account-stats"><div><strong>${done}</strong><span>LESSONS PASSED</span></div><div><strong>${lessons.length ? Math.round(done / lessons.length * 100) : 0}%</strong><span>OVERALL PROGRESS</span></div><div><strong>${(certificates || []).length}</strong><span>CERTIFICATES</span></div></div><div class="account-links"><a href="/courses/">Keep learning <span>↗</span></a><a href="/certificates/">Your certificates <span>↗</span></a><a href="/pro/">${profile?.is_pro ? "Pro access active" : "Explore Pro"} <span>↗</span></a></div><section class="account-danger"><div><h3>Delete account</h3><p>This permanently removes your saved progress, drafts, tutor sessions, and certificates.</p></div><button class="small-button" id="delete-account" type="button">Delete my account</button></section><p class="form-status" id="account-action-status" role="status"></p>`;
   root.querySelector(".account-links").insertAdjacentHTML("afterend", `<section class="account-invite" id="invite-rewards"><div><h3>Invite friends, earn Pro access</h3><p>${invitePoints} points · ${Math.floor(invitePoints / 100)} confirmed invites · ${unlockedProLessons} of 3 Pro lessons unlocked</p><p>Earn 100 points for every new account that confirms its email. Each 100 points unlocks another Pro lesson.</p><input class="invite-link" id="invite-link" value="${escapeHtml(inviteLink)}" readonly aria-label="Your personal invite link"/></div><button class="small-button" id="share-invite" type="button">Copy invite link</button></section>`);
   if (location.hash === "#invite-rewards") root.querySelector("#invite-rewards").scrollIntoView({ block: "center" });
   if (referralError) setMessage(document.querySelector("#account-action-status"), `Invite points were not applied: ${referralError}`, true);
-  document.querySelector("#sign-out").addEventListener("click", async () => { await db.auth.signOut(); location.href = "index.html"; });
+  document.querySelector("#sign-out").addEventListener("click", async () => { await db.auth.signOut(); location.href = "/"; });
   document.querySelector("#share-invite").addEventListener("click", async () => {
     const status = document.querySelector("#account-action-status");
     try {
@@ -409,7 +410,7 @@ async function renderAccount() {
       const payload = await result.json();
       if (!result.ok) return setMessage(status, payload.error || "The account could not be deleted.", true);
       await db.auth.signOut();
-      location.href = "index.html";
+      location.href = "/";
     } catch {
       setMessage(status, "The account could not be deleted. Check your connection and try again.", true);
     }
@@ -420,7 +421,7 @@ async function renderCertificates() {
   const root = document.querySelector("#certificate-content");
   if (!root) return;
   if (!db || !session) {
-    root.innerHTML = `<section class="account-empty"><p>Sign in to generate or view your certificates.</p><a class="button button-lime" href="login.html">Sign in ↗</a></section>`;
+    root.innerHTML = `<section class="account-empty"><p>Sign in to generate or view your certificates.</p><a class="button button-lime" href="/login/">Sign in ↗</a></section>`;
     return;
   }
   const [{ data: profile }, { data: certificates }] = await Promise.all([
@@ -428,12 +429,12 @@ async function renderCertificates() {
     db.from("certificates").select("id,course_slug,course_title,issued_at").eq("user_id", session.user.id).order("issued_at", { ascending: false })
   ]);
   if (!profile?.is_pro) {
-    root.innerHTML = `<section class="account-empty"><p class="eyebrow">PRO ACCESS REQUIRED</p><h2>Certificates unlock with Pro.</h2><p>Complete a course and Pro access will let you generate a printable certificate. Checkout is not active yet.</p><a class="button button-lime" href="pro.html">See the Pro plan ↗</a></section>`;
+    root.innerHTML = `<section class="account-empty"><p class="eyebrow">PRO ACCESS REQUIRED</p><h2>Certificates unlock with Pro.</h2><p>Complete a course and Pro access will let you generate a printable certificate. Checkout is not active yet.</p><a class="button button-lime" href="/pro/">See the Pro plan ↗</a></section>`;
     return;
   }
   root.innerHTML = `<div class="certificate-grid">${courses.map((course) => {
     const certificate = (certificates || []).find((item) => item.course_slug === course.slug);
-    return `<article class="certificate-card"><span class="lesson-tag ${course.color}">${course.label}</span><h2>${escapeHtml(course.title)}</h2>${certificate ? `<p>Issued ${new Date(certificate.issued_at).toLocaleDateString()}</p><a class="button button-lime" href="certificate.html?id=${encodeURIComponent(certificate.id)}">View certificate ↗</a>` : `<button class="small-button issue-certificate" data-course="${course.slug}" type="button">Check course & issue</button>`}</article>`;
+    return `<article class="certificate-card"><span class="lesson-tag ${course.color}">${course.label}</span><h2>${escapeHtml(course.title)}</h2>${certificate ? `<p>Issued ${new Date(certificate.issued_at).toLocaleDateString()}</p><a class="button button-lime" href="/certificates/?id=${encodeURIComponent(certificate.id)}">View certificate ↗</a>` : `<button class="small-button issue-certificate" data-course="${course.slug}" type="button">Check course & issue</button>`}</article>`;
   }).join("")}</div><p class="form-status" id="certificate-status" role="status"></p>`;
   root.querySelectorAll(".issue-certificate").forEach((button) => button.addEventListener("click", async () => {
     button.disabled = true;
@@ -692,13 +693,13 @@ function initHome() {
   const oldIds = { "first-page": "html-structure", "make-it-yours": "css-type-color", "prompt-prototype": "vibe-idea-prompt", "page-respond": "js-events", "mini-portfolio": "project-portfolio", "debug-sidekick": "vibe-debug" };
   document.querySelectorAll(".lesson-open[data-lesson]").forEach((button) => {
     const nextSlug = oldIds[button.dataset.lesson];
-    if (nextSlug) button.addEventListener("click", () => { location.href = `lesson.html?id=${encodeURIComponent(nextSlug)}`; });
+    if (nextSlug) button.addEventListener("click", () => { location.href = `/lessons/${encodeURIComponent(nextSlug)}/`; });
   });
   const main = document.querySelector("main");
   if (main && !document.querySelector(".home-path-links")) {
     const section = document.createElement("section");
     section.className = "home-path-links";
-    section.innerHTML = `<p class="eyebrow">YOUR LEARNING DESK</p><h2>Every lesson has a next step<span class="hero-period">.</span></h2><p>Pick up where you are: explore the full beginner-to-professional curriculum, experiment in the code playground, or ask the tutor to help you reason through a challenge.</p><div class="home-path-actions"><a class="button button-lime" href="courses.html">Browse all ${lessons.length} lessons ↗</a><a class="text-link" href="playground.html">Open playground ↗</a><a class="text-link" href="tutor.html">Meet your tutor ↗</a></div><p class="school-byline">A learning project by Lenny Muriuki · Decan Konnect Technologies · Kenya</p>`;
+    section.innerHTML = `<p class="eyebrow">YOUR LEARNING DESK</p><h2>Every lesson has a next step<span class="hero-period">.</span></h2><p>Pick up where you are: explore the full beginner-to-professional curriculum, experiment in the code playground, or ask the tutor to help you reason through a challenge.</p><div class="home-path-actions"><a class="button button-lime" href="/courses/">Browse all ${lessons.length} lessons ↗</a><a class="text-link" href="/playground/">Open playground ↗</a><a class="text-link" href="/tutor/">Meet your tutor ↗</a></div><p class="school-byline">A learning project by Lenny Muriuki · Decan Konnect Technologies · Kenya</p>`;
     main.append(section);
   }
 }
@@ -723,6 +724,8 @@ function syncSeo() {
   const canonical = new URL(location.href);
   canonical.hash = "";
   if (canonical.pathname.endsWith("/index.html")) canonical.pathname = canonical.pathname.slice(0, -"index.html".length);
+  if (!/\.[a-z0-9]+$/i.test(canonical.pathname) && !canonical.pathname.endsWith("/")) canonical.pathname += "/";
+  canonical.search = page === "lesson" ? "" : canonical.search;
   let canonicalLink = document.querySelector('link[rel="canonical"]');
   if (!canonicalLink) {
     canonicalLink = document.createElement("link");
