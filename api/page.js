@@ -1,25 +1,9 @@
 // Server-rendered lesson and course pages so each URL has its own title, description,
 // canonical link, structured data and crawlable text before any JavaScript runs.
-const fs = require("fs");
-const path = require("path");
 const { siteOrigin, loadCatalog, escapeHtml, isSlug } = require("../lib/site");
+const { shell, read } = require("../lib/html");
 
 const VIDEO_ID = /^[A-Za-z0-9_-]{11}$/;
-const read = (name) => fs.readFileSync(path.join(__dirname, "..", name), "utf8");
-
-function shell(templateName, { title, description, canonical, jsonLd, body, bodyAttrs }) {
-  let html = read(templateName);
-  html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(title)}</title>`);
-  html = html.replace(/<meta name="description"[^>]*>/, `<meta name="description" content="${escapeHtml(description)}"/>`);
-  const extra = [
-    `<link rel="canonical" href="${canonical}"/>`,
-    `<meta property="og:type" content="article"/><meta property="og:title" content="${escapeHtml(title)}"/><meta property="og:description" content="${escapeHtml(description)}"/><meta property="og:url" content="${canonical}"/>`,
-    `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, "\\u003c")}</script>`
-  ].join("");
-  html = html.replace("</head>", `${extra}</head>`);
-  if (bodyAttrs) html = html.replace("<body ", `<body ${bodyAttrs} `);
-  return html.replace(/(<main[^>]*>)[\s\S]*?(<\/main>)/, `$1${body}$2`);
-}
 
 function notFound(response) {
   response.setHeader("Content-Type", "text/html; charset=utf-8");

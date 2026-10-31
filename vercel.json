@@ -7,6 +7,9 @@
     },
     "api/sitemap.js": {
       "includeFiles": "curriculum.js"
+    },
+    "api/articles.js": {
+      "includeFiles": "{lesson.html,404.html}"
     }
   },
   "redirects": [
@@ -88,6 +91,14 @@
     {
       "source": "/certificates/",
       "destination": "/certificate.html"
+    },
+    {
+      "source": "/articles/",
+      "destination": "/api/articles?kind=list"
+    },
+    {
+      "source": "/articles/:slug/",
+      "destination": "/api/articles?kind=article&slug=:slug"
     },
     {
       "source": "/verify/:id/",

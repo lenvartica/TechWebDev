@@ -1,10 +1,5 @@
-# Testing report (Phase 1)
-Run: `node tests/run.js` -> **18 passed, 0 failed** (offline, mocked fetch).
-Covers: catalogue integrity; sitemap index/children, lesson URLs match real slugs, no private routes, no fake lastmod; robots; SSR for every lesson (unique title, canonical, JSON-LD) and course; 404 for unknown/malformed slugs; certificate verify input validation, HTML escaping, revoked and not-found paths; vercel.json rewrite targets exist; no `.html` links or relative assets left; Search Console files preserved; no service-role key in frontend.
-## Needs a real deployment (NOT tested here: no network, no Vercel, no Supabase)
-- `cleanUrls` + `trailingSlash` behaviour with `/api/*` rewrites, redirect loops, `/invite=:id`, `has`-query redirects.
-- `includeFiles` bundling `curriculum.js`/HTML templates into functions.
-- Migration execution on the live DB; `verify_certificate` through PostgREST as `anon`.
-- Registration, login, password reset, progress, certificates issuing, tutor, playground sync, Google OAuth redirect URLs (`/account/`).
-- Mobile layout, browser console errors, Core Web Vitals, YouTube playback.
-Do not treat these as passed until checked on a Preview deployment.
+# Testing report
+`node tests/run.js` -> 18 passed. `node tests/admin.test.js` -> 15 passed. All offline with mocked fetch (no Vercel/Supabase/YouTube/network).
+Covered: sitemap/robots/SSR/404/verification (run.js); admin auth (401/403/405), unknown actions, confirm-required destructive actions, YouTube-verified video saving, article validation, Markdown XSS escaping, article SSR + sitemap, migration seed integrity (every served lesson has in-range answer keys, RLS on new tables, no destructive SQL), admin page noindex/unlinked/no credentials.
+## Must be verified on a real Preview deployment (NOT tested)
+Vercel clean-URL/trailing-slash/rewrites/redirects and `includeFiles`; running both migrations; PostgREST calls (`verify_certificate`, `my_dashboard`, RLS behaviour); real oEmbed responses; admin sign-in with a real `is_admin` account; registration/login/reset/OAuth; quiz saving for the 50 lessons; XP/streak triggers; dashboard rendering; mobile layout; console errors; Core Web Vitals.

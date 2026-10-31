@@ -1,15 +1,11 @@
-# What this delivery does and does not cover
-## Delivered in Phase 1 (code, tested offline)
-Clean trailing-slash URLs and 301 redirects; real sitemap index (pages/courses/lessons) generated from the actual catalogue; corrected robots.txt;
-server-rendered lesson and course pages with unique titles, canonicals, Course/LearningResource and breadcrumb JSON-LD, genuine 404s;
-public certificate verification `/verify/DKS-YYYY-NNNNNN/` with revocation; additive migration (certificate numbers, revocation, audit log);
-lesson video guard (no generic fallback video).
-## Not done yet (requires real work, intentionally not faked)
-- **Curriculum**: the catalogue has 5 HTML-only courses (50 lessons). The other ~20 departments need authored lessons. Not generated here to avoid thin/inaccurate content.
-- **Videos**: all 50 lessons currently point to ONE video (`qz0aGYrrlhU`, an HTML crash course). That is unrelated for CSS/forms/advanced lessons and conflicts with the lesson-specific video requirement. Real IDs must be chosen and verified by a person with internet access; none were invented.
-- **Admin centre** `/admindecankonnect/` with server-side role checks, CMS, job/video managers.
-- **Dashboard charts, XP/streaks/achievements**, Monaco playground, execution sandboxes, labs, jobs centre, articles/tutorial CMS, referral hardening, discussion/community.
-- Certificate PDF + QR and showing the verification URL on the certificate page (numbers and verify endpoint exist; the certificate page does not display them yet).
-- README still describes the older 30-lesson/eight-path catalogue; the actual data is 5 courses/50 lessons.
-## Suggested order
-Admin + CMS -> real video mapping -> certificate PDF/QR -> dashboard/XP -> curriculum per department -> playground/labs -> jobs.
+# Status and known limits
+## Implemented (code written, offline-tested)
+Clean trailing-slash URLs + 301s; sitemap index (pages/courses/lessons/articles) from real data; robots.txt; server-rendered lesson, course and article pages (unique titles, canonicals, JSON-LD, genuine 404s);
+public certificate verification with revocation and certificate numbers; **admin control centre** at `/admindecankonnect/` (server-side `is_admin` check on every call: lessons/videos with YouTube oEmbed verification, article CMS, announcements, certificate revoke/restore, student list without emails, audit log);
+**student dashboard** (XP, level, streaks in Africa/Nairobi, 12-week activity calendar, course completion, average score — all from `my_dashboard()`), one-XP-per-lesson anti-farming; quiz options shuffled with keys re-seeded; the 50 served lessons seeded into `lesson_catalog` (they were missing, so quiz saving could not work).
+## NOT implemented (cannot honestly be produced or verified in this environment)
+- **Curriculum for ~20 more departments** (cybersecurity, DevOps, cloud, AI, languages, etc.). The CMS lets you publish articles now, but authoring accurate lessons/labs/exams is content work; none was auto-generated to avoid thin or incorrect material.
+- **Real lesson-specific videos**: every lesson still defaults to one HTML crash course until you assign IDs in the admin Videos tab (each ID is verified against YouTube when saved). No IDs were invented.
+- **Monaco IDE, multi-language execution sandbox, simulated labs, jobs centre, certificate PDF + QR, community/discussions, referral hardening, weekly challenges/leaderboards/badges, support centre, email verification flows beyond Supabase defaults.** These are each substantial features; none are present, and nothing in the UI claims otherwise.
+- **Server-side Pro gating**: `complete_lesson` only gates the legacy `professional-practice` course; the new `html-pro-lab` lessons are gated in the browser only. Add the course slug to that check before relying on Pro enforcement.
+- Question `html-typography-patterns` #2 ("Which element marks a definition?") is ambiguous (<dd> vs <dt>); review it.
