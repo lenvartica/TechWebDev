@@ -56,7 +56,7 @@ const asAdmin = (action, body = {}, token = "good") => call(adm, { headers: toke
   });
   await test("articles sitemap lists published articles with real lastmod", async () => { global.fetch = mockFetch(); const r = await call(require("../api/sitemap"), { method: "GET", query: { type: "articles" } }); assert(r.body.includes("/articles/hello-web/</loc><lastmod>2026-10-20</lastmod>")); });
   await test("migration seeds every served lesson with in-range answer keys and has RLS on new tables", () => {
-    const sql = fs.readFileSync(path.join(__dirname, "../supabase/migrations/20261101_catalog_cms_dashboard.sql"), "utf8"); const { lessons } = loadCatalog();
+    const sql = fs.readFileSync(path.join(__dirname, "../supabase/migrations/20261101_catalog_cms_dashboard.sql"), "utf8") + fs.readFileSync(path.join(__dirname, "../supabase/migrations/20261121_css_js_courses.sql"), "utf8"); const { lessons } = loadCatalog();
     for (const l of lessons) { const m = sql.match(new RegExp("\\(\\$q\\$" + l.slug + "\\$q\\$,array\\[([0-9,]+)\\]\\)")); assert(m, "no key for " + l.slug); const keys = m[1].split(",").map(Number); assert.strictEqual(keys.length, l.quiz.length, l.slug); keys.forEach((k, i) => assert(k >= 0 && k < l.quiz[i].options.length)); }
     ["cms_articles", "announcements", "lesson_video_overrides", "activity_log"].forEach((t) => assert(sql.includes(`alter table public.${t} enable row level security`), t));
     assert(!/\bdrop table\b|\bdelete from\b|\btruncate\b/i.test(sql), "destructive SQL found");

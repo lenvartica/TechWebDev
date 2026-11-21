@@ -185,6 +185,959 @@ const schoolCourses = [
   }
 ];
 
+
+
+// <generated:new-courses> (edit tools/src/new-lessons.js then run: node tools/build.js)
+schoolCourses.push({
+  "slug": "css-essentials",
+  "title": "CSS Essentials",
+  "description": "Style the web: selectors, the box model, flexbox, grid, responsive design, theming and animation, finishing with a styled landing page.",
+  "category": "css",
+  "color": "sky",
+  "label": "CSS",
+  "lessonNotes": "CSS turns structure into design. Start with a clean box model, build layouts with flexbox and grid, make everything responsive with a mobile-first mindset and keep colours in variables so a theme can change in one place.",
+  "example": ".card {\n  display: grid;\n  gap: 1rem;\n  padding: 1.25rem;\n  border-radius: 12px;\n  background: var(--paper, #f3f3ed);\n}\n@media (min-width: 700px) {\n  .card { grid-template-columns: 1fr 2fr; }\n}",
+  "lessons": [
+    {
+      "slug": "css-introduction",
+      "title": "Introduction to CSS",
+      "duration": 18,
+      "level": "BEGINNER",
+      "description": "Connect a stylesheet and style your first elements with rules.",
+      "task": "Link a styles.css file to your page and style the body, headings and links.",
+      "quiz": [
+        {
+          "question": "What does CSS control?",
+          "options": [
+            "What a page means",
+            "How a server stores data",
+            "How a page looks"
+          ]
+        },
+        {
+          "question": "Which element links an external stylesheet?",
+          "options": [
+            "<script href=\"styles.css\">",
+            "<link rel=\"stylesheet\" href=\"styles.css\">",
+            "<style src=\"styles.css\">"
+          ]
+        },
+        {
+          "question": "What ends each CSS declaration?",
+          "options": [
+            "A semicolon",
+            "A comma",
+            "A colon"
+          ]
+        },
+        {
+          "question": "In h1 { color: blue; } what is \"h1\"?",
+          "options": [
+            "The property",
+            "The selector",
+            "The value"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "css-selectors-specificity",
+      "title": "Selectors and specificity",
+      "duration": 22,
+      "level": "BEGINNER",
+      "description": "Target elements with type, class, id, attribute and combinator selectors.",
+      "task": "Style a card list using a class selector, a descendant selector and a :hover state.",
+      "quiz": [
+        {
+          "question": "Which selector targets class \"card\"?",
+          "options": [
+            "#card",
+            "card",
+            ".card"
+          ]
+        },
+        {
+          "question": "Which has the highest specificity?",
+          "options": [
+            "An id selector",
+            "A type selector",
+            "A class selector"
+          ]
+        },
+        {
+          "question": "What does the child combinator \">\" select?",
+          "options": [
+            "Following siblings",
+            "Direct children only",
+            "All descendants"
+          ]
+        },
+        {
+          "question": "Which pseudo-class styles an element under the mouse?",
+          "options": [
+            ":focus-within",
+            ":active-link",
+            ":hover"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "css-box-model",
+      "title": "The box model",
+      "duration": 22,
+      "level": "BEGINNER",
+      "description": "Understand content, padding, border and margin, and size boxes with confidence.",
+      "task": "Build a card with padding, a border and margin, then switch box-sizing and compare.",
+      "quiz": [
+        {
+          "question": "Which layer is outside the border?",
+          "options": [
+            "Content",
+            "Padding",
+            "Margin"
+          ]
+        },
+        {
+          "question": "What does box-sizing: border-box do?",
+          "options": [
+            "Adds extra margin",
+            "Removes the border",
+            "Includes padding and border in the width"
+          ]
+        },
+        {
+          "question": "Which declaration centres a fixed-width block?",
+          "options": [
+            "padding: auto;",
+            "text-align: block;",
+            "margin: 0 auto;"
+          ]
+        },
+        {
+          "question": "Which space sits inside the border?",
+          "options": [
+            "Padding",
+            "Margin",
+            "Outline"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "css-colors-typography",
+      "title": "Colour and typography",
+      "duration": 22,
+      "level": "BEGINNER",
+      "description": "Choose readable colours, web fonts and comfortable text settings.",
+      "task": "Style an article with a readable font size, line height, line length and accessible colours.",
+      "quiz": [
+        {
+          "question": "What is the WCAG contrast target for normal body text?",
+          "options": [
+            "2:1",
+            "4.5:1",
+            "1.2:1"
+          ]
+        },
+        {
+          "question": "Which unit scales with the user's font settings?",
+          "options": [
+            "pt",
+            "rem",
+            "px"
+          ]
+        },
+        {
+          "question": "Which value is a sensible line-height for body text?",
+          "options": [
+            "0.5",
+            "1.5",
+            "5"
+          ]
+        },
+        {
+          "question": "What does max-width: 65ch limit?",
+          "options": [
+            "Font weight",
+            "Line length",
+            "Image height"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "css-flexbox",
+      "title": "Flexbox layout",
+      "duration": 25,
+      "level": "INTERMEDIATE",
+      "description": "Lay out rows and columns with flex containers and items.",
+      "task": "Build a responsive navigation bar and a row of cards with flexbox.",
+      "quiz": [
+        {
+          "question": "Which declaration creates a flex container?",
+          "options": [
+            "display: flex;",
+            "flex: container;",
+            "position: flex;"
+          ]
+        },
+        {
+          "question": "Which property spaces items along the main axis?",
+          "options": [
+            "justify-content",
+            "align-content-main",
+            "text-align"
+          ]
+        },
+        {
+          "question": "What does gap do?",
+          "options": [
+            "Adds space between items",
+            "Removes padding",
+            "Aligns text"
+          ]
+        },
+        {
+          "question": "Which makes items wrap onto new lines?",
+          "options": [
+            "flex-wrap: wrap;",
+            "flex-flow: none;",
+            "wrap: true;"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "css-grid",
+      "title": "CSS Grid layout",
+      "duration": 25,
+      "level": "INTERMEDIATE",
+      "description": "Build two-dimensional layouts with rows, columns and areas.",
+      "task": "Create a responsive card grid that adapts without media queries.",
+      "quiz": [
+        {
+          "question": "Which property defines grid columns?",
+          "options": [
+            "grid-columns-set",
+            "flex-columns",
+            "grid-template-columns"
+          ]
+        },
+        {
+          "question": "What does 1fr mean?",
+          "options": [
+            "One pixel",
+            "One full row",
+            "One share of the free space"
+          ]
+        },
+        {
+          "question": "Which creates a responsive grid without media queries?",
+          "options": [
+            "repeat(auto-fit, minmax(...))",
+            "display: responsive;",
+            "float: grid;"
+          ]
+        },
+        {
+          "question": "Grid is best for which kind of layout?",
+          "options": [
+            "Two-dimensional",
+            "Only a single row",
+            "Only text styling"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "css-responsive-design",
+      "title": "Responsive design",
+      "duration": 25,
+      "level": "INTERMEDIATE",
+      "description": "Make pages work on every screen with fluid layouts and media queries.",
+      "task": "Make a two-column layout collapse to one column on phones.",
+      "quiz": [
+        {
+          "question": "What does mobile-first mean?",
+          "options": [
+            "Desktop styles come first",
+            "Base styles target small screens first",
+            "Only phones are supported"
+          ]
+        },
+        {
+          "question": "Which media query adds styles at 700px and wider?",
+          "options": [
+            "@media (max-width: 700px)",
+            "@media (min-width: 700px)",
+            "@screen 700px"
+          ]
+        },
+        {
+          "question": "Which keeps an image inside its container?",
+          "options": [
+            "width: 1000px;",
+            "max-width: 100%;",
+            "overflow: image;"
+          ]
+        },
+        {
+          "question": "Which tag is needed for responsive pages on phones?",
+          "options": [
+            "The viewport meta tag",
+            "The base tag",
+            "The canvas tag"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "css-variables-theming",
+      "title": "Variables and theming",
+      "duration": 20,
+      "level": "INTERMEDIATE",
+      "description": "Use custom properties to build a theme and a dark mode switch.",
+      "task": "Define a colour palette with variables and add a prefers-color-scheme dark mode.",
+      "quiz": [
+        {
+          "question": "How do you read a variable named --accent?",
+          "options": [
+            "$accent",
+            "var(--accent)",
+            "get(--accent)"
+          ]
+        },
+        {
+          "question": "Where are global variables usually declared?",
+          "options": [
+            "body::global",
+            "html.vars",
+            ":root"
+          ]
+        },
+        {
+          "question": "Which media feature detects a dark theme preference?",
+          "options": [
+            "theme-mode",
+            "dark-mode-only",
+            "prefers-color-scheme"
+          ]
+        },
+        {
+          "question": "Custom property names start with…",
+          "options": [
+            "Two dashes",
+            "A dollar sign",
+            "An at sign"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "css-transitions-animations",
+      "title": "Transitions and animation",
+      "duration": 22,
+      "level": "INTERMEDIATE",
+      "description": "Add smooth motion with transitions, transforms and keyframes, accessibly.",
+      "task": "Animate a button hover and a bouncing element, and respect reduced motion.",
+      "quiz": [
+        {
+          "question": "Which properties are best to animate for performance?",
+          "options": [
+            "margin and padding",
+            "width and height",
+            "transform and opacity"
+          ]
+        },
+        {
+          "question": "What does @keyframes define?",
+          "options": [
+            "The steps of an animation",
+            "A font face",
+            "A media query"
+          ]
+        },
+        {
+          "question": "Which media feature detects a motion preference?",
+          "options": [
+            "animation-mode",
+            "motion-safe-only",
+            "prefers-reduced-motion"
+          ]
+        },
+        {
+          "question": "What does a transition do?",
+          "options": [
+            "Hides an element",
+            "Loads a stylesheet",
+            "Smooths a change between two states"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "css-positioning-layers",
+      "title": "Positioning and layers",
+      "duration": 22,
+      "level": "INTERMEDIATE",
+      "description": "Use position, z-index and sticky headers without breaking layouts.",
+      "task": "Build a sticky header and a badge positioned over the corner of a card.",
+      "quiz": [
+        {
+          "question": "Which position keeps an element at the top while scrolling?",
+          "options": [
+            "sticky",
+            "inline",
+            "static"
+          ]
+        },
+        {
+          "question": "An absolute element is placed against…",
+          "options": [
+            "The nearest positioned ancestor",
+            "The document title",
+            "The previous sibling"
+          ]
+        },
+        {
+          "question": "Which creates the anchor for absolute children?",
+          "options": [
+            "float: left;",
+            "position: relative;",
+            "display: anchor;"
+          ]
+        },
+        {
+          "question": "Which property controls stacking order?",
+          "options": [
+            "z-index",
+            "order-depth",
+            "stack-level"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "css-capstone-landing-page",
+      "title": "Capstone: style a landing page",
+      "duration": 40,
+      "level": "INTERMEDIATE",
+      "description": "Combine layout, type, colour and responsiveness into one polished page.",
+      "task": "Style the HTML landing page you built earlier: hero, feature grid, call to action and footer, mobile-first.",
+      "quiz": [
+        {
+          "question": "Which function gives fluid, bounded font sizes?",
+          "options": [
+            "fixed()",
+            "clamp()",
+            "limit()"
+          ]
+        },
+        {
+          "question": "Which pseudo-class shows a focus ring for keyboard users?",
+          "options": [
+            ":focus-visible",
+            ":tab",
+            ":keyboard-only"
+          ]
+        },
+        {
+          "question": "What is a good smallest width to test?",
+          "options": [
+            "2000px",
+            "50px",
+            "320px"
+          ]
+        },
+        {
+          "question": "Why put colours into variables?",
+          "options": [
+            "To change a theme from one place",
+            "To make files smaller only",
+            "Because CSS requires it"
+          ]
+        }
+      ]
+    }
+  ]
+});
+schoolCourses.push({
+  "slug": "javascript-essentials",
+  "title": "JavaScript Essentials",
+  "description": "Bring pages to life: variables, functions, arrays, the DOM, events, fetch and storage, finishing with a working interactive app.",
+  "category": "javascript",
+  "color": "violet",
+  "label": "JAVASCRIPT",
+  "lessonNotes": "JavaScript adds behaviour. Learn to store data in variables, shape it with arrays and objects, react to events, update the DOM from a single state and fetch information from the network, always handling errors gracefully.",
+  "example": "const todos = [];\nconst add = (text) => todos.push({ text, done: false });\nadd('Learn JavaScript');\nconsole.log(todos.filter((t) => !t.done).length, 'open');",
+  "lessons": [
+    {
+      "slug": "js-introduction-console",
+      "title": "Introduction to JavaScript",
+      "duration": 20,
+      "level": "BEGINNER",
+      "description": "Run your first script and use the browser console.",
+      "task": "Add a script to your page that logs a greeting and changes the page title.",
+      "quiz": [
+        {
+          "question": "Where can you see console.log output?",
+          "options": [
+            "In the CSS file",
+            "In the page title",
+            "The browser developer console"
+          ]
+        },
+        {
+          "question": "Which attribute loads a script after the HTML is parsed?",
+          "options": [
+            "later",
+            "wait",
+            "defer"
+          ]
+        },
+        {
+          "question": "Which tag adds JavaScript to HTML?",
+          "options": [
+            "<script>",
+            "<js>",
+            "<code>"
+          ]
+        },
+        {
+          "question": "Which key opens developer tools in most browsers?",
+          "options": [
+            "F1",
+            "F12",
+            "Esc"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "js-variables-types",
+      "title": "Variables and data types",
+      "duration": 22,
+      "level": "BEGINNER",
+      "description": "Store values with const and let and meet strings, numbers, booleans and more.",
+      "task": "Create variables for your name, age and enrolled status and print them in a sentence.",
+      "quiz": [
+        {
+          "question": "Which keyword declares a variable that cannot be reassigned?",
+          "options": [
+            "const",
+            "var",
+            "let"
+          ]
+        },
+        {
+          "question": "What does \"5\" + 1 produce?",
+          "options": [
+            "\"51\"",
+            "An error",
+            "6"
+          ]
+        },
+        {
+          "question": "What does typeof true return?",
+          "options": [
+            "\"logic\"",
+            "\"boolean\"",
+            "\"bit\""
+          ]
+        },
+        {
+          "question": "Which syntax embeds a variable in a string?",
+          "options": [
+            "\"Hi {name}\"",
+            "'Hi $name'",
+            "`Hi ${name}`"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "js-operators-conditions",
+      "title": "Operators and conditions",
+      "duration": 22,
+      "level": "BEGINNER",
+      "description": "Make decisions with comparisons, logical operators and if statements.",
+      "task": "Write a grade checker that prints a message based on a score.",
+      "quiz": [
+        {
+          "question": "What does 5 === \"5\" evaluate to?",
+          "options": [
+            "true",
+            "false",
+            "undefined"
+          ]
+        },
+        {
+          "question": "Which operator means logical AND?",
+          "options": [
+            "&&",
+            "&",
+            "||"
+          ]
+        },
+        {
+          "question": "Which of these is falsy?",
+          "options": [
+            "0",
+            "\"0\"",
+            "[]"
+          ]
+        },
+        {
+          "question": "Which keyword handles the remaining case?",
+          "options": [
+            "otherwise",
+            "else",
+            "default-if"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "js-functions",
+      "title": "Functions",
+      "duration": 25,
+      "level": "BEGINNER",
+      "description": "Package reusable logic with parameters, return values and arrow functions.",
+      "task": "Write functions that calculate a total with VAT and format a price in KES.",
+      "quiz": [
+        {
+          "question": "What does a function return if there is no return statement?",
+          "options": [
+            "null",
+            "0",
+            "undefined"
+          ]
+        },
+        {
+          "question": "Which is an arrow function?",
+          "options": [
+            "const add = (a, b) => a + b;",
+            "add(a, b) -> a + b",
+            "function => add(a, b)"
+          ]
+        },
+        {
+          "question": "What is a parameter?",
+          "options": [
+            "A named input of a function",
+            "A CSS property",
+            "A file name"
+          ]
+        },
+        {
+          "question": "How do you give a parameter a default?",
+          "options": [
+            "default rate 0.16",
+            "rate = 0.16",
+            "rate: 0.16"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "js-arrays-objects",
+      "title": "Arrays and objects",
+      "duration": 25,
+      "level": "BEGINNER",
+      "description": "Organise data with lists and key-value records.",
+      "task": "Model three students as objects in an array and print each name and score.",
+      "quiz": [
+        {
+          "question": "What is the index of the first array item?",
+          "options": [
+            "1",
+            "0",
+            "-1"
+          ]
+        },
+        {
+          "question": "Which adds an item to the end of an array?",
+          "options": [
+            "add.end()",
+            "append-last()",
+            "push()"
+          ]
+        },
+        {
+          "question": "How do you read the name property of student?",
+          "options": [
+            "student->name",
+            "student(name)",
+            "student.name"
+          ]
+        },
+        {
+          "question": "Which structure fits \"name and score\" for one person?",
+          "options": [
+            "A comment",
+            "An object",
+            "A boolean"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "js-loops-array-methods",
+      "title": "Loops and array methods",
+      "duration": 25,
+      "level": "INTERMEDIATE",
+      "description": "Process lists with for...of, map, filter and reduce.",
+      "task": "From a list of prices, find those over 500, apply a discount and compute the total.",
+      "quiz": [
+        {
+          "question": "Which method keeps only items that pass a test?",
+          "options": [
+            "filter",
+            "reduce",
+            "map"
+          ]
+        },
+        {
+          "question": "Which method transforms every item into a new array?",
+          "options": [
+            "map",
+            "filter",
+            "find"
+          ]
+        },
+        {
+          "question": "Which loop is designed to iterate over array values?",
+          "options": [
+            "while-array",
+            "loop-each",
+            "for...of"
+          ]
+        },
+        {
+          "question": "What does reduce return?",
+          "options": [
+            "Always a boolean",
+            "Always an array",
+            "A single combined value"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "js-dom-manipulation",
+      "title": "The DOM",
+      "duration": 25,
+      "level": "INTERMEDIATE",
+      "description": "Select, create and change page elements from JavaScript.",
+      "task": "Build a list that adds a new item to the page from a text box.",
+      "quiz": [
+        {
+          "question": "Which method selects the first element matching a CSS selector?",
+          "options": [
+            "querySelector",
+            "getElementsByMagic",
+            "selectOne"
+          ]
+        },
+        {
+          "question": "Which property safely sets plain text?",
+          "options": [
+            "outerCode",
+            "innerHTML",
+            "textContent"
+          ]
+        },
+        {
+          "question": "Which creates a new element?",
+          "options": [
+            "element.make()",
+            "document.createElement()",
+            "document.newTag()"
+          ]
+        },
+        {
+          "question": "Why is innerHTML risky with user input?",
+          "options": [
+            "It can run injected HTML",
+            "It is always slow",
+            "It deletes the page title"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "js-events-forms",
+      "title": "Events and forms",
+      "duration": 25,
+      "level": "INTERMEDIATE",
+      "description": "React to clicks and typing and handle form submissions.",
+      "task": "Handle a form submit, validate the value and show a status message.",
+      "quiz": [
+        {
+          "question": "Which method attaches an event handler?",
+          "options": [
+            "attachEvent-now",
+            "addEventListener",
+            "onEvent()"
+          ]
+        },
+        {
+          "question": "What does event.preventDefault() do?",
+          "options": [
+            "Stops the default browser action",
+            "Reloads the page",
+            "Deletes the event"
+          ]
+        },
+        {
+          "question": "Which event fires when a form is submitted?",
+          "options": [
+            "post",
+            "send",
+            "submit"
+          ]
+        },
+        {
+          "question": "Which API reads all form values?",
+          "options": [
+            "FormData",
+            "FieldList",
+            "DataForm"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "js-fetch-async",
+      "title": "Fetch, promises and async/await",
+      "duration": 28,
+      "level": "INTERMEDIATE",
+      "description": "Load data from an API without freezing the page.",
+      "task": "Fetch a JSON list from a public API and render it, with loading and error states.",
+      "quiz": [
+        {
+          "question": "What does fetch() return?",
+          "options": [
+            "The data directly",
+            "A promise",
+            "A DOM element"
+          ]
+        },
+        {
+          "question": "Where can await be used?",
+          "options": [
+            "Only in CSS",
+            "Anywhere in HTML",
+            "Inside async functions"
+          ]
+        },
+        {
+          "question": "Does fetch reject the promise on a 404 response?",
+          "options": [
+            "Yes, always",
+            "No, check response.ok",
+            "Only on Mondays"
+          ]
+        },
+        {
+          "question": "Where should secret API keys live?",
+          "options": [
+            "In HTML comments",
+            "On a server, never in browser code",
+            "In a public JS file"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "js-storage-state",
+      "title": "Storage and state",
+      "duration": 25,
+      "level": "INTERMEDIATE",
+      "description": "Remember user data with localStorage and keep UI in sync with state.",
+      "task": "Build a to-do list that survives a page refresh.",
+      "quiz": [
+        {
+          "question": "What type of value does localStorage store?",
+          "options": [
+            "DOM nodes",
+            "Strings",
+            "Functions"
+          ]
+        },
+        {
+          "question": "Which converts an object to a string for storage?",
+          "options": [
+            "JSON.parse",
+            "JSON.stringify",
+            "Object.text"
+          ]
+        },
+        {
+          "question": "Which brings the string back to an object?",
+          "options": [
+            "String.object",
+            "JSON.parse",
+            "JSON.flat"
+          ]
+        },
+        {
+          "question": "What should you NOT store in localStorage?",
+          "options": [
+            "A selected tab",
+            "Passwords and secrets",
+            "A theme preference"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "js-capstone-interactive-app",
+      "title": "Capstone: build an interactive app",
+      "duration": 45,
+      "level": "INTERMEDIATE",
+      "description": "Combine the DOM, events, state, storage and fetch into a working mini app.",
+      "task": "Build a task tracker with add, complete and delete actions that is saved in localStorage.",
+      "quiz": [
+        {
+          "question": "What is event delegation?",
+          "options": [
+            "One listener on a parent handles events from children",
+            "Deleting events",
+            "Sending events to a server"
+          ]
+        },
+        {
+          "question": "Which function should redraw the UI from state?",
+          "options": [
+            "save-css()",
+            "delete()",
+            "render()"
+          ]
+        },
+        {
+          "question": "Why keep a single source of truth?",
+          "options": [
+            "To avoid using functions",
+            "So the UI and data never drift apart",
+            "Because the DOM is faster"
+          ]
+        },
+        {
+          "question": "Which method finds the nearest matching ancestor?",
+          "options": [
+            "nearest-up()",
+            "closest()",
+            "findParent()"
+          ]
+        }
+      ]
+    }
+  ]
+});
+// </generated:new-courses>
+
 const courseCatalog = schoolCourses.map((course) => ({
   ...course,
   lessons: course.lessons.map((lesson) => ({

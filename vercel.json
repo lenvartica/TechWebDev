@@ -3,7 +3,7 @@
   "trailingSlash": true,
   "functions": {
     "api/page.js": {
-      "includeFiles": "{lesson.html,courses.html,404.html,curriculum.js}"
+      "includeFiles": "{lesson.html,courses.html,404.html,curriculum.js,lesson-content.js}"
     },
     "api/sitemap.js": {
       "includeFiles": "curriculum.js"

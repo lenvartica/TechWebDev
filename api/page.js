@@ -11,10 +11,18 @@ function notFound(response) {
   return response.status(404).send(read("404.html"));
 }
 
+// Crawlable lesson notes (also visible before JavaScript loads).
+function renderNotes(c) {
+  if (!c) return "";
+  const li = (items) => (items || []).map((i) => `<li>${escapeHtml(i)}</li>`).join("");
+  const refs = (c.refs || []).filter((r) => /^https:\/\//.test(r.u)).map((r) => `<li><a href="${escapeHtml(r.u)}" rel="noopener noreferrer">${escapeHtml(r.t)}</a></li>`).join("");
+  return `<section><h2>The idea</h2><p>${escapeHtml(c.concept)}</p><h3>Key takeaways</h3><ul>${li(c.takeaways)}</ul><h3>Common mistakes</h3><ul>${li(c.mistakes)}</ul>${refs ? `<h3>References</h3><ul>${refs}</ul>` : ""}</section>`;
+}
+
 module.exports = function pageHandler(request, response) {
   let origin;
   try { origin = siteOrigin(); } catch (error) { return response.status(500).send(error.message); }
-  const { courses, lessons } = loadCatalog();
+  const { courses, lessons, content = {} } = loadCatalog();
   const kind = String(request.query?.kind || "");
   const slug = String(request.query?.slug || "");
   if (!isSlug(slug)) return notFound(response);
@@ -34,7 +42,7 @@ module.exports = function pageHandler(request, response) {
         { "@type": "BreadcrumbList", itemListElement: [["Home", `${origin}/`], ["Courses", `${origin}/courses/`], [course.title, `${origin}/courses/${lesson.courseSlug}/`], [lesson.title, canonical]].map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })) }
       ]
     };
-    const body = `<nav aria-label="Breadcrumb"><a href="/courses/">Courses</a> / <a href="/courses/${lesson.courseSlug}/">${escapeHtml(course.title)}</a></nav><section class="lesson-heading"><h1>${escapeHtml(lesson.title)}</h1><p>${escapeHtml(lesson.description)}</p><p><strong>Practice task:</strong> ${escapeHtml(lesson.task)}</p></section><noscript><p>Enable JavaScript to open the interactive lesson, quiz and video.</p></noscript>`;
+    const body = `<nav aria-label="Breadcrumb"><a href="/courses/">Courses</a> / <a href="/courses/${lesson.courseSlug}/">${escapeHtml(course.title)}</a></nav><section class="lesson-heading"><h1>${escapeHtml(lesson.title)}</h1><p>${escapeHtml(lesson.description)}</p><p><strong>Practice task:</strong> ${escapeHtml(lesson.task)}</p></section>${renderNotes(content[lesson.slug])}<noscript><p>Enable JavaScript to open the interactive lesson, quiz and video.</p></noscript>`;
     return response.status(200).send(shell("lesson.html", { title, description, canonical, jsonLd, body, bodyAttrs: `data-lesson="${lesson.slug}"` }));
   }
 

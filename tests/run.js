@@ -72,7 +72,7 @@ process.env.PUBLIC_SITE_URL = "https://techswebdevs.decankonnect.co.ke";
     }
   });
   await test("internal clean links all resolve to a known route", () => {
-    const known = new Set(["/", "/courses/", "/playground/", "/tutor/", "/pro/", "/login/", "/signup/", "/account/", "/privacy/", "/terms/", "/certificates/"]);
+    const known = new Set(["/", "/courses/", "/playground/", "/tutor/", "/pro/", "/references/", "/login/", "/signup/", "/account/", "/privacy/", "/terms/", "/certificates/"]);
     for (const f of fs.readdirSync(root).filter((f) => (f.endsWith(".html") && !f.startsWith("google")) || f === "app.js")) {
       const s = fs.readFileSync(path.join(root, f), "utf8");
       for (const m of s.matchAll(/href="(\/[a-z-]*\/?)(?:[?#][^"]*)?"/g)) if (!m[1].startsWith("/lessons/") && !m[1].startsWith("/courses/") && m[1] !== "/favicon.svg") assert(known.has(m[1]), f + " -> " + m[1]);
@@ -80,5 +80,29 @@ process.env.PUBLIC_SITE_URL = "https://techswebdevs.decankonnect.co.ke";
   });
   await test("Google Search Console verification files preserved", () => ["google1b5bb21929e7e705.html", "googlea84272134c0df4f6.html"].forEach((f) => assert(fs.existsSync(path.join(root, f)))));
   await test("no service-role key in frontend files", () => { for (const f of ["app.js", "public-config.js", "curriculum.js"]) assert(!/service_role|SERVICE_ROLE/.test(fs.readFileSync(path.join(root, f), "utf8")), f); });
+  await test("every lesson has rich content with a concept, example, takeaways, mistakes and https references", () => {
+    const { content } = loadCatalog();
+    lessons.forEach((l) => { const c = content[l.slug]; assert(c, "no content for " + l.slug); assert(c.concept.length > 80, l.slug + " concept"); assert(c.code.trim(), l.slug + " code"); assert(c.takeaways.length >= 3 && c.mistakes.length >= 2, l.slug + " lists"); assert(c.refs.length >= 2, l.slug + " refs"); c.refs.forEach((r) => assert(/^https:\/\/[a-z0-9.-]+\//.test(r.u) && r.t, l.slug + " bad ref " + r.u)); });
+  });
+  await test("new CSS and JavaScript courses are free, complete and have 4-question quizzes", () => {
+    ["css-essentials", "javascript-essentials"].forEach((slug) => { const c = courses.find((x) => x.slug === slug); assert(c && c.lessons.length >= 10, slug); assert(c.category !== "professional", slug + " must be free"); c.lessons.forEach((l) => { assert.strictEqual(l.quiz.length, 4, l.slug); l.quiz.forEach((q) => { assert(q.options.length === 3 && new Set(q.options).size === 3, l.slug + " options"); }); }); });
+  });
+  await test("SQL migration keys match every new lesson's quiz length and option range", () => {
+    const sql = fs.readFileSync(path.join(root, "supabase/migrations/20261121_css_js_courses.sql"), "utf8");
+    const keys = {}; for (const m of sql.matchAll(/\(\$q\$([a-z0-9-]+)\$q\$,array\[([0-9,]+)\]\)/g)) keys[m[1]] = m[2].split(",").map(Number);
+    lessons.filter((l) => /^(css|js)-/.test(l.slug)).forEach((l) => { assert(keys[l.slug], "no key " + l.slug); assert.strictEqual(keys[l.slug].length, l.quiz.length, l.slug); keys[l.slug].forEach((k, i) => assert(k >= 0 && k < l.quiz[i].options.length, l.slug + " key range")); assert(sql.includes("$q$" + l.slug + "$q$,$q$" + l.courseSlug + "$q$"), "no catalog row " + l.slug); });
+  });
+  await test("served lesson page includes crawlable notes and references", async () => {
+    const r = await call(require("../api/page"), { kind: "lesson", slug: "css-flexbox" });
+    assert.strictEqual(r.code, 200); assert(r.body.includes("Key takeaways") && r.body.includes("developer.mozilla.org") && r.body.includes("Flexbox"));
+  });
+  await test("references page, scripts and sitemap entry exist", async () => {
+    ["references.html", "references.js", "lesson-extras.js", "lesson-content.js"].forEach((f) => assert(fs.existsSync(path.join(root, f)), f));
+    const r = await call(require("../api/sitemap"), { type: "pages" }); assert(r.body.includes("/references/"));
+    require("vm").runInNewContext(fs.readFileSync(path.join(root, "references.js"), "utf8"), { window: {}, document: { readyState: "complete", querySelector: () => null } });
+  });
+  await test("lesson live editor sandboxes code without same-origin access", () => {
+    const s = fs.readFileSync(path.join(root, "lesson-extras.js"), "utf8"); assert(/sandbox="allow-scripts"/.test(s)); assert(!/sandbox="[^"]*allow-same-origin/.test(s));
+  });
   console.log(`\n${passed} passed, ${failed} failed`); process.exit(failed ? 1 : 0);
 })();
