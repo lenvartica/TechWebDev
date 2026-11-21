@@ -128,15 +128,23 @@
   tabs.Audit = (v) => run(async () => { const { logs } = await call("audit.list"); v.replaceChildren(table(["When", "Action", "Target", "Actor", "Detail"], logs.map((l) => [fmt(l.created_at), l.action, l.target || "", l.actor_id || "", JSON.stringify(l.detail)]))); say(""); });
 
   const login = () => {
-    const email = $("input", { type: "email", autocomplete: "username", "aria-label": "Email" }), pw = $("input", { type: "password", autocomplete: "current-password", "aria-label": "Password" });
-    const go = () => run(async () => { const { data, error } = await db.auth.signInWithPassword({ email: email.value, password: pw.value }); if (error) throw new Error("Sign-in failed."); token = data.session.access_token; await call("overview"); show("Overview"); });
-    app.replaceChildren($("h1", {}, "Control centre"), $("p", {}, "Authorised administrators only."), $("label", {}, "Email"), email, $("label", {}, "Password"), pw, $("p", {}, $("button", { type: "button", onclick: go }, "Sign in")), msg);
+    const email = $("input", { type: "email", autocomplete: "username", "aria-label": "Email", placeholder: "you@example.com", required: "" }), pw = $("input", { type: "password", autocomplete: "current-password", "aria-label": "Password", placeholder: "Your password", required: "" });
+    const enter = async (session) => { token = session.access_token; try { await call("overview"); } catch (e) { await db.auth.signOut(); token = null; throw e; } show("Overview"); };
+    const go = () => run(async () => { const { data, error } = await db.auth.signInWithPassword({ email: email.value.trim(), password: pw.value }); if (error) throw new Error("Sign-in failed. Check your email and password."); await enter(data.session); });
+    const google = () => run(async () => { const { error } = await db.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + location.pathname } }); if (error) throw new Error("Google sign-in is not available yet. Ask the site owner to enable the Google provider in Supabase."); });
+    const gbtn = $("button", { type: "button", class: "adm-google", onclick: google }, $("span", { "aria-hidden": "true", class: "adm-g" }, "G"), "Continue with Google");
+    const form = $("form", { class: "adm-card", onsubmit: (e) => { e.preventDefault(); go(); } },
+      $("p", { class: "adm-eyebrow" }, "TECHS WEB DEV SCHOOL"), $("h1", {}, "Control centre"), $("p", { class: "adm-sub" }, "Authorised administrators only."),
+      gbtn, $("div", { class: "adm-or" }, $("span", {}, "or use your email")),
+      $("label", {}, "Email"), email, $("label", {}, "Password"), pw, $("button", { type: "submit", class: "adm-primary" }, "Sign in"), msg,
+      $("p", { class: "adm-fine" }, "Google works only for accounts already marked as administrators."));
+    app.replaceChildren($("div", { class: "adm-login" }, form));
   };
   (async () => {
     if (!window.supabase || !cfg.supabaseUrl) { app.textContent = "Supabase is not configured."; return; }
     db = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
     const { data } = await db.auth.getSession();
-    if (data.session) { token = data.session.access_token; try { await call("overview"); show("Overview"); return; } catch { await db.auth.signOut(); } }
+    if (data.session) { token = data.session.access_token; try { await call("overview"); show("Overview"); return; } catch (e) { await db.auth.signOut(); login(); say(e.message === "Not authorised." ? "That account is not an administrator." : e.message, true); return; } }
     login();
   })();
 })();

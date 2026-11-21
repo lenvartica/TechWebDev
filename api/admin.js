@@ -24,10 +24,11 @@ async function audit(actor, action, target, detail) {
 
 const actions = {
   async overview() {
-    const [users, completions, certs, published, announcements] = await Promise.all([
+    const soft = (p) => p.catch(() => 0); // a missing table (migration not run yet) must not lock the admin out
+    const [users, completions, certs, published, announcements] = (await Promise.all([
       rest("GET", "profiles?select=id", { count: true }), rest("GET", "lesson_progress?completed=eq.true&select=user_id", { count: true }),
       rest("GET", "certificates?revoked_at=is.null&select=id", { count: true }), rest("GET", "cms_articles?status=eq.published&select=id", { count: true }),
-      rest("GET", "announcements?active=eq.true&select=id", { count: true })]);
+      rest("GET", "announcements?active=eq.true&select=id", { count: true })].map(soft)));
     return { users, lessonCompletions: completions, validCertificates: certs, publishedArticles: published, activeAnnouncements: announcements };
   },
   async "lessons.list"() {
