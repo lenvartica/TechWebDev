@@ -25,11 +25,12 @@ async function audit(actor, action, target, detail) {
 const actions = {
   async overview() {
     const soft = (p) => p.catch(() => 0); // a missing table (migration not run yet) must not lock the admin out
-    const [users, completions, certs, published, announcements] = (await Promise.all([
+    const [users, completions, certs, published, announcements, libraryCourses] = (await Promise.all([
       rest("GET", "profiles?select=id", { count: true }), rest("GET", "lesson_progress?completed=eq.true&select=user_id", { count: true }),
       rest("GET", "certificates?revoked_at=is.null&select=id", { count: true }), rest("GET", "cms_articles?status=eq.published&select=id", { count: true }),
-      rest("GET", "announcements?active=eq.true&select=id", { count: true })].map(soft)));
-    return { users, lessonCompletions: completions, validCertificates: certs, publishedArticles: published, activeAnnouncements: announcements };
+      rest("GET", "announcements?active=eq.true&select=id", { count: true }), rest("GET", "library_courses?select=id", { count: true })].map(soft)));
+    const recent = await rest("GET", "audit_logs?select=action,target,created_at&order=created_at.desc&limit=8").catch(() => []);
+    return { users, lessonCompletions: completions, validCertificates: certs, publishedArticles: published, activeAnnouncements: announcements, libraryCourses, recent: recent || [] };
   },
   async "lessons.list"() {
     const [lessons, overrides] = await Promise.all([rest("GET", "lesson_catalog?select=slug,course_title,title,sort_order,video_id&order=course_slug.asc,sort_order.asc"), rest("GET", "lesson_video_overrides?select=lesson_slug,video_id,video_title,video_channel,updated_at")]);

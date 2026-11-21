@@ -10,16 +10,51 @@
     const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || `Request failed (${r.status})`); return j;
   };
   const msg = $("p", { class: "msg", role: "status" });
-  const say = (t, bad) => { msg.textContent = t; msg.style.color = bad ? "#a00" : "#146c2e"; };
-  const run = async (fn) => { try { say("Working…"); await fn(); } catch (e) { say(e.message, true); } };
+  const toast = (t, bad) => { const box = document.getElementById("toasts"); if (!box) return false; if (!t) return true; const el = $("div", { class: "toast" + (bad ? " bad" : ""), role: bad ? "alert" : "status" }, t); box.append(el); setTimeout(() => el.classList.add("out"), bad ? 6000 : 3200); setTimeout(() => el.remove(), bad ? 6400 : 3600); return true; };
+  const say = (t, bad) => { if (t === "Working…") { document.body.classList.add("is-busy"); return; } document.body.classList.remove("is-busy"); if (!toast(t, bad)) { msg.textContent = t; msg.style.color = bad ? "#a00" : "#146c2e"; } };
+  const run = async (fn) => { try { say("Working…"); await fn(); document.body.classList.remove("is-busy"); } catch (e) { say(e.message, true); } };
 
   const tabs = {};
-  const shell = (view) => { app.replaceChildren($("h1", {}, "Control centre"), $("nav", {}, Object.keys(tabs).map((n) => $("button", { type: "button", "aria-current": String(n === view), onclick: () => show(n) }, n)), $("button", { type: "button", onclick: async () => { await db.auth.signOut(); location.reload(); } }, "Sign out")), msg, $("div", { id: "view" })); };
-  const show = (n) => { shell(n); say(""); tabs[n](document.getElementById("view")); };
-  const table = (heads, rows) => $("table", {}, $("thead", {}, $("tr", {}, heads.map((h) => $("th", {}, h)))), $("tbody", {}, rows.map((r) => $("tr", {}, r.map((c) => $("td", {}, c))))));
+  const ICON = { Overview: "◎", Videos: "▶", Library: "▤", Articles: "✎", Announcements: "✦", Certificates: "✔", Students: "☺", Audit: "☰" };
+  const theme = (() => { try { return localStorage.getItem("adm-theme") || "light"; } catch { return "light"; } })();
+  document.documentElement.dataset.theme = theme;
+  let me = "Admin";
+  const shell = (view) => {
+    const nav = $("nav", { class: "side-nav", "aria-label": "Admin sections" }, Object.keys(tabs).map((n) => $("button", { type: "button", "aria-current": String(n === view), onclick: () => { document.body.classList.remove("nav-open"); show(n); } }, $("span", { class: "ico", "aria-hidden": "true" }, ICON[n] || "•"), n)));
+    const side = $("aside", { class: "side" }, $("div", { class: "side-brand" }, $("span", { class: "brand-mark", "aria-hidden": "true" }, "T"), $("span", {}, $("strong", {}, "Control centre"), $("small", {}, "TechsWebDev admin"))), nav,
+      $("div", { class: "side-foot" }, $("a", { href: "/", target: "_blank", rel: "noopener" }, "View site ↗"), $("a", { href: "/library/", target: "_blank", rel: "noopener" }, "Open library ↗"), $("button", { type: "button", onclick: async () => { await db.auth.signOut(); location.reload(); } }, "Sign out")));
+    const top = $("header", { class: "topbar" }, $("button", { type: "button", class: "menu-btn", "aria-label": "Open menu", onclick: () => document.body.classList.toggle("nav-open") }, "☰"), $("h1", {}, view),
+      $("span", { class: "grow" }), $("span", { class: "hello" }, `Hi, ${me}`),
+      $("button", { type: "button", class: "ghost", "aria-label": "Toggle dark mode", title: "Light / dark", onclick: () => { const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark"; document.documentElement.dataset.theme = t; try { localStorage.setItem("adm-theme", t); } catch {} } }, "☾ / ☀"));
+    app.className = "app-full";
+    app.replaceChildren($("div", { class: "adm-shell" }, side, $("div", { class: "adm-main" }, top, $("main", { id: "view", class: "view" })), $("div", { class: "scrim", onclick: () => document.body.classList.remove("nav-open") })), $("div", { id: "toasts", "aria-live": "polite" }));
+  };
+  const show = (n) => { shell(n); tabs[n](document.getElementById("view")); };
+  // Tables get a live filter box, and rows are clickable to highlight. Pass { csv: "name.csv" } to add an export button.
+  const table = (heads, rows, opts = {}) => {
+    const tbody = $("tbody", {}, rows.map((r) => $("tr", {}, r.map((c) => $("td", {}, c)))));
+    const t = $("table", {}, $("thead", {}, $("tr", {}, heads.map((h) => $("th", {}, h)))), tbody);
+    const count = $("span", { class: "count" }, `${rows.length} row${rows.length === 1 ? "" : "s"}`);
+    const q = $("input", { type: "search", placeholder: "Filter…", "aria-label": "Filter rows", class: "filter" });
+    q.oninput = () => { const k = q.value.toLowerCase(); let n = 0; [...tbody.rows].forEach((tr) => { const hit = !k || tr.textContent.toLowerCase().includes(k); tr.hidden = !hit; if (hit) n++; }); count.textContent = `${n} row${n === 1 ? "" : "s"}`; };
+    const bar = $("div", { class: "tbl-bar" }, q, count);
+    if (opts.csv) bar.append($("button", { type: "button", class: "ghost", onclick: () => { const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`; const body = [heads, ...rows.map((r) => r.map((c) => (c instanceof Node ? c.textContent : c)))].map((r) => r.map(esc).join(",")).join("\n"); const a = $("a", { href: URL.createObjectURL(new Blob([body], { type: "text/csv" })), download: opts.csv }); a.click(); say("Exported " + opts.csv); } }, "Export CSV"));
+    return $("div", { class: "tbl" }, rows.length > 5 || opts.csv ? bar : "", $("div", { class: "tbl-scroll" }, t));
+  };
   const fmt = (d) => (d ? new Date(d).toLocaleString() : "");
 
-  tabs.Overview = (v) => run(async () => { const o = await call("overview"); v.replaceChildren($("div", { class: "cards" }, Object.entries({ Students: o.users, "Lesson completions": o.lessonCompletions, "Valid certificates": o.validCertificates, "Published articles": o.publishedArticles, "Active announcements": o.activeAnnouncements }).map(([k, n]) => $("div", { class: "card" }, $("strong", {}, n), $("div", {}, k))))); say(""); });
+  const countUp = (el, n) => { const to = Number(n) || 0; if (matchMedia("(prefers-reduced-motion: reduce)").matches || to < 2) { el.textContent = to; return; } const t0 = performance.now(); const step = (t) => { const k = Math.min(1, (t - t0) / 900); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); };
+  tabs.Overview = (v) => run(async () => {
+    const o = await call("overview");
+    const stats = [["Students", o.users, "☺", "blue", "Students"], ["Lesson completions", o.lessonCompletions, "✔", "lime", "Students"], ["Certificates", o.validCertificates, "★", "amber", "Certificates"], ["Library PDFs", o.libraryCourses, "▤", "rose", "Library"], ["Published articles", o.publishedArticles, "✎", "violet", "Articles"], ["Announcements", o.activeAnnouncements, "✦", "sky", "Announcements"]];
+    const max = Math.max(1, ...stats.map((x) => Number(x[1]) || 0));
+    const cards = $("div", { class: "stat-grid" }, stats.map(([k, n, ic, tone, go]) => { const num = $("strong", {}, "0"); setTimeout(() => countUp(num, n), 60); return $("button", { type: "button", class: `stat tone-${tone}`, onclick: () => show(go) }, $("span", { class: "stat-ico", "aria-hidden": "true" }, ic), num, $("span", {}, k), $("i", { class: "bar" }, $("b", { style: `width:${Math.max(4, ((Number(n) || 0) / max) * 100)}%` }))); }));
+    const hour = new Date().getHours(); const greet = hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
+    const actions = $("div", { class: "quick" }, [["▤ Upload a PDF course", "Library"], ["✎ Write an article", "Articles"], ["✦ Post an announcement", "Announcements"], ["▶ Assign a lesson video", "Videos"]].map(([l, t]) => $("button", { type: "button", onclick: () => show(t) }, l)));
+    const feed = $("ul", { class: "feed" }, (o.recent || []).length ? o.recent.map((l) => $("li", {}, $("span", { class: "dot" }), $("span", {}, $("strong", {}, l.action), l.target ? ` · ${String(l.target).slice(0, 40)}` : ""), $("time", {}, fmt(l.created_at)))) : [$("li", {}, "No activity yet. Your first upload will show here.")]);
+    v.replaceChildren($("section", { class: "welcome" }, $("div", {}, $("p", { class: "eyebrow" }, new Date().toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" })), $("h2", {}, `${greet}, ${me}.`), $("p", {}, "Here is how the school is doing right now. Click any card to jump in.")), actions), cards,
+      $("section", { class: "panel" }, $("h3", {}, "Recent activity"), feed)); say("");
+  });
 
   tabs.Videos = (v) => run(async () => {
     const { lessons } = await call("lessons.list");
@@ -53,22 +88,22 @@
     const photoNote = $("small", {}, "");
     let reusedPhoto = null;
     reuse.onchange = () => { reusedPhoto = reuse.value ? known.get(reuse.value) || null : null; f.uploader.value = reuse.value; photoNote.textContent = reusedPhoto ? "Using this uploader's saved profile photo (choose a file below to replace it)." : ""; };
-    const fileIn = (accept) => $("input", { type: "file", accept });
+    const fileIn = (accept) => { const i = $("input", { type: "file", accept }); const pv = $("img", { alt: "Preview of the chosen image", class: "pv", hidden: "" }); i.onchange = () => { const file = i.files[0]; if (file && file.type.startsWith("image/")) { pv.src = URL.createObjectURL(file); pv.hidden = false; } else pv.hidden = true; }; i.pv = pv; return i; };
     const form = $("div", {}, $("h2", {}, "Upload a new PDF course"),
       $("p", {}, "Free for every visitor. Only upload material you wrote or have permission to share. Security content is for authorised, legal learning."),
       field("title", "Course title", $("input", { maxlength: "160" })), field("desc", "Short description (10–400 characters)", desc),
       field("category", "Category", category), field("level", "Level", level),
       $("label", {}, "Reuse a previous uploader"), reuse,
       field("uploader", "Uploaded by (name shown publicly)", $("input", { maxlength: "80" })),
-      field("photo", "Uploader profile photo (JPG/PNG/WebP, max 3 MB)", fileIn("image/jpeg,image/png,image/webp")), photoNote,
-      field("cover", "Cover photo (JPG/PNG/WebP, max 5 MB, landscape works best)", fileIn("image/jpeg,image/png,image/webp")),
+      field("photo", "Uploader profile photo (JPG/PNG/WebP, max 3 MB)", fileIn("image/jpeg,image/png,image/webp")), (() => f.photo.pv)(), photoNote,
+      field("cover", "Cover photo (JPG/PNG/WebP, max 5 MB, landscape works best)", fileIn("image/jpeg,image/png,image/webp")), (() => f.cover.pv)(),
       field("pdf", "Course PDF (max 100 MB)", fileIn("application/pdf")), field("status", "Visibility", status),
       $("p", {}, $("button", { type: "button", onclick: () => run(async () => {
         const pdf = f.pdf.files[0], cover = f.cover.files[0], photo = f.photo.files[0];
         if (!f.title.value.trim() || !desc.value.trim() || !f.uploader.value.trim()) throw new Error("Title, description and uploaded-by name are required.");
         if (!pdf || !cover) throw new Error("Choose both a PDF and a cover photo.");
         await checkPdf(pdf); checkImage(cover, "The cover photo", 5); if (photo) checkImage(photo, "The profile photo", 3);
-        say("Uploading files… keep this tab open.");
+        toast("Uploading files… keep this tab open.");
         const uploaded = [];
         try {
           const pdfPath = await upload(pdf, "pdf", "pdf"); uploaded.push(pdfPath);
@@ -124,12 +159,12 @@
         : $("button", { type: "button", class: "danger", onclick: () => { const reason = prompt("Reason for revoking (shown publicly):"); if (reason) run(async () => { await call("certificate.revoke", { certificate_number: c.certificate_number, reason, confirm: true }); show("Certificates"); }); } }, "Revoke")]))); say("");
   });
 
-  tabs.Students = (v) => run(async () => { const { users } = await call("users.list", { page: 0 }); v.replaceChildren($("p", {}, "Emails and private data are intentionally not shown here."), table(["Name", "Pro", "Admin", "Invite points", "Joined"], users.map((u) => [u.display_name || "(no name)", u.is_pro ? "yes" : "", u.is_admin ? "yes" : "", u.invite_points, fmt(u.created_at)]))); say(""); });
-  tabs.Audit = (v) => run(async () => { const { logs } = await call("audit.list"); v.replaceChildren(table(["When", "Action", "Target", "Actor", "Detail"], logs.map((l) => [fmt(l.created_at), l.action, l.target || "", l.actor_id || "", JSON.stringify(l.detail)]))); say(""); });
+  tabs.Students = (v) => run(async () => { const { users } = await call("users.list", { page: 0 }); const pro = users.filter((u) => u.is_pro).length; v.replaceChildren($("div", { class: "chips" }, $("span", { class: "chip" }, `${users.length} shown`), $("span", { class: "chip" }, `${pro} Pro`), $("span", { class: "chip" }, "Emails are never shown")), table(["Name", "Pro", "Admin", "Invite points", "Joined"], users.map((u) => [u.display_name || "(no name)", u.is_pro ? "✔ Pro" : "", u.is_admin ? "Admin" : "", u.invite_points, fmt(u.created_at)]), { csv: "students.csv" })); say(""); });
+  tabs.Audit = (v) => run(async () => { const { logs } = await call("audit.list"); v.replaceChildren(table(["When", "Action", "Target", "Actor", "Detail"], logs.map((l) => [fmt(l.created_at), l.action, l.target || "", l.actor_id || "", JSON.stringify(l.detail)]), { csv: "audit-log.csv" })); say(""); });
 
   const login = () => {
     const email = $("input", { type: "email", autocomplete: "username", "aria-label": "Email", placeholder: "you@example.com", required: "" }), pw = $("input", { type: "password", autocomplete: "current-password", "aria-label": "Password", placeholder: "Your password", required: "" });
-    const enter = async (session) => { token = session.access_token; try { await call("overview"); } catch (e) { await db.auth.signOut(); token = null; throw e; } show("Overview"); };
+    const enter = async (session) => { token = session.access_token; me = (session.user && (session.user.user_metadata?.full_name || session.user.user_metadata?.name || (session.user.email || "").split("@")[0])) || "Admin"; try { await call("overview"); } catch (e) { await db.auth.signOut(); token = null; throw e; } show("Overview"); };
     const go = () => run(async () => { const { data, error } = await db.auth.signInWithPassword({ email: email.value.trim(), password: pw.value }); if (error) throw new Error("Sign-in failed. Check your email and password."); await enter(data.session); });
     const google = () => run(async () => { const { error } = await db.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + location.pathname } }); if (error) throw new Error("Google sign-in is not available yet. Ask the site owner to enable the Google provider in Supabase."); });
     const gbtn = $("button", { type: "button", class: "adm-google", onclick: google }, $("span", { "aria-hidden": "true", class: "adm-g" }, "G"), "Continue with Google");
@@ -138,13 +173,13 @@
       gbtn, $("div", { class: "adm-or" }, $("span", {}, "or use your email")),
       $("label", {}, "Email"), email, $("label", {}, "Password"), pw, $("button", { type: "submit", class: "adm-primary" }, "Sign in"), msg,
       $("p", { class: "adm-fine" }, "Google works only for accounts already marked as administrators."));
-    app.replaceChildren($("div", { class: "adm-login" }, form));
+    app.className = "adm"; app.replaceChildren($("div", { class: "adm-login" }, form));
   };
   (async () => {
     if (!window.supabase || !cfg.supabaseUrl) { app.textContent = "Supabase is not configured."; return; }
     db = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
     const { data } = await db.auth.getSession();
-    if (data.session) { token = data.session.access_token; try { await call("overview"); show("Overview"); return; } catch (e) { await db.auth.signOut(); login(); say(e.message === "Not authorised." ? "That account is not an administrator." : e.message, true); return; } }
+    if (data.session) { token = data.session.access_token; me = data.session.user?.user_metadata?.full_name || data.session.user?.user_metadata?.name || (data.session.user?.email || "").split("@")[0] || "Admin"; try { await call("overview"); show("Overview"); return; } catch (e) { await db.auth.signOut(); login(); say(e.message === "Not authorised." ? "That account is not an administrator." : e.message, true); return; } }
     login();
   })();
 })();

@@ -22,6 +22,7 @@
     <script src="/public-config.js" defer></script>
     <script src="/curriculum.js" defer></script>
     <script src="/app.js" defer></script>
+    <script src="/fx.js" defer></script>
   </head>
   <body data-page="home">
     <header class="site-header app-header">
@@ -42,12 +43,13 @@
         <div class="hero-copy">
           <p class="eyebrow"><span class="status-dot"></span> THE INTERNET IS YOURS TO MAKE</p>
           <h1 id="hero-title">TechsWebDev<span class="hero-period">.</span></h1>
-          <p class="hero-description">A hands-on web dev school for curious people. Learn the building blocks, follow your ideas, and make something real.</p>
+          <p class="hero-rotator" aria-live="off">Learn <span id="rotator">HTML</span><span class="caret" aria-hidden="true"></span></p>
+          <p class="hero-description">A hands-on school for curious people. From web development to cybersecurity and ethical hacking: learn the building blocks, follow your ideas, and make something real.</p>
           <div class="hero-actions">
             <a class="button button-lime" href="#lessons">Find your first lesson <span aria-hidden="true">↘</span></a>
             <span class="hero-note"><span class="note-star" aria-hidden="true">✳</span> No experience needed</span>
           </div>
-          <div class="hero-bottomline"><span>HTML + CSS + JAVASCRIPT</span><span>LEARN AT YOUR OWN PACE</span></div>
+          <div class="hero-bottomline"><span>WEB + SECURITY + FREE PDFS</span><span>LEARN AT YOUR OWN PACE</span></div>
         </div>
         <div class="hero-art" role="img" aria-label="A student sketching a colorful website layout on a laptop">
           <div class="art-label"><span>YOUR NEXT BIG IDEA</span><span class="art-arrow" aria-hidden="true">↗</span></div>
@@ -57,9 +59,9 @@
       </section>
 
       <section class="quick-stats" aria-label="School highlights">
-        <div class="stat"><span class="stat-number">01</span><span>Start with the basics</span></div>
-        <div class="stat"><span class="stat-number">02</span><span>Build as you learn</span></div>
-        <div class="stat"><span class="stat-number">03</span><span>Make it your own</span></div>
+        <div class="stat"><span class="stat-number"><span data-count="lessons">72</span>+</span><span>Hands-on lessons</span></div>
+        <div class="stat"><span class="stat-number"><span data-count="courses">7</span></span><span>Courses, HTML to JavaScript</span></div>
+        <div class="stat"><span class="stat-number">100%</span><span>Free to start, no card needed</span></div>
         <a class="stat-link" href="#path">See the learning path <span aria-hidden="true">→</span></a>
       </section>
 
