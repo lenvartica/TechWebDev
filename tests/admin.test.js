@@ -90,5 +90,11 @@ const asAdmin = (action, body = {}, token = "good") => call(adm, { headers: toke
     const a = fs.readFileSync(path.join(__dirname, "../admindecankonnect/admin.js"), "utf8"); assert(a.includes("tabs.Library") && a.includes("%PDF"));
     const l = fs.readFileSync(path.join(__dirname, "../library.js"), "utf8"); assert(!/innerHTML = [^;]*\$\{c\.(title|description|uploader_name)\}/.test(l), "unescaped interpolation"); assert(!/service_role/i.test(l));
   });
+  await test("analytics returns weekly buckets for every series and requires admin", async () => {
+    global.fetch = async (url, opts = {}) => { const u = String(url); const ok = (j) => ({ ok: true, status: 200, headers: { get: () => "0-0/1" }, text: async () => JSON.stringify(j) }); if (u.includes("/auth/v1/user")) return { ok: true, status: 200, json: async () => ({ id: UID }) }; if (u.includes("profiles?id=eq.")) return ok([{ id: UID, is_admin: true }]); const now = new Date().toISOString(); if (u.includes("lesson_progress")) return ok([{ completed_at: now, lesson_slug: "html-links" }, { completed_at: now, lesson_slug: "html-links" }]); if (u.includes("library_courses")) return { ok: false, status: 404, text: async () => "no table" }; return ok([{ created_at: now, issued_at: now }]); };
+    const r = await asAdmin("analytics", { weeks: 8 }); assert.strictEqual(r.code, 200); assert.strictEqual(r.body.labels.length, 8);
+    Object.values(r.body.series).forEach((a) => assert.strictEqual(a.length, 8)); assert.strictEqual(r.body.series.completions[7], 2); assert.strictEqual(r.body.series.signups[7], 1); assert.strictEqual(r.body.series.uploads.reduce((p, c) => p + c, 0), 0); assert.strictEqual(r.body.topLessons[0].slug, "html-links");
+    global.fetch = mockFetch({ admin: false }); assert.strictEqual((await asAdmin("analytics")).code, 403);
+  });
   console.log(`\n${passed} passed, ${failed} failed`); process.exit(failed ? 1 : 0);
 })();

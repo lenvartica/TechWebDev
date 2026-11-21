@@ -32,6 +32,25 @@ const actions = {
     const recent = await rest("GET", "audit_logs?select=action,target,created_at&order=created_at.desc&limit=8").catch(() => []);
     return { users, lessonCompletions: completions, validCertificates: certs, publishedArticles: published, activeAnnouncements: announcements, libraryCourses, recent: recent || [] };
   },
+  // Weekly time series for the dashboard charts (UTC weeks starting Monday). Each series fails soft to zeros.
+  async analytics(b) {
+    const weeks = Math.max(4, Math.min(26, Number(b.weeks) || 12));
+    const monday = (d) => { const x = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate())); x.setUTCDate(x.getUTCDate() - ((x.getUTCDay() + 6) % 7)); return x; };
+    const start = monday(new Date()); start.setUTCDate(start.getUTCDate() - 7 * (weeks - 1));
+    const labels = Array.from({ length: weeks }, (_, i) => { const d = new Date(start); d.setUTCDate(d.getUTCDate() + 7 * i); return d.toISOString().slice(0, 10); });
+    const since = encodeURIComponent(start.toISOString());
+    const bucket = async (query, field, extra) => {
+      const out = new Array(weeks).fill(0), by = {};
+      try {
+        const rows = await rest("GET", `${query}${query.includes("?") ? "&" : "?"}${field}=gte.${since}&select=${field}${extra ? "," + extra : ""}&limit=10000`);
+        for (const r of rows || []) { const t = Date.parse(r[field]); if (Number.isNaN(t)) continue; const i = Math.floor((monday(new Date(t)) - start) / 604800000); if (i >= 0 && i < weeks) out[i]++; if (extra && r[extra]) by[r[extra]] = (by[r[extra]] || 0) + 1; }
+      } catch { /* table missing or unreachable: leave zeros */ }
+      return { out, by };
+    };
+    const [signups, completions, certificates, uploads] = await Promise.all([bucket("profiles", "created_at"), bucket("lesson_progress?completed=eq.true", "completed_at", "lesson_slug"), bucket("certificates?revoked_at=is.null", "issued_at"), bucket("library_courses", "created_at")]);
+    const topLessons = Object.entries(completions.by).sort((a, c) => c[1] - a[1]).slice(0, 8).map(([slug, count]) => ({ slug, count }));
+    return { labels, series: { signups: signups.out, completions: completions.out, certificates: certificates.out, uploads: uploads.out }, topLessons };
+  },
   async "lessons.list"() {
     const [lessons, overrides] = await Promise.all([rest("GET", "lesson_catalog?select=slug,course_title,title,sort_order,video_id&order=course_slug.asc,sort_order.asc"), rest("GET", "lesson_video_overrides?select=lesson_slug,video_id,video_title,video_channel,updated_at")]);
     const map = new Map((overrides || []).map((o) => [o.lesson_slug, o]));

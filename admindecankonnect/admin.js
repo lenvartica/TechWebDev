@@ -44,6 +44,35 @@
   const fmt = (d) => (d ? new Date(d).toLocaleString() : "");
 
   const countUp = (el, n) => { const to = Number(n) || 0; if (matchMedia("(prefers-reduced-motion: reduce)").matches || to < 2) { el.textContent = to; return; } const t0 = performance.now(); const step = (t) => { const k = Math.min(1, (t - t0) / 900); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); };
+  // ---- Growth charts: weekly signups, completions, certificates and uploads (pure SVG, no libraries) ----
+  const SERIES = [["signups", "New students", "#425de5"], ["completions", "Lessons completed", "#6d9a12"], ["certificates", "Certificates", "#b88a0b"], ["uploads", "Library uploads", "#c4506f"]];
+  const svg = (tag, attrs = {}, ...kids) => { const e = document.createElementNS("http://www.w3.org/2000/svg", tag); Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v)); kids.forEach((c) => e.append(c)); return e; };
+  const growthPanel = () => {
+    const panel = $("section", { class: "panel growth" }); let weeks = 12; const on = new Set(["signups", "completions"]); let data = null;
+    const range = $("select", { "aria-label": "Time range" }, [[8, "Last 8 weeks"], [12, "Last 12 weeks"], [26, "Last 26 weeks"]].map(([v, l]) => $("option", { value: v }, l))); range.value = "12";
+    const chips = $("div", { class: "chips" }), plot = $("div", { class: "plot" }), tip = $("div", { class: "tip", hidden: "" }), summary = $("div", { class: "summary" }), tops = $("div", { class: "tops" });
+    const draw = () => {
+      if (!data) return; const W = 760, H = 260, m = { l: 36, r: 12, t: 14, b: 26 }, n = data.labels.length;
+      const act = SERIES.filter(([k]) => on.has(k)); const max = Math.max(1, ...act.flatMap(([k]) => data.series[k])); const nice = Math.max(4, Math.ceil(max / 4) * 4);
+      const x = (i) => m.l + (i * (W - m.l - m.r)) / Math.max(1, n - 1), y = (v) => H - m.b - (v / nice) * (H - m.t - m.b);
+      const g = svg("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Weekly activity chart", class: "chart" });
+      for (let t = 0; t <= 4; t++) { const v = (nice / 4) * t; g.append(svg("line", { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), class: "grid" })); const tx = svg("text", { x: m.l - 6, y: y(v) + 4, class: "ax", "text-anchor": "end" }); tx.textContent = Math.round(v); g.append(tx); }
+      data.labels.forEach((l, i) => { if (n <= 12 || i % 2 === 0) { const tx = svg("text", { x: x(i), y: H - 8, class: "ax", "text-anchor": i === n - 1 ? "end" : i === 0 ? "start" : "middle" }); tx.textContent = new Date(l).toLocaleDateString(undefined, { day: "numeric", month: "short" }); g.append(tx); } });
+      act.forEach(([k, , c]) => { const pts = data.series[k].map((v, i) => `${x(i)},${y(v)}`); g.append(svg("path", { d: `M${x(0)},${y(0)} L${pts.join(" L")} L${x(n - 1)},${y(0)} Z`, fill: c, opacity: ".12" }), svg("polyline", { points: pts.join(" "), fill: "none", stroke: c, "stroke-width": "2.5", "stroke-linejoin": "round", "stroke-linecap": "round", class: "line" })); data.series[k].forEach((v, i) => g.append(svg("circle", { cx: x(i), cy: y(v), r: 3.2, fill: c }))); });
+      const hover = svg("line", { y1: m.t, y2: H - m.b, class: "hover", visibility: "hidden" }); g.append(hover);
+      g.onpointermove = (e) => { const r = g.getBoundingClientRect(); const px = ((e.clientX - r.left) / r.width) * W; const i = Math.max(0, Math.min(n - 1, Math.round(((px - m.l) / (W - m.l - m.r)) * (n - 1)))); hover.setAttribute("x1", x(i)); hover.setAttribute("x2", x(i)); hover.setAttribute("visibility", "visible"); tip.hidden = false; tip.replaceChildren($("strong", {}, "Week of " + new Date(data.labels[i]).toLocaleDateString(undefined, { day: "numeric", month: "short" })), ...act.map(([k, l, c]) => $("div", {}, $("i", { style: `background:${c}` }), `${l}: ${data.series[k][i]}`))); tip.style.left = Math.min(Math.max(8, (x(i) / W) * r.width - 70), r.width - 160) + "px"; };
+      g.onpointerleave = () => { tip.hidden = true; hover.setAttribute("visibility", "hidden"); };
+      plot.replaceChildren(g, tip);
+      const sum = (a) => a.reduce((p, c) => p + c, 0), last = (a) => a[a.length - 1], prev = (a) => a[a.length - 2] || 0;
+      summary.replaceChildren(...SERIES.map(([k, l, c]) => { const a = data.series[k], d = last(a) - prev(a); return $("div", { class: "sum" }, $("span", { style: `color:${c}` }, l), $("strong", {}, sum(a)), $("small", {}, `${last(a)} this week `, $("em", { class: d >= 0 ? "up" : "down" }, `${d >= 0 ? "▲" : "▼"} ${Math.abs(d)} vs last`))); }));
+      tops.replaceChildren($("h4", {}, "Most completed lessons"), data.topLessons.length ? $("ol", {}, data.topLessons.map((t) => $("li", {}, $("span", {}, t.slug), $("b", {}, t.count)))) : $("p", { class: "muted" }, "No completions in this period yet."));
+    };
+    const chipsDraw = () => chips.replaceChildren(...SERIES.map(([k, l, c]) => $("button", { type: "button", class: "chipbtn", "aria-pressed": String(on.has(k)), style: `--c:${c}`, onclick: () => { on.has(k) ? (on.size > 1 && on.delete(k)) : on.add(k); chipsDraw(); draw(); } }, $("i", { style: `background:${c}` }), l)));
+    const load = () => run(async () => { data = await call("analytics", { weeks }); draw(); say(""); });
+    range.onchange = () => { weeks = Number(range.value); load(); };
+    panel.append($("div", { class: "growth-head" }, $("h3", {}, "Growth over time"), range), chips, plot, summary, tops); chipsDraw(); load();
+    return panel;
+  };
   tabs.Overview = (v) => run(async () => {
     const o = await call("overview");
     const stats = [["Students", o.users, "☺", "blue", "Students"], ["Lesson completions", o.lessonCompletions, "✔", "lime", "Students"], ["Certificates", o.validCertificates, "★", "amber", "Certificates"], ["Library PDFs", o.libraryCourses, "▤", "rose", "Library"], ["Published articles", o.publishedArticles, "✎", "violet", "Articles"], ["Announcements", o.activeAnnouncements, "✦", "sky", "Announcements"]];
@@ -53,7 +82,7 @@
     const actions = $("div", { class: "quick" }, [["▤ Upload a PDF course", "Library"], ["✎ Write an article", "Articles"], ["✦ Post an announcement", "Announcements"], ["▶ Assign a lesson video", "Videos"]].map(([l, t]) => $("button", { type: "button", onclick: () => show(t) }, l)));
     const feed = $("ul", { class: "feed" }, (o.recent || []).length ? o.recent.map((l) => $("li", {}, $("span", { class: "dot" }), $("span", {}, $("strong", {}, l.action), l.target ? ` · ${String(l.target).slice(0, 40)}` : ""), $("time", {}, fmt(l.created_at)))) : [$("li", {}, "No activity yet. Your first upload will show here.")]);
     v.replaceChildren($("section", { class: "welcome" }, $("div", {}, $("p", { class: "eyebrow" }, new Date().toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" })), $("h2", {}, `${greet}, ${me}.`), $("p", {}, "Here is how the school is doing right now. Click any card to jump in.")), actions), cards,
-      $("section", { class: "panel" }, $("h3", {}, "Recent activity"), feed)); say("");
+      growthPanel(), $("section", { class: "panel" }, $("h3", {}, "Recent activity"), feed)); say("");
   });
 
   tabs.Videos = (v) => run(async () => {
