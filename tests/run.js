@@ -72,7 +72,7 @@ process.env.PUBLIC_SITE_URL = "https://techswebdevs.decankonnect.co.ke";
     }
   });
   await test("internal clean links all resolve to a known route", () => {
-    const known = new Set(["/", "/courses/", "/playground/", "/tutor/", "/pro/", "/references/", "/login/", "/signup/", "/account/", "/privacy/", "/terms/", "/certificates/"]);
+    const known = new Set(["/", "/courses/", "/playground/", "/tutor/", "/pro/", "/references/", "/library/", "/login/", "/signup/", "/account/", "/privacy/", "/terms/", "/certificates/"]);
     for (const f of fs.readdirSync(root).filter((f) => (f.endsWith(".html") && !f.startsWith("google")) || f === "app.js")) {
       const s = fs.readFileSync(path.join(root, f), "utf8");
       for (const m of s.matchAll(/href="(\/[a-z-]*\/?)(?:[?#][^"]*)?"/g)) if (!m[1].startsWith("/lessons/") && !m[1].startsWith("/courses/") && m[1] !== "/favicon.svg") assert(known.has(m[1]), f + " -> " + m[1]);

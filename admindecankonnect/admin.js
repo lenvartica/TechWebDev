@@ -32,6 +32,62 @@
     v.replaceChildren($("p", {}, "IDs are checked against YouTube before they are saved. Lessons showing “Default” still use the built-in video."), table(["Course", "Lesson", "Current", "Video ID", "", ""], rows)); say("");
   });
 
+  // ---- Library: free PDF courses (cybersecurity, ethical hacking, ...). Files go straight to Supabase Storage (admins only). ----
+  const LIB_CATS = [["cybersecurity", "Cybersecurity"], ["ethical-hacking", "Ethical hacking"], ["networking", "Networking"], ["linux", "Linux & servers"], ["web-development", "Web development"], ["programming", "Programming"], ["digital-forensics", "Digital forensics"], ["cloud-devops", "Cloud & DevOps"], ["ai-data", "AI & data"], ["other", "Other"]];
+  const IMG_EXT = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
+  const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : "xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx".replace(/x/g, () => ((Math.random() * 16) | 0).toString(16)));
+  const pub = (path) => (path ? db.storage.from("library").getPublicUrl(path).data.publicUrl : "");
+  const upload = async (file, prefix, ext) => { const path = `${prefix}/${uuid()}.${ext}`; const { error } = await db.storage.from("library").upload(path, file, { contentType: file.type, upsert: false, cacheControl: "31536000" }); if (error) throw new Error(`Upload failed: ${error.message}`); return path; };
+  const checkImage = (file, label, maxMb) => { if (!IMG_EXT[file.type]) throw new Error(`${label} must be a JPG, PNG or WebP image.`); if (file.size > maxMb * 1048576) throw new Error(`${label} must be under ${maxMb} MB.`); };
+  const checkPdf = async (file) => { if (file.type !== "application/pdf") throw new Error("The course file must be a PDF."); if (file.size > 100 * 1048576) throw new Error("The PDF must be under 100 MB."); const head = new TextDecoder().decode(await file.slice(0, 5).arrayBuffer()); if (!head.startsWith("%PDF")) throw new Error("That file is not a real PDF."); };
+
+  tabs.Library = (v) => run(async () => {
+    const { courses } = await call("library.list");
+    const known = new Map(); courses.forEach((c) => { if (!known.has(c.uploader_name)) known.set(c.uploader_name, c.uploader_photo_path); });
+    const f = {}; const field = (name, label, el, hint) => { f[name] = el; return [$("label", {}, label), el, hint ? $("small", {}, hint) : ""]; };
+    const category = $("select", {}, LIB_CATS.map(([k, l]) => $("option", { value: k }, l)));
+    const level = $("select", {}, ["beginner", "intermediate", "advanced"].map((l) => $("option", { value: l }, l)));
+    const status = $("select", {}, [["published", "Published (free for everyone)"], ["draft", "Draft (hidden)"]].map(([k, l]) => $("option", { value: k }, l)));
+    const desc = $("textarea", { maxlength: "400", placeholder: "Two or three sentences on what learners will gain." }); desc.style.minHeight = "6rem";
+    const reuse = $("select", {}, [$("option", { value: "" }, "— new uploader —"), ...[...known.keys()].map((n) => $("option", { value: n }, n))]);
+    const photoNote = $("small", {}, "");
+    let reusedPhoto = null;
+    reuse.onchange = () => { reusedPhoto = reuse.value ? known.get(reuse.value) || null : null; f.uploader.value = reuse.value; photoNote.textContent = reusedPhoto ? "Using this uploader's saved profile photo (choose a file below to replace it)." : ""; };
+    const fileIn = (accept) => $("input", { type: "file", accept });
+    const form = $("div", {}, $("h2", {}, "Upload a new PDF course"),
+      $("p", {}, "Free for every visitor. Only upload material you wrote or have permission to share. Security content is for authorised, legal learning."),
+      field("title", "Course title", $("input", { maxlength: "160" })), field("desc", "Short description (10–400 characters)", desc),
+      field("category", "Category", category), field("level", "Level", level),
+      $("label", {}, "Reuse a previous uploader"), reuse,
+      field("uploader", "Uploaded by (name shown publicly)", $("input", { maxlength: "80" })),
+      field("photo", "Uploader profile photo (JPG/PNG/WebP, max 3 MB)", fileIn("image/jpeg,image/png,image/webp")), photoNote,
+      field("cover", "Cover photo (JPG/PNG/WebP, max 5 MB, landscape works best)", fileIn("image/jpeg,image/png,image/webp")),
+      field("pdf", "Course PDF (max 100 MB)", fileIn("application/pdf")), field("status", "Visibility", status),
+      $("p", {}, $("button", { type: "button", onclick: () => run(async () => {
+        const pdf = f.pdf.files[0], cover = f.cover.files[0], photo = f.photo.files[0];
+        if (!f.title.value.trim() || !desc.value.trim() || !f.uploader.value.trim()) throw new Error("Title, description and uploaded-by name are required.");
+        if (!pdf || !cover) throw new Error("Choose both a PDF and a cover photo.");
+        await checkPdf(pdf); checkImage(cover, "The cover photo", 5); if (photo) checkImage(photo, "The profile photo", 3);
+        say("Uploading files… keep this tab open.");
+        const uploaded = [];
+        try {
+          const pdfPath = await upload(pdf, "pdf", "pdf"); uploaded.push(pdfPath);
+          const coverPath = await upload(cover, "cover", IMG_EXT[cover.type]); uploaded.push(coverPath);
+          const photoPath = photo ? await upload(photo, "avatar", IMG_EXT[photo.type]) : reusedPhoto;
+          await call("library.save", { title: f.title.value, description: desc.value, category: category.value, level: level.value, status: status.value, uploader_name: f.uploader.value, uploader_photo_path: photoPath, cover_path: coverPath, pdf_path: pdfPath, pdf_bytes: pdf.size });
+        } catch (e) { if (uploaded.length) await db.storage.from("library").remove(uploaded).catch(() => {}); throw e; }
+        show("Library"); say("Course published. It is free for everyone on the Library page.");
+      }) }, "Upload course")));
+    const list = table(["Cover", "Course", "Uploaded by", "Status", "", ""], courses.map((c) => [
+      $("img", { src: pub(c.cover_path), alt: "", width: "72", height: "48", style: "object-fit:cover;border-radius:4px" }),
+      $("span", {}, $("strong", {}, c.title), $("br"), `${c.category} · ${c.level} · ${c.pdf_bytes ? (c.pdf_bytes / 1048576).toFixed(1) + " MB" : ""}`),
+      $("span", { style: "display:flex;align-items:center;gap:.4rem" }, c.uploader_photo_path ? $("img", { src: pub(c.uploader_photo_path), alt: "", width: "28", height: "28", style: "border-radius:50%;object-fit:cover" }) : "", c.uploader_name),
+      c.status,
+      $("button", { type: "button", onclick: () => run(async () => { await call("library.status", { id: c.id, status: c.status === "published" ? "draft" : "published" }); show("Library"); }) }, c.status === "published" ? "Unpublish" : "Publish"),
+      $("button", { type: "button", class: "danger", onclick: () => { if (confirm(`Permanently delete “${c.title}” and its files?`)) run(async () => { await call("library.delete", { id: c.id, confirm: true }); show("Library"); }); } }, "Delete")]));
+    v.replaceChildren(form, $("h2", {}, `Library (${courses.length})`), list); say("");
+  });
+
   tabs.Articles = (v) => run(async () => {
     const { articles } = await call("article.list");
     const form = (a = {}) => {

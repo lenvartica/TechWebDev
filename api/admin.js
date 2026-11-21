@@ -5,6 +5,8 @@ const { rest, requireAdmin, HttpError, UUID } = require("../lib/supa");
 const SLUG = /^[a-z0-9][a-z0-9-]{0,80}$/;
 const VIDEO = /^[A-Za-z0-9_-]{11}$/;
 const CERT = /^DKS-\d{4}-\d{6}$/;
+const LIB_COVER = /^cover\/[0-9a-f-]{36}\.(jpg|png|webp)$/, LIB_AVATAR = /^avatar\/[0-9a-f-]{36}\.(jpg|png|webp)$/, LIB_PDF = /^pdf\/[0-9a-f-]{36}\.pdf$/;
+const LIB_CATEGORIES = require("../lib/library").CATEGORIES.map((c) => c[0]);
 const hits = new Map(); // best-effort per-instance rate limit (serverless instances are not shared)
 
 const str = (v, max, name, { required = true } = {}) => {
@@ -96,6 +98,40 @@ const actions = {
     confirmed(b); const n = str(b.certificate_number, 20, "certificate_number"); if (!CERT.test(n)) throw new HttpError(400, "Invalid certificate number.");
     const r = await rest("PATCH", `certificates?certificate_number=eq.${n}`, { body: { revoked_at: null, revoked_reason: null } });
     if (!r || !r[0]) throw new HttpError(404, "Certificate not found."); await audit(actor, "certificate.restore", n); return { restored: n };
+  },
+  // ---- Free PDF course library. Files are uploaded by the admin's browser straight to Supabase Storage (RLS: admins only);
+  // this API validates the paths/metadata and writes the row with the service role. ----
+  async "library.list"() { return { courses: await rest("GET", "library_courses?select=*&order=created_at.desc&limit=300") }; },
+  async "library.save"(b, actor) {
+    const category = str(b.category, 40, "category"); if (!LIB_CATEGORIES.includes(category)) throw new HttpError(400, "Unknown category.");
+    const level = b.level || "beginner"; if (!["beginner", "intermediate", "advanced"].includes(level)) throw new HttpError(400, "Invalid level.");
+    const status = b.status || "published"; if (!["draft", "published"].includes(status)) throw new HttpError(400, "Invalid status.");
+    const title = str(b.title, 160, "title"), description = str(b.description, 400, "description");
+    if (title.length < 3) throw new HttpError(400, "Title is too short."); if (description.length < 10) throw new HttpError(400, "Write a short description (at least 10 characters).");
+    const uploader = str(b.uploader_name, 80, "uploaded by name"); if (uploader.length < 2) throw new HttpError(400, "Uploaded-by name is too short.");
+    const cover = str(b.cover_path, 80, "cover photo"), pdf = str(b.pdf_path, 80, "PDF");
+    const photo = str(b.uploader_photo_path, 80, "uploader photo", { required: false });
+    if (!LIB_COVER.test(cover)) throw new HttpError(400, "Invalid cover photo path."); if (!LIB_PDF.test(pdf)) throw new HttpError(400, "Invalid PDF path."); if (photo && !LIB_AVATAR.test(photo)) throw new HttpError(400, "Invalid uploader photo path.");
+    const bytes = Number(b.pdf_bytes); if (b.pdf_bytes !== undefined && b.pdf_bytes !== null && !(Number.isInteger(bytes) && bytes > 0 && bytes <= 104857600)) throw new HttpError(400, "Invalid PDF size.");
+    const row = { title, description, category, level, status, uploader_name: uploader, uploader_photo_path: photo || null, cover_path: cover, pdf_path: pdf, pdf_bytes: bytes || null, updated_at: new Date().toISOString() };
+    let saved;
+    if (b.id) { if (!UUID.test(b.id)) throw new HttpError(400, "Invalid id."); saved = await rest("PATCH", `library_courses?id=eq.${b.id}`, { body: row, prefer: "return=representation" }); }
+    else saved = await rest("POST", "library_courses", { body: row, prefer: "return=representation" });
+    await audit(actor, b.id ? "library.update" : "library.create", saved && saved[0] && saved[0].id, { title, category, status }); return { course: saved && saved[0] };
+  },
+  async "library.status"(b, actor) {
+    if (!UUID.test(b.id || "")) throw new HttpError(400, "Invalid id."); if (!["draft", "published"].includes(b.status)) throw new HttpError(400, "Invalid status.");
+    await rest("PATCH", `library_courses?id=eq.${b.id}`, { body: { status: b.status, updated_at: new Date().toISOString() }, prefer: "return=minimal" }); await audit(actor, "library.status", b.id, { status: b.status }); return { updated: true };
+  },
+  async "library.delete"(b, actor) {
+    confirmed(b); if (!UUID.test(b.id || "")) throw new HttpError(400, "Invalid id.");
+    const rows = await rest("GET", `library_courses?id=eq.${b.id}&select=id,pdf_path,cover_path,uploader_photo_path`); if (!rows || !rows[0]) throw new HttpError(404, "Not found.");
+    await rest("DELETE", `library_courses?id=eq.${b.id}`, { prefer: "return=minimal" });
+    // Best effort: remove the PDF and cover. The uploader photo is kept when another course still uses it.
+    const paths = [rows[0].pdf_path, rows[0].cover_path];
+    if (rows[0].uploader_photo_path) { const others = await rest("GET", `library_courses?uploader_photo_path=eq.${encodeURIComponent(rows[0].uploader_photo_path)}&select=id&limit=1`); if (!others || !others.length) paths.push(rows[0].uploader_photo_path); }
+    try { const { url, service } = { url: process.env.SUPABASE_URL, service: process.env.SUPABASE_SERVICE_ROLE_KEY }; await fetch(`${url}/storage/v1/object/library`, { method: "DELETE", headers: { apikey: service, Authorization: `Bearer ${service}`, "Content-Type": "application/json" }, body: JSON.stringify({ prefixes: paths }) }); } catch (e) { console.error("Library file cleanup failed:", e.message); }
+    await audit(actor, "library.delete", b.id); return { deleted: true };
   },
   async "audit.list"() { return { logs: await rest("GET", "audit_logs?select=id,actor_id,action,target,detail,created_at&order=created_at.desc&limit=200") }; }
 };

@@ -67,5 +67,28 @@ const asAdmin = (action, body = {}, token = "good") => call(adm, { headers: toke
     for (const f of fs.readdirSync(root).filter((f) => f.endsWith(".html") && !f.startsWith("google")).concat(["app.js", "curriculum.js"])) assert(!fs.readFileSync(path.join(root, f), "utf8").includes("admindecankonnect"), "linked from " + f);
     assert(!/password\s*[:=]\s*["'][^"']+["']/i.test(fs.readFileSync(path.join(root, "admindecankonnect/admin.js"), "utf8")));
   });
+  await test("library.save validates category, file paths and metadata, then writes row + audit log", async () => {
+    const good = { title: "Intro to Ethical Hacking", description: "Legal, hands-on basics of penetration testing.", category: "ethical-hacking", level: "beginner", uploader_name: "Amina Otieno", cover_path: `cover/${UID}.jpg`, pdf_path: `pdf/${UID}.pdf`, uploader_photo_path: `avatar/${UID}.png`, pdf_bytes: 2048 };
+    global.fetch = mockFetch();
+    for (const bad of [{ category: "hax" }, { pdf_path: "pdf/../../x.pdf" }, { cover_path: `cover/${UID}.gif` }, { uploader_photo_path: "http://evil/x.png" }, { uploader_name: "" }, { description: "short" }, { pdf_bytes: -5 }, { level: "god" }])
+      assert.strictEqual((await asAdmin("library.save", { ...good, ...bad })).code, 400, JSON.stringify(bad));
+    store.calls = []; const r = await asAdmin("library.save", good); assert.strictEqual(r.code, 200);
+    assert(store.calls.some((c) => c.url.includes("rest/v1/library_courses") && c.method === "POST")); assert(store.calls.some((c) => c.url.includes("audit_logs")));
+  });
+  await test("library.delete needs confirm and library endpoints reject non-admins", async () => {
+    global.fetch = mockFetch(); assert.strictEqual((await asAdmin("library.delete", { id: UID })).code, 400);
+    global.fetch = mockFetch({ admin: false }); assert.strictEqual((await asAdmin("library.list")).code, 403);
+  });
+  await test("library migration: public read of published only, admin-only storage writes, size and mime limits", () => {
+    const sql = fs.readFileSync(path.join(__dirname, "../supabase/migrations/20261122_library.sql"), "utf8");
+    assert(sql.includes("enable row level security") && sql.includes("using (status = 'published')"));
+    assert(/Admins can upload library files[\s\S]*is_admin/.test(sql) && /Admins can delete library files[\s\S]*is_admin/.test(sql));
+    assert(sql.includes("application/pdf") && sql.includes("104857600")); assert(!/for insert to anon|grant insert|grant update|grant delete|\bdrop table\b|\btruncate\b/i.test(sql));
+  });
+  await test("library page, script and admin tab exist; admin tab validates PDF magic bytes", () => {
+    ["library.html", "library.js"].forEach((f) => assert(fs.existsSync(path.join(__dirname, "..", f)), f));
+    const a = fs.readFileSync(path.join(__dirname, "../admindecankonnect/admin.js"), "utf8"); assert(a.includes("tabs.Library") && a.includes("%PDF"));
+    const l = fs.readFileSync(path.join(__dirname, "../library.js"), "utf8"); assert(!/innerHTML = [^;]*\$\{c\.(title|description|uploader_name)\}/.test(l), "unescaped interpolation"); assert(!/service_role/i.test(l));
+  });
   console.log(`\n${passed} passed, ${failed} failed`); process.exit(failed ? 1 : 0);
 })();
