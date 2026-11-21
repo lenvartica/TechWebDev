@@ -23,6 +23,7 @@
     <script src="/curriculum.js" defer></script>
     <script src="/app.js" defer></script>
     <script src="/fx.js" defer></script>
+    <script src="/ui.js" defer></script>
   </head>
   <body data-page="home">
     <header class="site-header app-header">
@@ -146,6 +147,42 @@
       </section>
 
       <section class="about-strip" id="about"><span class="about-mark" aria-hidden="true">TW.</span><p>We think the best way to learn the web is to make a bit of it. Start scrappy. Stay curious. Keep going.</p><span class="about-signoff">THAT'S THE WHOLE THING.</span></section>
+    
+      <section class="why-section" aria-labelledby="why-title">
+        <div class="section-heading"><div><p class="eyebrow section-kicker">WHY IT WORKS</p><h2 id="why-title">Built to get you making things<span class="hero-period">.</span></h2><p class="section-intro">Short lessons, instant feedback and trusted references, all in one place.</p></div></div>
+        <div class="feature-grid">
+          <article class="feature"><span class="feature-ico tone-blue" aria-hidden="true">▶</span><h3>Learn by doing</h3><p>Every lesson has a live editor. Change the code, press run, see what happens.</p></article>
+          <article class="feature"><span class="feature-ico tone-lime" aria-hidden="true">✔</span><h3>Quizzes and certificates</h3><p>Check your understanding, save progress and earn a certificate you can verify.</p></article>
+          <article class="feature"><span class="feature-ico tone-rose" aria-hidden="true">▤</span><h3>Free PDF library</h3><p>Cybersecurity, ethical hacking and networking guides, free to read and download.</p></article>
+          <article class="feature"><span class="feature-ico tone-violet" aria-hidden="true">✦</span><h3>An AI tutor</h3><p>Stuck on a bug? Ask for a hint that helps you reason it through.</p></article>
+          <article class="feature"><span class="feature-ico tone-amber" aria-hidden="true">☰</span><h3>Trusted references</h3><p>Every lesson links to MDN, web.dev and W3C so you learn from the source.</p></article>
+          <article class="feature"><span class="feature-ico tone-sky" aria-hidden="true">◎</span><h3>Built in Kenya</h3><p>Made by Lenny Muriuki at Decan Konnect Technologies for learners everywhere.</p></article>
+        </div>
+      </section>
+
+      <section class="explore-section" aria-labelledby="explore-title">
+        <div class="section-heading"><div><p class="eyebrow section-kicker">EXPLORE</p><h2 id="explore-title">Choose your direction<span class="hero-period">.</span></h2></div></div>
+        <div class="tabs" data-tabs>
+          <div class="tablist" role="tablist" aria-label="Learning directions">
+            <button class="tab" role="tab" id="tab-web" aria-controls="panel-web" aria-selected="true" type="button">Web development</button>
+            <button class="tab" role="tab" id="tab-security" aria-controls="panel-security" aria-selected="false" type="button">Cybersecurity</button>
+            <button class="tab" role="tab" id="tab-practice" aria-controls="panel-practice" aria-selected="false" type="button">Practice and tools</button>
+          </div>
+          <div class="tabpanel" role="tabpanel" id="panel-web" aria-labelledby="tab-web"><div><h3>HTML, CSS and JavaScript from zero</h3><p>Follow three courses in order: structure with HTML, design with CSS, behaviour with JavaScript. Finish each with a capstone you can show people.</p><a class="button button-lime" href="/courses/">Browse the courses ↗</a></div><ul class="tick-list"><li>72+ hands-on lessons</li><li>Live code editor in every lesson</li><li>Quizzes that save your progress</li></ul></div>
+          <div class="tabpanel" role="tabpanel" id="panel-security" aria-labelledby="tab-security" hidden><div><h3>Cybersecurity and ethical hacking</h3><p>Read free PDF courses on security basics, networking, Linux and ethical hacking. Learn to protect systems and test only what you own or have written permission to test.</p><a class="button button-lime" href="/library/">Open the library ↗</a></div><ul class="tick-list"><li>Free to read and download</li><li>Uploaded by real contributors</li><li>Filter by category and search</li></ul></div>
+          <div class="tabpanel" role="tabpanel" id="panel-practice" aria-labelledby="tab-practice" hidden><div><h3>A playground, references and cheat sheets</h3><p>Experiment in the code playground with ready-made templates and device previews, then look things up in the reference library.</p><a class="button button-lime" href="/playground/">Open the playground ↗</a> <a class="text-link" href="/references/">References ↗</a></div><ul class="tick-list"><li>HTML, CSS and JS editor tabs</li><li>Mobile, tablet and desktop preview</li><li>Copy-ready cheat sheets</li></ul></div>
+        </div>
+      </section>
+
+      <section class="faq-section" aria-labelledby="faq-title">
+        <div class="section-heading"><div><p class="eyebrow section-kicker">QUESTIONS</p><h2 id="faq-title">Good to know<span class="hero-period">.</span></h2></div></div>
+        <div class="faq">
+          <details class="faq-item"><summary>Do I need any experience?</summary><p>No. The first lessons assume you have never written code. All you need is a browser.</p></details>
+          <details class="faq-item"><summary>Is it really free?</summary><p>Foundation lessons and the PDF library are free. Pro adds advanced projects and certificates. See the Pro page for details.</p></details>
+          <details class="faq-item"><summary>Is the ethical hacking material legal?</summary><p>It is for learning. Only test systems you own or have written permission to test, and always follow the law.</p></details>
+          <details class="faq-item"><summary>Can I share my own PDF course?</summary><p>Contributions are uploaded by the school's administrators. Get in touch through the contact links in the footer.</p></details>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer app-footer"><a class="brand footer-brand" href="#home"><span class="brand-mark" aria-hidden="true">T<span>W</span></span><span>Techs<span class="brand-light">WebDev</span></span></a><span>MADE FOR THE MAKERS, THE TINKERERS, THE “I HAVE AN IDEA” PEOPLE.</span><a href="#home" class="back-top">BACK TO TOP ↑</a></footer>
