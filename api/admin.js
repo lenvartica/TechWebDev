@@ -157,6 +157,8 @@ const actions = {
   async "audit.list"() { return { logs: await rest("GET", "audit_logs?select=id,actor_id,action,target,detail,created_at&order=created_at.desc&limit=200") }; }
 };
 
+Object.assign(actions, require("../lib/admin-site")({ rest, HttpError, UUID, str, confirmed, httpsUrl, audit }));
+
 module.exports = async function adminHandler(request, response) {
   response.setHeader("Cache-Control", "no-store");
   response.setHeader("X-Robots-Tag", "noindex, nofollow");

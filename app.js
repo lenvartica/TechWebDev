@@ -166,7 +166,7 @@ async function renderCourses() {
 
 async function renderLesson() {
   const root = document.querySelector("#lesson-content");
-  if (!root || /^\/(articles|blog)\//.test(location.pathname)) return;
+  if (!root || /^\/(articles|blog|p)\//.test(location.pathname)) return;
   const pathMatch = location.pathname.match(/^\/lessons\/([a-z0-9-]+)\/?$/);
   const lesson = lessonFor(document.body.dataset.lesson || (pathMatch && pathMatch[1]) || new URLSearchParams(location.search).get("id"));
   if (!lesson) {
@@ -482,7 +482,11 @@ async function renderCertificates() {
     const certificate = (certificates || []).find((item) => item.id === certId);
     if (!certificate) return;
     const name = profile.display_name || session.user.email;
-    root.innerHTML = `<article class="certificate-paper"><p class="eyebrow">TECHSWEBDEV / COURSE COMPLETION</p><div class="certificate-mark">TW.</div><h2>Certificate of<br/>Completion</h2><p class="certificate-presented">This recognizes</p><h3>${escapeHtml(name)}</h3><p class="certificate-presented">for completing the learning path</p><h4>${escapeHtml(certificate.course_title)}</h4><div class="certificate-footer"><span>LENNY MURIUKI<br/><small>DECAN KONNECT TECHNOLOGIES · KENYA</small></span><span>CERTIFICATE NO.<br/><small>${escapeHtml(certificate.certificate_number || certificate.id)}</small></span></div>${certificate.certificate_number ? `<p class="certificate-presented">Verify at ${escapeHtml(location.origin)}/verify/${escapeHtml(certificate.certificate_number)}/ · Course-completion certificate issued by TECHS WEB DEV SCHOOL; not an accredited qualification.</p>` : ""}${certificate.revoked_at ? `<p><strong>This certificate has been revoked.</strong></p>` : ""}<button class="button button-lime no-print" type="button" onclick="window.print()">Print / save PDF ↗</button></article>`;
+    const site = await (window.TWD_SITE_READY || Promise.resolve({}));
+    const certCfg = (site.settings && site.settings.certificate) || {};
+    const sigs = certCfg.show_signatures === false ? [] : (site.signatures || []).filter((x) => /^https:\/\//.test(x.url)).slice(0, 2);
+    const signBlock = sigs.length ? sigs.map((x) => `<span class="cert-sign"><img src="${escapeHtml(x.url)}" alt="Signature of ${escapeHtml(x.name)}" loading="lazy"/><br/>${escapeHtml(x.name)}<br/><small>${escapeHtml(x.title || "")}</small></span>`).join("") : `<span>LENNY MURIUKI<br/><small>DECAN KONNECT TECHNOLOGIES · KENYA</small></span>`;
+    root.innerHTML = `<article class="certificate-paper"><p class="eyebrow">TECHSWEBDEV / COURSE COMPLETION</p><div class="certificate-mark">TW.</div><h2>Certificate of<br/>Completion</h2><p class="certificate-presented">This recognizes</p><h3>${escapeHtml(name)}</h3><p class="certificate-presented">for completing the learning path</p><h4>${escapeHtml(certificate.course_title)}</h4><div class="certificate-footer">${signBlock}<span>CERTIFICATE NO.<br/><small>${escapeHtml(certificate.certificate_number || certificate.id)}</small></span></div>${certificate.certificate_number ? `<p class="certificate-presented">Verify at ${escapeHtml(location.origin)}/verify/${escapeHtml(certificate.certificate_number)}/ · Course-completion certificate issued by TECHS WEB DEV SCHOOL; not an accredited qualification.${certCfg.note ? " " + escapeHtml(certCfg.note) : ""}</p>` : ""}${certificate.revoked_at ? `<p><strong>This certificate has been revoked.</strong></p>` : ""}<button class="button button-lime no-print" type="button" onclick="window.print()">Print / save PDF ↗</button></article>`;
   }
 }
 

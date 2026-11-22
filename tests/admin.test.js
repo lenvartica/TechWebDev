@@ -96,5 +96,41 @@ const asAdmin = (action, body = {}, token = "good") => call(adm, { headers: toke
     Object.values(r.body.series).forEach((a) => assert.strictEqual(a.length, 8)); assert.strictEqual(r.body.series.completions[7], 2); assert.strictEqual(r.body.series.signups[7], 1); assert.strictEqual(r.body.series.uploads.reduce((p, c) => p + c, 0), 0); assert.strictEqual(r.body.topLessons[0].slug, "html-links");
     global.fetch = mockFetch({ admin: false }); assert.strictEqual((await asAdmin("analytics")).code, 403);
   });
+  await test("site controls: non-admin blocked, inputs validated, settings and notifications saved", async () => {
+    global.fetch = mockFetch({ admin: false }); assert.strictEqual((await asAdmin("settings.save", { key: "footer", value: {} })).code, 403);
+    global.fetch = mockFetch(); store.calls = [];
+    assert.strictEqual((await asAdmin("settings.save", { key: "nope", value: {} })).code, 400);
+    assert.strictEqual((await asAdmin("settings.save", { key: "footer", value: { links: [{ label: "x", url: "javascript:alert(1)" }] } })).code, 400);
+    assert.strictEqual((await asAdmin("settings.save", { key: "seo", value: { og_image_url: "http://insecure.example/x.png" } })).code, 400);
+    const ok = await asAdmin("settings.save", { key: "footer", value: { text: "Hi", links: [{ label: "FAQ", url: "/p/faq/" }], socials: [{ label: "YT", url: "https://youtube.com/@x" }], evil: "dropped" } });
+    assert.strictEqual(ok.code, 200); assert(!store.calls.some((c) => c.body && String(c.body).includes("evil")));
+    assert.strictEqual((await asAdmin("notifications.save", { title: "Hello", kind: "promo", audience: "members", starts_at: "2026-11-22T10:00:00Z", ends_at: "2026-11-21T10:00:00Z" })).code, 400);
+    assert.strictEqual((await asAdmin("notifications.save", { title: "Hello", link_url: "//evil.example" })).code, 400);
+    assert.strictEqual((await asAdmin("notifications.save", { title: "Hello", link_url: "/courses/" })).code, 200);
+    assert.strictEqual((await asAdmin("notifications.delete", { id: UID })).code, 400);
+    assert.strictEqual((await asAdmin("pages.save", { slug: "admin", title: "x" })).code, 400);
+    assert.strictEqual((await asAdmin("pages.save", { slug: "faq", title: "FAQ", body_md: "## Hi", published: true })).code, 200);
+    assert.strictEqual((await asAdmin("signatures.save", { signer_name: "A", image_path: "signature/../../x.png" })).code, 400);
+    assert.strictEqual((await asAdmin("signatures.save", { signer_name: "A", image_path: `signature/${UID}.png` })).code, 200);
+  });
+  await test("public /api/site returns settings and fails soft", async () => {
+    const site = require("../api/site");
+    global.fetch = async (u) => { u = String(u); const ok = (j) => ({ ok: true, status: 200, headers: { get: () => "0-0/1" }, text: async () => JSON.stringify(j) });
+      if (u.includes("site_settings")) return ok([{ key: "footer", value: { text: "Hi" } }, { key: "secret", value: { x: 1 } }]); if (u.includes("signatures")) return ok([{ signer_name: "A", signer_title: "Dir", image_path: `signature/${UID}.png` }]); return ok([]); };
+    let r = await call(site, { query: {} }); const j = JSON.parse(r.body); assert.strictEqual(j.settings.footer.text, "Hi"); assert(!j.settings.secret); assert(j.signatures[0].url.includes("/site-assets/signature/"));
+    global.fetch = async () => { throw new Error("down"); }; r = await call(site, { query: {} }); assert.strictEqual(r.code, 200);
+  });
+  await test("social preview: pages carry og/twitter tags and image files exist", async () => {
+    const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8"); assert(html.includes('og:image') && html.includes('twitter:card'));
+    ["default", "css-essentials", "cybersecurity-fundamentals", "sql-essentials"].forEach((n) => assert(fs.existsSync(path.join(__dirname, "..", "og", n + ".png")), n));
+    global.fetch = mockFetch(); const r = await call(require("../api/page"), { query: { kind: "course", slug: "sql-essentials" } });
+    assert(r.body.includes('og:image" content="https://techswebdevs.decankonnect.co.ke/og/sql-essentials.png"') && r.body.includes("twitter:image"));
+    const l = await call(require("../api/page"), { query: { kind: "lesson", slug: "sql-intro-select" } }); assert(l.body.includes("/og/sql-essentials.png"));
+  });
+  await test("CMS page renders escaped markdown and 404s when missing", async () => {
+    global.fetch = async (u) => ({ ok: true, status: 200, headers: { get: () => "0-0/1" }, text: async () => JSON.stringify(String(u).includes("slug=eq.faq") ? [{ slug: "faq", title: "FAQ <b>", description: "d", body_md: "## Q\n<script>x</script>" }] : []) });
+    const r = await call(require("../api/page"), { query: { kind: "cms", slug: "faq" } }); assert.strictEqual(r.code, 200); assert(!r.body.includes("<script>x</script>")); assert(r.body.includes("/p/faq/"));
+    assert.strictEqual((await call(require("../api/page"), { query: { kind: "cms", slug: "nope" } })).code, 404);
+  });
   console.log(`\n${passed} passed, ${failed} failed`); process.exit(failed ? 1 : 0);
 })();

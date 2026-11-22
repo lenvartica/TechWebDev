@@ -3,7 +3,7 @@
   "trailingSlash": true,
   "functions": {
     "api/page.js": {
-      "includeFiles": "{lesson.html,courses.html,404.html,curriculum.js,lesson-content.js}"
+      "includeFiles": "{lesson.html,courses.html,404.html,curriculum.js,lesson-content.js,og/*.png}"
     },
     "api/sitemap.js": {
       "includeFiles": "curriculum.js"
@@ -87,6 +87,10 @@
     {
       "source": "/courses/:slug/",
       "destination": "/api/page?kind=course&slug=:slug"
+    },
+    {
+      "source": "/p/:slug/",
+      "destination": "/api/page?kind=cms&slug=:slug"
     },
     {
       "source": "/certificates/",

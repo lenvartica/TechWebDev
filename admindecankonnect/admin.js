@@ -15,7 +15,7 @@
   const run = async (fn) => { try { say("Working…"); await fn(); document.body.classList.remove("is-busy"); } catch (e) { say(e.message, true); } };
 
   const tabs = {};
-  const ICON = { Overview: "◎", Videos: "▶", Library: "▤", Articles: "✎", Announcements: "✦", Certificates: "✔", Students: "☺", Audit: "☰" };
+  const ICON = { Overview: "◎", Videos: "▶", Library: "▤", Articles: "✎", Announcements: "✦", Notifications: "🔔", Pages: "▭", "Site settings": "⚙", Signatures: "✍", Certificates: "✔", Students: "☺", Audit: "☰" };
   const theme = (() => { try { return localStorage.getItem("adm-theme") || "light"; } catch { return "light"; } })();
   document.documentElement.dataset.theme = theme;
   let me = "Admin";
@@ -179,6 +179,92 @@
       table(["Message", "Active", "Created", "", ""], announcements.map((a) => [a.message, a.active ? "yes" : "no", fmt(a.created_at),
         $("button", { type: "button", onclick: () => run(async () => { await call("announcement.save", { id: a.id, message: a.message, active: !a.active }); show("Announcements"); }) }, a.active ? "Deactivate" : "Activate"),
         $("button", { type: "button", class: "danger", onclick: () => { if (confirm("Delete this announcement?")) run(async () => { await call("announcement.delete", { id: a.id, confirm: true }); show("Announcements"); }); } }, "Delete")]))); say("");
+  });
+
+  // ---- Site controls: notifications, pages, settings (footer, social, link previews, certificates) and signatures ----
+  const lines = (arr) => (arr || []).map((l) => `${l.label} | ${l.url}`).join("\n");
+  const parseLines = (t) => t.split("\n").map((x) => x.trim()).filter(Boolean).map((x) => { const [label, ...u] = x.split("|"); return { label: (label || "").trim(), url: u.join("|").trim() }; });
+  const toLocal = (d) => { if (!d) return ""; const x = new Date(d); return new Date(x.getTime() - x.getTimezoneOffset() * 60000).toISOString().slice(0, 16); };
+  const field = (f, name, label, el) => { f[name] = el; return [$("label", {}, label), el]; };
+  const sel = (opts, val) => { const s = $("select", {}, opts.map((o) => $("option", { value: o }, o))); s.value = val; return s; };
+  const check = (checked) => { const c = $("input", { type: "checkbox" }); c.checked = !!checked; return c; };
+
+  tabs.Notifications = (v) => run(async () => {
+    const { notifications } = await call("notifications.list");
+    const form = (n = {}) => {
+      const f = {}; const body = $("textarea", { maxlength: "600", rows: "3" }); body.value = n.body || "";
+      f.pinned = check(n.pinned); f.active = check(n.active !== false);
+      return $("div", { class: "panel" }, $("h2", {}, n.id ? "Edit notification" : "New notification"),
+        field(f, "title", "Title", $("input", { maxlength: "120", value: n.title || "" })), field(f, "body", "Message (optional, ≤600 chars)", body), field(f, "link_url", "Link (optional: /courses/ or https://…)", $("input", { value: n.link_url || "" })),
+        field(f, "kind", "Style", sel(["info", "success", "warning", "promo"], n.kind || "info")), field(f, "audience", "Who sees it", sel(["all", "guests", "members", "pro"], n.audience || "all")),
+        field(f, "starts_at", "Show from", $("input", { type: "datetime-local", value: toLocal(n.starts_at || new Date()) })), field(f, "ends_at", "Hide after (optional)", $("input", { type: "datetime-local", value: toLocal(n.ends_at) })),
+        $("label", {}, f.pinned, " Pin as a top banner until dismissed"), $("label", {}, f.active, " Active"),
+        $("p", {}, $("button", { type: "button", onclick: () => run(async () => { await call("notifications.save", { id: n.id, title: f.title.value, body: f.body.value, link_url: f.link_url.value, kind: f.kind.value, audience: f.audience.value, pinned: f.pinned.checked, active: f.active.checked, starts_at: f.starts_at.value ? new Date(f.starts_at.value).toISOString() : null, ends_at: f.ends_at.value ? new Date(f.ends_at.value).toISOString() : null }); say("Notification saved."); show("Notifications"); }) }, n.id ? "Save changes" : "Publish notification")));
+    };
+    const editor = $("div", {}, form());
+    const state = (n) => (!n.active ? "off" : n.ends_at && Date.parse(n.ends_at) < Date.now() ? "expired" : Date.parse(n.starts_at) > Date.now() ? "scheduled" : "live");
+    const list = table(["Title", "Style", "Audience", "Status", "Window", "", "", ""], notifications.map((n) => [n.title, n.kind, n.audience, state(n), `${fmt(n.starts_at)}${n.ends_at ? " → " + fmt(n.ends_at) : ""}`,
+      $("button", { type: "button", onclick: () => { editor.replaceChildren(form(n)); editor.scrollIntoView(); } }, "Edit"),
+      $("button", { type: "button", onclick: () => run(async () => { await call("notifications.save", { ...n, active: !n.active }); show("Notifications"); }) }, n.active ? "Turn off" : "Turn on"),
+      $("button", { type: "button", class: "danger", onclick: () => { if (confirm(`Delete “${n.title}”?`)) run(async () => { await call("notifications.delete", { id: n.id, confirm: true }); show("Notifications"); }); } }, "Delete")]));
+    v.replaceChildren($("p", {}, "Notifications appear in the bell on every page. Visitors can mark them as read."), list, editor); say("");
+  });
+
+  tabs.Pages = (v) => run(async () => {
+    const { pages } = await call("pages.list");
+    const form = (p = {}) => {
+      const f = {}; const ta = $("textarea", { rows: "14" }); ta.value = p.body_md || ""; f.published = check(p.published); f.show_in_footer = check(p.show_in_footer);
+      return $("div", { class: "panel" }, $("h2", {}, p.slug ? `Edit page /p/${p.slug}/` : "New page"),
+        field(f, "title", "Title", $("input", { maxlength: "120", value: p.title || "" })), field(f, "slug", "Slug (address: /p/your-slug/)", $("input", { value: p.slug || "", readonly: p.slug ? "readonly" : undefined })),
+        field(f, "description", "Description (used in search and link previews, ≤300)", $("input", { maxlength: "300", value: p.description || "" })), field(f, "image_url", "Preview image URL (https, optional)", $("input", { value: p.image_url || "" })),
+        field(f, "body_md", "Content (Markdown: ## headings, lists, ``` code, [text](https://…))", ta),
+        $("label", {}, f.published, " Published"), $("label", {}, f.show_in_footer, " Show link in the footer"),
+        $("p", {}, $("button", { type: "button", onclick: () => run(async () => { await call("pages.save", { slug: f.slug.value, title: f.title.value, description: f.description.value, image_url: f.image_url.value, body_md: f.body_md.value, published: f.published.checked, show_in_footer: f.show_in_footer.checked }); say("Page saved."); show("Pages"); }) }, "Save page")));
+    };
+    const editor = $("div", {}, form());
+    const list = table(["Title", "Address", "Published", "Footer", "Updated", "", "", ""], pages.map((p) => [p.title, `/p/${p.slug}/`, p.published ? "yes" : "draft", p.show_in_footer ? "yes" : "no", fmt(p.updated_at),
+      $("button", { type: "button", onclick: () => { editor.replaceChildren(form(p)); editor.scrollIntoView(); } }, "Edit"),
+      $("a", { href: `/p/${p.slug}/`, target: "_blank", rel: "noopener" }, "View ↗"),
+      $("button", { type: "button", class: "danger", onclick: () => { if (confirm(`Delete page “${p.title}”?`)) run(async () => { await call("pages.delete", { slug: p.slug, confirm: true }); show("Pages"); }); } }, "Delete")]));
+    v.replaceChildren($("p", {}, "Create pages such as FAQ, Contact, Scholarships or Community Rules. Published pages get their own link preview automatically."), list, editor); say("");
+  });
+
+  tabs["Site settings"] = (v) => run(async () => {
+    const { settings } = await call("settings.get"); const g = settings.general || {}, ft = settings.footer || {}, se = settings.seo || {}, ce = settings.certificate || {};
+    const save = (key, value) => run(async () => { await call("settings.save", { key, value }); say("Saved. Visitors see changes within about a minute."); });
+    const A = {}, B = {}, C = {}, D = {};
+    A.maint = check(g.maintenance && g.maintenance.on); const ftLinks = $("textarea", { rows: "4", placeholder: "Label | https://… (one per line)" }); ftLinks.value = lines(ft.links); const soc = $("textarea", { rows: "4", placeholder: "YouTube | https://youtube.com/@you" }); soc.value = lines(ft.socials);
+    const ftText = $("textarea", { rows: "2", maxlength: "300" }); ftText.value = ft.text || ""; const kw = $("textarea", { rows: "2" }); kw.value = se.keywords || "";
+    D.show = check(ce.show_signatures !== false);
+    const prev = $("div", { class: "og-preview" }); const paint = () => { prev.replaceChildren($("img", { src: C.img.value || "/og/default.png", alt: "Link preview image", onerror: function () { this.src = "/og/default.png"; } }), $("div", {}, $("small", {}, location.host), $("strong", {}, (g.site_name || "TECHS WEB DEV SCHOOL")), $("span", {}, C.desc.value || "Your description appears here when the link is shared."))); };
+    C.img = $("input", { value: se.og_image_url || "", placeholder: "https://… 1200×630 image" }); C.desc = $("input", { maxlength: "200", value: se.description || "" }); C.tw = $("input", { value: se.twitter_handle || "", placeholder: "@yourhandle" }); C.img.oninput = C.desc.oninput = paint; paint();
+    v.replaceChildren(
+      $("div", { class: "panel" }, $("h2", {}, "General & maintenance"), ...field(A, "site_name", "Site name", $("input", { maxlength: "60", value: g.site_name || "" })), ...field(A, "tagline", "Tagline", $("input", { maxlength: "140", value: g.tagline || "" })), ...field(A, "contact_email", "Contact email", $("input", { value: g.contact_email || "" })),
+        $("label", {}, A.maint, " Show a maintenance banner on every page"), ...field(A, "mm", "Banner message", $("input", { maxlength: "300", value: (g.maintenance && g.maintenance.message) || "" })),
+        $("p", {}, $("button", { type: "button", onclick: () => save("general", { site_name: A.site_name.value, tagline: A.tagline.value, contact_email: A.contact_email.value, maintenance: { on: A.maint.checked, message: A.mm.value } }) }, "Save general"))),
+      $("div", { class: "panel" }, $("h2", {}, "Footer & social links"), $("label", {}, "Footer message"), ftText, $("label", {}, "Footer links"), ftLinks, $("label", {}, "Social links"), soc,
+        $("p", {}, $("button", { type: "button", onclick: () => save("footer", { text: ftText.value, links: parseLines(ftLinks.value), socials: parseLines(soc.value) }) }, "Save footer"))),
+      $("div", { class: "panel" }, $("h2", {}, "Link previews (WhatsApp, Facebook, X, LinkedIn, Telegram)"), $("p", {}, "Every page already ships preview tags with a generated 1200×630 image. Course and lesson links use their course image. Set a default description and optional image URL here, and a handle for X/Twitter cards."),
+        $("label", {}, "Default description"), C.desc, $("label", {}, "Custom preview image URL (optional)"), C.img, $("label", {}, "X / Twitter handle"), C.tw, $("label", {}, "Keywords"), kw, $("label", {}, "Preview"), prev,
+        $("p", {}, $("button", { type: "button", onclick: () => save("seo", { description: C.desc.value, og_image_url: C.img.value, twitter_handle: C.tw.value, keywords: kw.value }) }, "Save previews"), " ", $("a", { href: "https://developers.facebook.com/tools/debug/", target: "_blank", rel: "noopener" }, "Refresh a link on Facebook ↗"))),
+      $("div", { class: "panel" }, $("h2", {}, "Certificates"), ...field(D, "issuer", "Issuer line", $("input", { maxlength: "80", value: ce.issuer || "" })), ...field(D, "note", "Extra note printed under the verification line", $("input", { maxlength: "300", value: ce.note || "" })), $("label", {}, D.show, " Print uploaded signatures on certificates (manage them in the Signatures tab)"),
+        $("p", {}, $("button", { type: "button", onclick: () => save("certificate", { issuer: D.issuer.value, note: D.note.value, show_signatures: D.show.checked }) }, "Save certificate settings"))));
+    say("");
+  });
+
+  tabs.Signatures = (v) => run(async () => {
+    const { signatures } = await call("signatures.list"); const base = (p) => db.storage.from("site-assets").getPublicUrl(p).data.publicUrl; const f = {};
+    const file = $("input", { type: "file", accept: "image/png,image/webp" });
+    const form = $("div", { class: "panel" }, $("h2", {}, "Upload a signature"), $("p", {}, "Use a PNG or WebP with a transparent background, under 2 MB. The first two active signatures are printed on certificates. Only upload a signature you have permission to use."),
+      ...field(f, "name", "Signer name", $("input", { maxlength: "80" })), ...field(f, "title", "Role (e.g. Director)", $("input", { maxlength: "80" })), $("label", {}, "Signature image"), file,
+      $("p", {}, $("button", { type: "button", onclick: () => run(async () => {
+        const x = file.files[0]; if (!f.name.value.trim()) throw new Error("Enter the signer's name."); if (!x) throw new Error("Choose an image."); if (!/^image\/(png|webp)$/.test(x.type)) throw new Error("Use a PNG or WebP image."); if (x.size > 2097152) throw new Error("Image must be under 2 MB.");
+        const path = `signature/${crypto.randomUUID()}.${x.type === "image/png" ? "png" : "webp"}`; const up = await db.storage.from("site-assets").upload(path, x, { contentType: x.type, cacheControl: "31536000" }); if (up.error) throw new Error(up.error.message);
+        await call("signatures.save", { signer_name: f.name.value, signer_title: f.title.value, image_path: path, sort_order: signatures.length }); say("Signature saved."); show("Signatures"); }) }, "Upload signature")));
+    const list = table(["Signature", "Name", "Role", "Active", "", ""], signatures.map((s) => [$("img", { src: base(s.image_path), alt: `Signature of ${s.signer_name}`, style: "height:38px;background:#fff;border-radius:6px;padding:2px" }), s.signer_name, s.signer_title, s.active ? "yes" : "no",
+      $("button", { type: "button", onclick: () => run(async () => { await call("signatures.toggle", { id: s.id, active: !s.active }); show("Signatures"); }) }, s.active ? "Hide" : "Show"),
+      $("button", { type: "button", class: "danger", onclick: () => { if (confirm(`Delete the signature of ${s.signer_name}?`)) run(async () => { await call("signatures.delete", { id: s.id, confirm: true }); show("Signatures"); }); } }, "Delete")]));
+    v.replaceChildren(list, form); say("");
   });
 
   tabs.Certificates = (v) => run(async () => {
