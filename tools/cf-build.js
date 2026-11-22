@@ -17,8 +17,8 @@ fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(dist, { recursive: true });
 
 // Never published: server code, source, docs, config and secrets.
-const SKIP_DIRS = new Set(["api", "lib", "functions", "supabase", "docs", "tests", "tools", "node_modules", "dist", ".git", ".github", ".wrangler", ".vercel"]);
-const SKIP_FILES = new Set(["vercel.json", "README.md", "package.json", "package-lock.json", "public-config.example.js", "sitemap.xml", "lesson.html", "wrangler.toml", ".gitignore", ".env", ".env.example"]);
+const SKIP_DIRS = new Set(["api", "lib", "functions", "worker", "supabase", "docs", "tests", "tools", "node_modules", "dist", ".git", ".github", ".wrangler", ".vercel"]);
+const SKIP_FILES = new Set(["vercel.json", "README.md", "package.json", "package-lock.json", "public-config.example.js", "sitemap.xml", "lesson.html", "wrangler.toml", "wrangler.jsonc", "worker", ".gitignore", ".env", ".env.example"]);
 const FOLDER_PAGES = { "certificate.html": "certificates" }; // everything else: <name>.html -> <name>/index.html
 const KEEP_AS_FILE = new Set(["index.html", "404.html"]); // plus google*.html verification files (see below)
 
