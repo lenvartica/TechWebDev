@@ -4,10 +4,13 @@ const lessons = window.TWD_LESSONS || [];
 const config = window.SCHOOL_CONFIG || {};
 const hasCloudConfig = Boolean(config.supabaseUrl && config.supabaseAnonKey && window.supabase?.createClient);
 const progressKey = "techswebdev-local-progress";
+const UUID_RE = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+// Invite links are short codes (/i/K7M2QX) or, for older links, the inviter's UUID.
 const inviteFromUrl = () => {
-  const pathInvite = location.pathname.match(/\/invite=([0-9a-f-]{36})\/?$/i)?.[1];
-  const inviteId = new URLSearchParams(location.search).get("invite") || pathInvite || "";
-  return /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(inviteId) ? inviteId : null;
+  const pathInvite = location.pathname.match(/\/(?:invite=|i\/)([A-Za-z0-9-]{4,36})\/?$/)?.[1];
+  const raw = new URLSearchParams(location.search).get("invite") || pathInvite || "";
+  if (UUID_RE.test(raw)) return raw;
+  return /^[A-Za-z0-9]{4,10}$/.test(raw) ? raw.toUpperCase() : null;
 };
 let db = null;
 let session = null;
@@ -183,7 +186,7 @@ async function renderLesson() {
     const points = Number(profile?.invite_points || 0);
     const requiredPoints = proLessonIndex(lesson) * 100;
     const permanentLock = getPermanentProLocks()[lesson.slug];
-    const inviteHref = session ? "/account/#invite-rewards" : "/signup/";
+    const inviteHref = session ? "/account/#invite" : "/signup/";
     root.innerHTML = `<section class="pro-gate"><p class="eyebrow">PRO COURSE / INVITE REWARD</p><h1>Unlock this lesson<span class="hero-period">.</span></h1><p>${permanentLock ? "This lesson is locked after completion until Pro access is active again." : `Each confirmed invite earns 100 points. This lesson unlocks at ${requiredPoints} points; your current balance is ${points}.`}</p><a class="button button-lime" href="${inviteHref}">${session ? "Get your invite link" : "Create an account"} <span aria-hidden="true">↗</span></a><a class="text-link" href="/courses/">Back to all courses</a></section>`;
     showToast(permanentLock ? "This pro lesson is locked until Pro is active again." : "Pro lesson locked. Earn more invite points or activate Pro.", "error");
     return;
@@ -401,9 +404,10 @@ async function renderAccount() {
   const invitedBy = inviteFromUrl();
   let referralError = null;
   if (invitedBy && invitedBy !== session.user.id) {
-    const { error } = await db.rpc("claim_referral", { p_inviter_id: invitedBy });
+    const { error } = UUID_RE.test(invitedBy) ? await db.rpc("claim_referral", { p_inviter_id: invitedBy }) : await db.rpc("claim_referral_code", { p_code: invitedBy });
     referralError = error?.message || null;
   }
+  if (window.TWD_accountHub) { await window.TWD_accountHub(root, { db, session, referralError, lessons, escapeHtml, setMessage, showToast }); return; }
   const [{ data: profile }, { data: progress }, { data: certificates }] = await Promise.all([
     db.from("profiles").select("display_name,is_pro,invite_points").eq("id", session.user.id).maybeSingle(),
     db.from("lesson_progress").select("lesson_slug,best_score,completed").eq("user_id", session.user.id),

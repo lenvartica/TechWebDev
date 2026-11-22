@@ -15,7 +15,7 @@
   const run = async (fn) => { try { say("Working…"); await fn(); document.body.classList.remove("is-busy"); } catch (e) { say(e.message, true); } };
 
   const tabs = {};
-  const ICON = { Overview: "◎", Videos: "▶", Library: "▤", Articles: "✎", Announcements: "✦", Notifications: "🔔", Pages: "▭", "Site settings": "⚙", Signatures: "✍", Certificates: "✔", Students: "☺", Audit: "☰" };
+  const ICON = { Overview: "◎", Videos: "▶", Library: "▤", Articles: "✎", Announcements: "✦", Notifications: "🔔", Feedback: "✉", Pages: "▭", "Site settings": "⚙", Signatures: "✍", Certificates: "✔", Students: "☺", Audit: "☰" };
   const theme = (() => { try { return localStorage.getItem("adm-theme") || "light"; } catch { return "light"; } })();
   document.documentElement.dataset.theme = theme;
   let me = "Admin";
@@ -265,6 +265,14 @@
       $("button", { type: "button", onclick: () => run(async () => { await call("signatures.toggle", { id: s.id, active: !s.active }); show("Signatures"); }) }, s.active ? "Hide" : "Show"),
       $("button", { type: "button", class: "danger", onclick: () => { if (confirm(`Delete the signature of ${s.signer_name}?`)) run(async () => { await call("signatures.delete", { id: s.id, confirm: true }); show("Signatures"); }); } }, "Delete")]));
     v.replaceChildren(list, form); say("");
+  });
+
+  tabs.Feedback = (v) => run(async () => {
+    const { feedback } = await call("feedback.list");
+    const next = { new: "read", read: "done", done: "new" };
+    v.replaceChildren($("p", {}, "Feedback, bug reports, ideas and Pro-access requests from learners. Pro requests: grant access from the Users tab, then mark done."),
+      table(["When", "Type", "Rating", "Message", "Status", "User", ""], feedback.map((f) => [fmt(f.created_at), f.kind === "pro_request" ? "PRO REQUEST" : f.kind, f.rating ? "★".repeat(f.rating) : "", f.message, f.status, (f.user_id || "").slice(0, 8),
+        $("button", { type: "button", onclick: () => run(async () => { await call("feedback.status", { id: f.id, status: next[f.status] }); show("Feedback"); }) }, `Mark ${next[f.status]}`)]))); say("");
   });
 
   tabs.Certificates = (v) => run(async () => {

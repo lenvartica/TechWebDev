@@ -132,5 +132,18 @@ const asAdmin = (action, body = {}, token = "good") => call(adm, { headers: toke
     const r = await call(require("../api/page"), { query: { kind: "cms", slug: "faq" } }); assert.strictEqual(r.code, 200); assert(!r.body.includes("<script>x</script>")); assert(r.body.includes("/p/faq/"));
     assert.strictEqual((await call(require("../api/page"), { query: { kind: "cms", slug: "nope" } })).code, 404);
   });
+  await test("account/invite migration: short codes, rate-limited feedback, rename RPC, RLS", () => {
+    const sql = fs.readFileSync(path.join(__dirname, "../supabase/migrations/20261125_account_invites_feedback.sql"), "utf8");
+    ["gen_invite_code", "claim_referral_code", "update_my_profile", "submit_feedback", "profiles_invite_code_key"].forEach((k) => assert(sql.includes(k), k));
+    assert(/ABCDEFGHJKLMNPQRSTUVWXYZ23456789/.test(sql) && /for i in 1\.\.6/.test(sql));
+    ["user_settings", "feedback"].forEach((t) => assert(sql.includes(`alter table public.${t} enable row level security`), t));
+    assert(!/drop table|delete from/i.test(sql));
+    const app = fs.readFileSync(path.join(__dirname, "../app.js"), "utf8"); assert(app.includes("claim_referral_code") && app.includes("(?:invite=|i\\/)"));
+    assert(JSON.parse(fs.readFileSync(path.join(__dirname, "../vercel.json"), "utf8")).rewrites.some((r) => r.source === "/i/:id"));
+  });
+  await test("admin feedback actions validate status", async () => {
+    global.fetch = mockFetch(); assert.strictEqual((await asAdmin("feedback.status", { id: UID, status: "bogus" })).code, 400);
+    assert.strictEqual((await asAdmin("feedback.status", { id: UID, status: "done" })).code, 200);
+  });
   console.log(`\n${passed} passed, ${failed} failed`); process.exit(failed ? 1 : 0);
 })();

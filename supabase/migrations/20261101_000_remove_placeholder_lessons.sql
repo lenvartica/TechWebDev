@@ -1,0 +1,4 @@
+-- Run BEFORE 20261101_catalog_cms_dashboard.sql. Intentionally destructive but narrow: removes only the placeholder lessons from the original schema.sql seed.
+-- Remove the 30 placeholder lessons seeded by the original schema.sql. The site never served them and they collide with the real catalog on (course_slug, sort_order).
+delete from public.lesson_catalog where slug in ('html-structure','html-links-media','html-semantic','css-selectors','css-type-color','css-layout','js-values','js-events','js-dom','vibe-idea-prompt','vibe-review-code','vibe-debug','project-portfolio','project-useful-tool','css-responsive','css-components','js-async','js-fetch-api','vibe-test-loop','vibe-safe-changes','project-deployed-site','git-first-steps','git-branches','deploy-vercel','a11y-keyboard','a11y-forms','a11y-checks','pro-web-security','pro-performance-seo','pro-capstone');
+

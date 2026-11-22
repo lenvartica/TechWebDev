@@ -854,3 +854,14 @@ body { background: radial-gradient(900px 420px at 85% -80px, rgba(66, 93, 229, .
 .twd-footer-extra{grid-column:1/-1;display:flex;flex-direction:column;gap:.6rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,.12)}.twd-footer-extra nav,.twd-socials{display:flex;flex-wrap:wrap;gap:.5rem 1rem}
 .cms-page{max-width:760px;margin:0 auto;padding:2rem 1.2rem}.cms-body{line-height:1.7}.cms-body img{max-width:100%;border-radius:12px}
 .cert-sign img{max-height:54px;max-width:160px;object-fit:contain}
+/* My account hub */
+.acc-tabs{display:flex;gap:.4rem;overflow-x:auto;margin:1rem 0;padding-bottom:.3rem;border-bottom:1px solid var(--line,#ddd)}
+.acc-tabs button{flex:none;background:none;border:0;border-bottom:3px solid transparent;padding:.6rem .9rem;font:600 .9rem inherit;cursor:pointer;color:inherit;opacity:.75}
+.acc-tabs button:hover{opacity:1}.acc-tabs button.is-active{border-bottom-color:#425de5;opacity:1}
+.acc-card{border:1px solid var(--line,#ddd);border-radius:14px;padding:1.1rem 1.3rem;margin:0 0 1rem;background:#fafaf6}.acc-card h3{margin:.1rem 0 .7rem}
+.acc-card input:not([type=checkbox]),.acc-card select,.acc-card textarea{width:100%;box-sizing:border-box;margin:.3rem 0 .8rem;padding:.6rem .7rem;border:1px solid var(--line,#ccc);border-radius:10px;font:inherit;background:#fff}
+.acc-muted{opacity:.7;font-size:.88rem}.acc-list{display:grid;gap:.6rem}.acc-row,.acc-course{display:flex;justify-content:space-between;gap:1rem;align-items:center;padding:.7rem .9rem;border:1px solid var(--line,#e4e4dc);border-radius:10px;background:#fff}
+.acc-row small,.acc-course small{display:block;opacity:.7}.acc-bar{height:6px;border-radius:99px;background:#e4e8d6;margin-top:.45rem;width:min(260px,60vw);overflow:hidden}.acc-bar i{display:block;height:100%;background:#425de5}
+.acc-code{text-align:center;padding:1.2rem;border-radius:14px;background:#17201d;color:#d8fa66;margin:.8rem 0}.acc-code strong{display:block;font:700 2.4rem/1.2 ui-monospace,monospace;letter-spacing:.3em}.acc-code small{opacity:.8;letter-spacing:.15em}
+.acc-toggle{display:flex;gap:.8rem;align-items:flex-start;padding:.6rem 0;cursor:pointer}.acc-toggle small{display:block;opacity:.7}
+.button.danger{background:#c0452f;color:#fff;border-color:#c0452f}.form-status[data-tone=error]{color:#c0452f}
