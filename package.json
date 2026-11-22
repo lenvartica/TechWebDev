@@ -1,0 +1,12 @@
+{
+  "name": "techswebdevs",
+  "private": true,
+  "version": "1.0.0",
+  "description": "TECHS WEB DEV SCHOOL by Decan Konnect",
+  "scripts": {
+    "build": "node tools/cf-build.js",
+    "generate": "node tools/cf-generate.js",
+    "test": "node tests/run.js && node tests/admin.test.js"
+  },
+  "engines": { "node": ">=18" }
+}
