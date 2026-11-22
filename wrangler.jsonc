@@ -4,6 +4,14 @@
   "main": "worker/index.js",
   "compatibility_date": "2025-09-01",
   "keep_vars": true,
+  // Wrangler runs this before every deploy, so no separate Build command is needed in the dashboard.
+  "build": { "command": "node tools/cf-build.js" },
+  // Public values only. The service-role/secret key is NOT here: set it as a Secret in the dashboard (Settings -> Variables and Secrets).
+  "vars": {
+    "PUBLIC_SITE_URL": "https://techswebdevs.decankonnect.co.ke",
+    "SUPABASE_URL": "https://rieglkrqmtoutxhgcaaz.supabase.co",
+    "SUPABASE_ANON_KEY": "sb_publishable_sl1IsgSpLlxbCnuZtGItuQ_ZsptVUKL"
+  },
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
