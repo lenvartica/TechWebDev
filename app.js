@@ -75,6 +75,7 @@ async function initCloud() {
     db.auth.onAuthStateChange((_event, nextSession) => {
       session = nextSession;
       renderHeader();
+      window.TWD_progress?.init(db, session);
       updateFooterContactLabels();
     });
     return db;
@@ -90,9 +91,9 @@ function renderHeader() {
   const accountLink = session
     ? `<a class="header-cta" href="/account/">My desk <span aria-hidden="true">↗</span></a>`
     : `<a class="header-cta" href="/login/">Sign in <span aria-hidden="true">↗</span></a>`;
-  header.innerHTML = `<a class="brand" href="/" aria-label="TechsWebDev home"><img class="brand-mark" src="/favicon.svg" alt=""/><span>Techs<span class="brand-light">WebDev</span></span></a><nav class="main-nav" aria-label="Main navigation"><a class="nav-link ${page === "courses" || page === "lesson" ? "is-current" : ""}" href="/courses/">Courses</a><a class="nav-link ${page === "playground" ? "is-current" : ""}" href="/playground/">Playground</a><a class="nav-link ${page === "tutor" ? "is-current" : ""}" href="/tutor/">AI tutor</a><a class="nav-link ${page === "library" ? "is-current" : ""}" href="/library/">Library</a><a class="nav-link ${page === "references" ? "is-current" : ""}" href="/references/">References</a><a class="nav-link ${page === "pro" ? "is-current" : ""}" href="/pro/">Pro</a><a class="nav-link ${page === "certificate" ? "is-current" : ""}" href="/certificates/">Certificates</a></nav>${accountLink}`;
+  header.innerHTML = `<a class="brand" href="/" aria-label="TechsWebDev home"><img class="brand-mark" src="/favicon.svg" alt=""/><span>Techs<span class="brand-light">WebDev</span></span></a><nav class="main-nav" aria-label="Main navigation"><a class="nav-link ${page === "courses" || page === "lesson" ? "is-current" : ""}" href="/courses/">Courses</a><a class="nav-link ${page === "playground" ? "is-current" : ""}" href="/playground/">Playground</a><a class="nav-link ${page === "tutor" ? "is-current" : ""}" href="/tutor/">AI tutor</a><a class="nav-link ${page === "library" ? "is-current" : ""}" href="/library/">Library</a><a class="nav-link ${page === "news" ? "is-current" : ""}" href="/news/">News</a><a class="nav-link ${page === "articles" ? "is-current" : ""}" href="/blog/">Blog</a><a class="nav-link ${page === "references" ? "is-current" : ""}" href="/references/">References</a><a class="nav-link ${page === "pro" ? "is-current" : ""}" href="/pro/">Pro</a></nav>${accountLink}`;
   const footer = document.querySelector(".app-footer");
-  if (footer) footer.innerHTML = `<div class="footer-identity"><a class="brand footer-brand" href="/"><img class="brand-mark" src="/favicon.svg" alt=""/><span>Techs<span class="brand-light">WebDev</span></span></a><span>BUILT IN KENYA BY LENNY MURIUKI / DECAN KONNECT TECHNOLOGIES</span></div><section class="footer-contact" aria-label="Contact and support"><p class="eyebrow">CONTACT / LENNY MURIUKI</p><div class="footer-contact-links"><a href="mailto:lennymuriuki7@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>Email</a><a href="tel:+254758176628"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16.4v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 1.1 3.7 2 2 0 0 1 3.1 1.5h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L7 9.5a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg>Call Lenny</a><a href="https://lenny-decan-konnect.vercel.app/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>Website</a><a href="https://lenny-muriuki.netlify.app/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 9h8M8 13h5M8 17h8"/></svg>Portfolio</a><a href="https://chat.whatsapp.com/GEIVBf7Mx21EBqZn2FOaHF" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.7a8.5 8.5 0 1 1 16.3-3.8Z"/><path d="M8 8.2c.4-.7.8-.6 1.1-.6l.7 1.7-.8 1a7.2 7.2 0 0 0 2.8 2.8l1-.8 1.7.7c0 .3.1.7-.6 1.1-.7.5-1.6.5-2.5.2a9.8 9.8 0 0 1-3.6-2.7c-.9-1.1-1.3-2.2-.8-3.4Z"/></svg>WhatsApp group</a><a class="footer-report" href="mailto:lennymuriuki7@gmail.com?subject=TechsWebDev%20bug%20or%20abnormality"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l1 3 3 1v6l-3 1-1 3H9l-1-3-3-1V7l3-1 1-3Z"/><path d="M12 8v4m0 3h.01"/></svg>Report bugs or abnormalities</a></div></section><nav class="footer-links" aria-label="Site information"><a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/pro/">Pro</a></nav><a class="back-top" href="/">BACK TO TOP ↑</a>`;
+  if (footer) footer.innerHTML = `<div class="footer-identity"><a class="brand footer-brand" href="/"><img class="brand-mark" src="/favicon.svg" alt=""/><span>Techs<span class="brand-light">WebDev</span></span></a><span>BUILT IN KENYA BY LENNY MURIUKI / DECAN KONNECT TECHNOLOGIES</span></div><section class="footer-contact" aria-label="Contact and support"><p class="eyebrow">CONTACT / LENNY MURIUKI</p><div class="footer-contact-links"><a href="mailto:lennymuriuki7@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>Email</a><a href="tel:+254758176628"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16.4v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 1.1 3.7 2 2 0 0 1 3.1 1.5h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L7 9.5a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg>Call Lenny</a><a href="https://lenny-decan-konnect.vercel.app/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>Website</a><a href="https://lenny-muriuki.netlify.app/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 9h8M8 13h5M8 17h8"/></svg>Portfolio</a><a href="https://chat.whatsapp.com/GEIVBf7Mx21EBqZn2FOaHF" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.7a8.5 8.5 0 1 1 16.3-3.8Z"/><path d="M8 8.2c.4-.7.8-.6 1.1-.6l.7 1.7-.8 1a7.2 7.2 0 0 0 2.8 2.8l1-.8 1.7.7c0 .3.1.7-.6 1.1-.7.5-1.6.5-2.5.2a9.8 9.8 0 0 1-3.6-2.7c-.9-1.1-1.3-2.2-.8-3.4Z"/></svg>WhatsApp group</a><a class="footer-report" href="mailto:lennymuriuki7@gmail.com?subject=TechsWebDev%20bug%20or%20abnormality"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l1 3 3 1v6l-3 1-1 3H9l-1-3-3-1V7l3-1 1-3Z"/><path d="M12 8v4m0 3h.01"/></svg>Report bugs or abnormalities</a></div></section><nav class="footer-links" aria-label="Site information"><a href="/about/">About</a><a href="/certificates/">Certificates</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/pro/">Pro</a></nav><a class="back-top" href="/">BACK TO TOP ↑</a>`;
 }
 
 function updateFooterContactLabels() {
@@ -128,7 +129,7 @@ async function renderCourses() {
   const filterRoot = document.querySelector("#course-filters");
   const search = document.querySelector("#catalog-search");
   const empty = document.querySelector("#catalog-empty");
-  const filters = [{ key: "all", label: "All lessons" }, { key: "foundations", label: "Foundations" }, { key: "css", label: "CSS" }, { key: "javascript", label: "JavaScript" }, { key: "vibe", label: "Vibe coding" }, { key: "projects", label: "Projects" }, { key: "advanced", label: "Advanced" }, { key: "professional", label: "Professional" }];
+  const filters = [{ key: "all", label: "All lessons" }, { key: "foundations", label: "Foundations" }, { key: "css", label: "CSS" }, { key: "javascript", label: "JavaScript" }, { key: "cybersecurity", label: "Cybersecurity" }, { key: "sql", label: "SQL" }, { key: "vibe", label: "Vibe coding" }, { key: "projects", label: "Projects" }, { key: "advanced", label: "Advanced" }, { key: "professional", label: "Professional" }];
   let selected = "all";
   filterRoot.innerHTML = filters.map((filter, index) => `<button class="filter-button ${index === 0 ? "is-active" : ""}" type="button" data-course-filter="${filter.key}" aria-pressed="${index === 0}">${filter.label}</button>`).join("");
 
@@ -139,7 +140,7 @@ async function renderCourses() {
     grid.innerHTML = visibleCourses.map((course) => {
       const displayLessons = query ? course.matchingLessons : course.lessons;
       const completedCount = course.lessons.filter((lesson) => progress[lesson.slug]?.completed).length;
-      return `<article class="course-card"><div class="course-card-top"><span class="lesson-tag ${course.color}">${course.label}</span><span class="course-count">${completedCount}/${courseCount(course.slug)} DONE</span></div><h2>${escapeHtml(course.title)}</h2><p>${escapeHtml(course.description)}</p><ol class="course-lesson-links">${displayLessons.map((lesson) => {
+      return `<article class="course-card">${window.TWD_ICONS ? window.TWD_ICONS.cover(course) : ""}<div class="course-card-top"><span class="lesson-tag ${course.color}">${course.label}</span><span class="course-count">${course.level ? `${course.level} · ` : ""}${completedCount}/${courseCount(course.slug)} DONE</span></div><h2>${escapeHtml(course.title)}</h2><p>${escapeHtml(course.description)}</p><ol class="course-lesson-links">${displayLessons.map((lesson) => {
         const unlocked = canAccessLesson(lesson, profile);
         const state = progress[lesson.slug]?.completed ? "DONE ✓" : unlocked ? "OPEN ↗" : `LOCKED · ${proLessonIndex(lesson) * 100} PTS`;
         return `<li><a class="${unlocked ? "" : "is-locked"}" href="/lessons/${encodeURIComponent(lesson.slug)}/"><span>${escapeHtml(lesson.title)}</span><span class="course-lesson-state">${state}</span></a></li>`;
@@ -165,7 +166,7 @@ async function renderCourses() {
 
 async function renderLesson() {
   const root = document.querySelector("#lesson-content");
-  if (!root) return;
+  if (!root || /^\/(articles|blog)\//.test(location.pathname)) return;
   const pathMatch = location.pathname.match(/^\/lessons\/([a-z0-9-]+)\/?$/);
   const lesson = lessonFor(document.body.dataset.lesson || (pathMatch && pathMatch[1]) || new URLSearchParams(location.search).get("id"));
   if (!lesson) {
@@ -200,8 +201,8 @@ async function renderLesson() {
   const videoTitle = videoSource.videoTitle || "";
   const videoChannel = videoSource.videoChannel || "";
   const video = videoId ? `<iframe class="video-frame" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?rel=0" title="${escapeHtml(videoTitle)} by ${escapeHtml(videoChannel)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><p class="video-credit">Reference: <a href="https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}" target="_blank" rel="noopener noreferrer">${escapeHtml(videoTitle)} · ${escapeHtml(videoChannel)}</a></p>` : `<p class="video-credit">A lesson-specific video has not been assigned to this lesson yet.</p>`;
-  root.innerHTML = `<a class="back-link" href="/courses/">← All courses</a><section class="lesson-heading"><p class="eyebrow">${escapeHtml(lesson.label)} / ${lesson.duration} MIN / ${escapeHtml(lesson.level)}</p><h1>${escapeHtml(lesson.title)}<span class="hero-period">.</span></h1><p>${escapeHtml(lesson.description)}</p></section><div class="lesson-layout"><article class="lesson-content-column"><section class="lesson-block"><p class="eyebrow">THE IDEA</p><h2>Learn it by trying it.</h2><p>${escapeHtml(lesson.description)} Make a small version first. You can always add polish once the idea works.</p></section><section class="lesson-block task-block"><p class="eyebrow">YOUR BUILD CHALLENGE</p><h2>Give it a go<span class="hero-period">.</span></h2><p>${escapeHtml(lesson.task)}</p><a class="text-link" href="/playground/?lesson=${encodeURIComponent(lesson.slug)}">Open the code playground ↗</a></section><section class="lesson-block quiz-block"><p class="eyebrow">QUICK CHECK / 2 QUESTIONS</p><h2>Check what stuck<span class="hero-period">.</span></h2><form id="lesson-quiz" data-lesson="${escapeHtml(lesson.slug)}">${lesson.quiz.map((question, index) => `<fieldset class="quiz-question"><legend>${index + 1}. ${escapeHtml(question.question)}</legend>${question.options.map((option, optionIndex) => `<label class="quiz-option"><input type="radio" name="answer-${index}" value="${optionIndex}" required/><span>${escapeHtml(option)}</span></label>`).join("")}</fieldset>`).join("")}<button class="button button-lime" type="submit">Check my answers <span aria-hidden="true">↗</span></button><p class="form-status" id="quiz-status" role="status"></p></form></section><nav class="lesson-pagination" aria-label="Course lessons">${previous ? `<a href="/lessons/${encodeURIComponent(previous.slug)}/">← ${escapeHtml(previous.title)}</a>` : `<a href="/courses/">← ${escapeHtml(course.title)}</a>`}${next ? `<a href="/lessons/${encodeURIComponent(next.slug)}/">Next: ${escapeHtml(next.title)} →</a>` : `<a href="/courses/">Course complete →</a>`}</nav></article><aside class="lesson-aside"><p class="eyebrow">A HELPFUL REFERENCE</p>${video}<div class="lesson-progress-box"><span class="progress-mark">✳</span><p>Pass the check to save progress. You need 70% to complete this lesson.</p></div><a class="pro-inline-link" href="/tutor/">Want a hint? Ask the AI tutor ↗</a></aside></div>`;
-  root.innerHTML = `<a class="back-link" href="/courses/">← All courses</a><section class="lesson-heading"><p class="eyebrow">${escapeHtml(lesson.label)} / ${lesson.duration} MIN / ${escapeHtml(lesson.level)}</p><h1>${escapeHtml(lesson.title)}<span class="hero-period">.</span></h1><p>${escapeHtml(lesson.description)}</p></section><div class="lesson-layout"><article class="lesson-content-column"><section class="lesson-block"><p class="eyebrow">THE IDEA</p><h2>Learn it by trying it.</h2><p>${escapeHtml(lesson.description)} Make a small version first. You can always add polish once the idea works.</p></section><section class="lesson-block task-block"><p class="eyebrow">YOUR BUILD CHALLENGE</p><h2>Give it a go<span class="hero-period">.</span></h2><p>${escapeHtml(lesson.task)}</p><a class="text-link" href="/playground/?lesson=${encodeURIComponent(lesson.slug)}">Open the code playground ↗</a></section><section class="lesson-block quiz-block"><p class="eyebrow">QUICK CHECK / 2 QUESTIONS</p><h2>Check what stuck<span class="hero-period">.</span></h2><form id="lesson-quiz" data-lesson="${escapeHtml(lesson.slug)}">${lesson.quiz.map((question, index) => `<fieldset class="quiz-question"><legend>${index + 1}. ${escapeHtml(question.question)}</legend>${question.options.map((option, optionIndex) => `<label class="quiz-option"><input type="radio" name="answer-${index}" value="${optionIndex}" required/><span>${escapeHtml(option)}</span></label>`).join("")}</fieldset>`).join("")}<button class="button button-lime" type="submit">Check my answers <span aria-hidden="true">↗</span></button><p class="form-status" id="quiz-status" role="status"></p></form></section><nav class="lesson-pagination" aria-label="Course lessons">${previous ? `<a href="/lessons/${encodeURIComponent(previous.slug)}/">← ${escapeHtml(previous.title)}</a>` : `<a href="/courses/">← ${escapeHtml(course.title)}</a>`}${next ? `<a href="/lessons/${encodeURIComponent(next.slug)}/">Next: ${escapeHtml(next.title)} →</a>` : `<a href="/courses/">Course complete →</a>`}</nav></article><aside class="lesson-aside"><p class="eyebrow">A HELPFUL REFERENCE</p>${video}<div class="lesson-progress-box"><span class="progress-mark">✳</span><p>Pass the check to save progress. You need 70% to complete this lesson.</p></div><a class="pro-inline-link" href="/tutor/">Want a hint? Ask the AI tutor ↗</a></aside></div>`;
+  root.innerHTML = `<a class="back-link" href="/courses/">← All courses</a><section class="lesson-heading"><p class="eyebrow">${escapeHtml(lesson.label)} / ${lesson.duration} MIN / ${escapeHtml(lesson.level)}</p><h1>${escapeHtml(lesson.title)}<span class="hero-period">.</span></h1><p>${escapeHtml(lesson.description)}</p></section><div class="lesson-layout"><article class="lesson-content-column"><section class="lesson-block"><p class="eyebrow">THE IDEA</p><h2>Learn it by trying it.</h2><p>${escapeHtml(lesson.description)} Make a small version first. You can always add polish once the idea works.</p></section><section class="lesson-block task-block"><p class="eyebrow">YOUR BUILD CHALLENGE</p><h2>Give it a go<span class="hero-period">.</span></h2><p>${escapeHtml(lesson.task)}</p><a class="text-link" href="/playground/?lesson=${encodeURIComponent(lesson.slug)}">Open the code playground ↗</a></section><section class="lesson-block quiz-block"><p class="eyebrow">QUICK CHECK / ${lesson.quiz.length} QUESTIONS</p><h2>Check what stuck<span class="hero-period">.</span></h2><form id="lesson-quiz" data-lesson="${escapeHtml(lesson.slug)}">${lesson.quiz.map((question, index) => `<fieldset class="quiz-question"><legend>${index + 1}. ${escapeHtml(question.question)}</legend>${question.options.map((option, optionIndex) => `<label class="quiz-option"><input type="radio" name="answer-${index}" value="${optionIndex}" required/><span>${escapeHtml(option)}</span></label>`).join("")}</fieldset>`).join("")}<button class="button button-lime" type="submit">Check my answers <span aria-hidden="true">↗</span></button><p class="form-status" id="quiz-status" role="status"></p></form></section><nav class="lesson-pagination" aria-label="Course lessons">${previous ? `<a href="/lessons/${encodeURIComponent(previous.slug)}/">← ${escapeHtml(previous.title)}</a>` : `<a href="/courses/">← ${escapeHtml(course.title)}</a>`}${next ? `<a href="/lessons/${encodeURIComponent(next.slug)}/">Next: ${escapeHtml(next.title)} →</a>` : `<a href="/courses/">Course complete →</a>`}</nav></article><aside class="lesson-aside"><p class="eyebrow">A HELPFUL REFERENCE</p>${video}<div class="lesson-progress-box"><span class="progress-mark">✳</span><p>Pass the check to save progress. You need 70% to complete this lesson.</p></div><a class="pro-inline-link" href="/tutor/">Want a hint? Ask the AI tutor ↗</a></aside></div>`;
+  root.innerHTML = `<a class="back-link" href="/courses/">← All courses</a><section class="lesson-heading"><p class="eyebrow">${escapeHtml(lesson.label)} / ${lesson.duration} MIN / ${escapeHtml(lesson.level)}</p><h1>${escapeHtml(lesson.title)}<span class="hero-period">.</span></h1><p>${escapeHtml(lesson.description)}</p></section><div class="lesson-layout"><article class="lesson-content-column"><section class="lesson-block"><p class="eyebrow">THE IDEA</p><h2>Learn it by trying it.</h2><p>${escapeHtml(lesson.description)} Make a small version first. You can always add polish once the idea works.</p></section><section class="lesson-block task-block"><p class="eyebrow">YOUR BUILD CHALLENGE</p><h2>Give it a go<span class="hero-period">.</span></h2><p>${escapeHtml(lesson.task)}</p><a class="text-link" href="/playground/?lesson=${encodeURIComponent(lesson.slug)}">Open the code playground ↗</a></section><section class="lesson-block quiz-block"><p class="eyebrow">QUICK CHECK / ${lesson.quiz.length} QUESTIONS</p><h2>Check what stuck<span class="hero-period">.</span></h2><form id="lesson-quiz" data-lesson="${escapeHtml(lesson.slug)}">${lesson.quiz.map((question, index) => `<fieldset class="quiz-question"><legend>${index + 1}. ${escapeHtml(question.question)}</legend>${question.options.map((option, optionIndex) => `<label class="quiz-option"><input type="radio" name="answer-${index}" value="${optionIndex}" required/><span>${escapeHtml(option)}</span></label>`).join("")}</fieldset>`).join("")}<button class="button button-lime" type="submit">Check my answers <span aria-hidden="true">↗</span></button><p class="form-status" id="quiz-status" role="status"></p></form></section><nav class="lesson-pagination" aria-label="Course lessons">${previous ? `<a href="/lessons/${encodeURIComponent(previous.slug)}/">← ${escapeHtml(previous.title)}</a>` : `<a href="/courses/">← ${escapeHtml(course.title)}</a>`}${next ? `<a href="/lessons/${encodeURIComponent(next.slug)}/">Next: ${escapeHtml(next.title)} →</a>` : `<a href="/courses/">Course complete →</a>`}</nav></article><aside class="lesson-aside"><p class="eyebrow">A HELPFUL REFERENCE</p>${video}<div class="lesson-progress-box"><span class="progress-mark">✳</span><p>Pass the check to save progress. You need 70% to complete this lesson.</p></div><a class="pro-inline-link" href="/tutor/">Want a hint? Ask the AI tutor ↗</a></aside></div>`;
   const teachingBlock = document.createElement("section");
   teachingBlock.className = "lesson-block teaching-block";
   const lessonNotes = typeof course.lessonNotes === "string" ? course.lessonNotes : "";
@@ -216,6 +217,19 @@ async function renderLesson() {
   if (savedProgress?.completed) document.querySelector(".lesson-progress-box p").textContent = `Lesson complete. Your best mark is ${savedProgress.best_score}%. Your progress is saved.`;
 }
 
+function markQuiz(form, results) {
+  [...form.querySelectorAll(".quiz-question")].forEach((fieldset, index) => {
+    const ok = results[index];
+    fieldset.classList.toggle("is-right", ok === true);
+    fieldset.classList.toggle("is-wrong", ok === false);
+    fieldset.querySelector(".quiz-verdict")?.remove();
+    const note = document.createElement("p");
+    note.className = "quiz-verdict";
+    note.textContent = ok ? "✓ Correct" : "✗ Not quite. Re-read the lesson notes above and try this one again.";
+    fieldset.append(note);
+  });
+}
+
 async function submitQuiz(event) {
   event.preventDefault();
   const form = event.currentTarget;
@@ -224,13 +238,24 @@ async function submitQuiz(event) {
   const answers = lesson.quiz.map((_question, index) => Number(new FormData(form).get(`answer-${index}`)));
   const status = document.querySelector("#quiz-status");
   const button = form.querySelector("button[type=submit]");
-  if (!db || !session) {
-    setMessage(status, hasCloudConfig ? "Sign in to save marks and course progress." : "Cloud progress needs Supabase setup. Your answers are not sent anywhere yet.", true);
-    showToast("Sign in to save your lesson progress.", "error");
+  if (!db) {
+    setMessage(status, "Marking needs Supabase setup. Your answers are not sent anywhere yet.", true);
     return;
   }
   button.disabled = true;
   setMessage(status, "Checking your answers…");
+  // 1) Practice marks for everyone, with a tick or cross per question (the answer key never leaves the server).
+  let practice = null;
+  const preview = await db.rpc("grade_preview", { p_lesson_slug: slug, p_answers: answers });
+  if (!preview.error) { practice = Array.isArray(preview.data) ? preview.data[0] : preview.data; markQuiz(form, practice.results || []); }
+  // 2) Signed-in learners also save progress.
+  if (!session) {
+    button.disabled = false;
+    if (practice) setMessage(status, `You scored ${practice.score}%. ${practice.score >= 70 ? "That is a pass!" : "Review the ✗ questions and try again."} Sign in to save your progress and earn certificates.`);
+    else setMessage(status, hasCloudConfig ? "Sign in to save marks and course progress." : "Cloud progress needs Supabase setup.", true);
+    if (practice && practice.score >= 70) showToast("Nice work! Sign in to save this lesson.", "success");
+    return;
+  }
   const { data, error } = await db.rpc("complete_lesson", { p_lesson_slug: slug, p_answers: answers });
   button.disabled = false;
   if (error) {
@@ -240,6 +265,7 @@ async function submitQuiz(event) {
   }
   const result = Array.isArray(data) ? data[0] : data;
   if (result.passed) {
+    window.TWD_progress?.record(slug, result.score);
     const locks = getPermanentProLocks();
     if (courseFor(lesson.courseSlug)?.category === "professional") {
       locks[lesson.slug] = true;
@@ -251,7 +277,7 @@ async function submitQuiz(event) {
   } else {
     showToast(`You scored ${result.score}%. Try again for a pass mark.`, "info");
   }
-  setMessage(status, result.passed ? `You scored ${result.score}%. Lesson complete. Your progress is saved.` : `You scored ${result.score}%. Review the lesson and try again; 70% is needed to pass.`);
+  setMessage(status, result.passed ? `You scored ${result.score}%. Lesson complete. Your progress is saved.` : `You scored ${result.score}%. Review the ✗ questions and try again; 70% is needed to pass.`);
 }
 
 async function initPlayground() {
@@ -466,6 +492,11 @@ async function initTutor() {
   await initTutorResources();
   const topicSelect = document.querySelector("#tutor-topic");
   topicSelect.innerHTML = courses.map((course) => `<option value="${course.slug}">${escapeHtml(course.title)}</option>`).join("");
+  try {
+    const wanted = new URLSearchParams(location.search).get("lesson");
+    const owner = courses.find((c) => c.lessons.some((l) => l.slug === wanted));
+    if (owner) topicSelect.value = owner.slug;
+  } catch (_) {}
   const status = document.querySelector("#tutor-status");
   const chat = document.querySelector("#chat-log");
   if (!db || !session) {
@@ -496,7 +527,8 @@ async function initTutor() {
     const question = input.value.trim();
     if (!question) return;
     const course = courseFor(topicSelect.value);
-    const lessonSlug = null;
+    const lessonSlug = lessonFor(new URLSearchParams(location.search).get("lesson"))?.slug || null;
+    const lessonContext = lessonSlug ? `${lessonFor(lessonSlug).title}. ${(window.TWD_CONTENT || {})[lessonSlug]?.concept || ""}` : "";
     const userMessage = document.createElement("article");
     userMessage.className = "chat-message learner-message";
     userMessage.innerHTML = `<span class="message-label">YOU</span><p></p>`;
@@ -508,7 +540,7 @@ async function initTutor() {
     status.textContent = "Your tutor is thinking…";
     try {
       const { data: sessionData } = await db.auth.getSession();
-      const response = await fetch("/api/tutor", { method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${sessionData.session.access_token}` }, body: JSON.stringify({ question, topic: course?.title || "web development", lessonSlug }) });
+      const response = await fetch("/api/tutor", { method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${sessionData.session.access_token}` }, body: JSON.stringify({ question, topic: course?.title || "web development", context: lessonContext, lessonSlug }) });
       let payload = {};
       try {
         payload = await response.json();
@@ -757,6 +789,7 @@ async function showAnnouncements() {
 async function start() {
   await initCloud();
   renderHeader();
+  window.TWD_progress?.init(db, session);
   showAnnouncements().catch(() => {});
   updateFooterContactLabels();
   await initAuthForms();

@@ -187,6 +187,7 @@ const schoolCourses = [
 
 
 
+
 // <generated:new-courses> (edit tools/src/new-lessons.js then run: node tools/build.js)
 schoolCourses.push({
   "slug": "css-essentials",
@@ -1130,6 +1131,1195 @@ schoolCourses.push({
             "nearest-up()",
             "closest()",
             "findParent()"
+          ]
+        }
+      ]
+    }
+  ]
+});
+schoolCourses.push({
+  "slug": "cybersecurity-fundamentals",
+  "title": "Cybersecurity and Ethical Hacking Fundamentals",
+  "description": "Defender-first security: the CIA triad, passwords, networks, XSS, injection, encryption, phishing, ethical hacking law and a personal defence plan.",
+  "category": "cybersecurity",
+  "color": "red",
+  "label": "CYBERSECURITY",
+  "level": "Beginner to intermediate",
+  "lessonNotes": "Security is learned from the defender's side first. Understand what you protect, how attacks happen in principle, and the habits that stop them. Only ever test systems you own or have written permission to test.",
+  "example": "const hasMfa = true, uniquePw = true, updates = false;\nconst score = [hasMfa, uniquePw, updates].filter(Boolean).length;\nconsole.log(`Security score: ${score}/3`);",
+  "lessons": [
+    {
+      "slug": "sec-security-mindset",
+      "title": "The security mindset and the CIA triad",
+      "duration": 20,
+      "level": "BEGINNER",
+      "description": "Learn how defenders think: confidentiality, integrity and availability.",
+      "task": "List the assets on your phone and note which of C, I or A matters most for each.",
+      "quiz": [
+        {
+          "question": "What does the C in the CIA triad stand for?",
+          "options": [
+            "Certification",
+            "Compression",
+            "Confidentiality"
+          ]
+        },
+        {
+          "question": "Which goal is hurt when a website is knocked offline?",
+          "options": [
+            "Availability",
+            "Authentication",
+            "Confidentiality"
+          ]
+        },
+        {
+          "question": "A weakness that could be exploited is called a…",
+          "options": [
+            "Vulnerability",
+            "Threat actor",
+            "Patch"
+          ]
+        },
+        {
+          "question": "Defence in depth means…",
+          "options": [
+            "Using several layers of protection",
+            "Hiding the system name",
+            "Using one very strong password"
+          ]
+        },
+        {
+          "question": "Which describes risk?",
+          "options": [
+            "How likely harm is and how bad it would be",
+            "Only how strong the password is",
+            "The brand of antivirus used"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "sec-passwords-authentication",
+      "title": "Passwords, hashing and multi-factor authentication",
+      "duration": 24,
+      "level": "BEGINNER",
+      "description": "See why long unique passwords, hashing and MFA protect accounts.",
+      "task": "Estimate the strength of three passwords and decide which should be replaced.",
+      "quiz": [
+        {
+          "question": "Which password is generally strongest?",
+          "options": [
+            "A long random passphrase",
+            "Your birthday",
+            "A short word with a number"
+          ]
+        },
+        {
+          "question": "How should a website store passwords?",
+          "options": [
+            "Encrypted with the same key for everyone",
+            "In plain text",
+            "As salted slow hashes"
+          ]
+        },
+        {
+          "question": "What does MFA add?",
+          "options": [
+            "A longer username",
+            "A second proof of identity",
+            "Faster login"
+          ]
+        },
+        {
+          "question": "Why use a password manager?",
+          "options": [
+            "To share passwords with friends",
+            "To avoid using MFA",
+            "To have a unique strong password everywhere"
+          ]
+        },
+        {
+          "question": "Which algorithm is suitable for password hashing?",
+          "options": [
+            "Base64",
+            "Argon2 or bcrypt",
+            "MD5"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "sec-network-basics",
+      "title": "Networks, IP addresses and ports",
+      "duration": 25,
+      "level": "BEGINNER",
+      "description": "Understand how data travels: IP, DNS, TCP, ports and firewalls.",
+      "task": "Name which ports a web server and an email server would listen on.",
+      "quiz": [
+        {
+          "question": "Which port does HTTPS use by default?",
+          "options": [
+            "443",
+            "22",
+            "80"
+          ]
+        },
+        {
+          "question": "What does DNS do?",
+          "options": [
+            "Blocks viruses",
+            "Encrypts email",
+            "Turns names into IP addresses"
+          ]
+        },
+        {
+          "question": "Which service commonly uses port 22?",
+          "options": [
+            "HTTP",
+            "DNS",
+            "SSH"
+          ]
+        },
+        {
+          "question": "A firewall mainly…",
+          "options": [
+            "Stores passwords",
+            "Allows or blocks traffic by rules",
+            "Speeds up the internet"
+          ]
+        },
+        {
+          "question": "Why avoid plain HTTP for logins?",
+          "options": [
+            "Browsers cannot display it",
+            "Traffic can be read on the network",
+            "It is too fast"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "sec-web-attacks-xss",
+      "title": "Web security: XSS and safe output",
+      "duration": 25,
+      "level": "INTERMEDIATE",
+      "description": "See how cross-site scripting happens and how escaping prevents it.",
+      "task": "Escape a user comment so a script tag is shown as text, not run.",
+      "quiz": [
+        {
+          "question": "What is XSS?",
+          "options": [
+            "Untrusted input running as script in a page",
+            "A kind of password",
+            "A network cable"
+          ]
+        },
+        {
+          "question": "Which is safest for showing user text?",
+          "options": [
+            "textContent",
+            "document.write",
+            "innerHTML"
+          ]
+        },
+        {
+          "question": "What does escaping < as &lt; achieve?",
+          "options": [
+            "It deletes the comment",
+            "It shows the character instead of creating a tag",
+            "It encrypts the page"
+          ]
+        },
+        {
+          "question": "What is CSP?",
+          "options": [
+            "A header that limits where scripts can come from",
+            "A CSS property",
+            "A database"
+          ]
+        },
+        {
+          "question": "Where should validation happen?",
+          "options": [
+            "Only in the browser",
+            "Nowhere",
+            "On the server (and optionally the browser)"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "sec-injection-input-validation",
+      "title": "Injection and input validation",
+      "duration": 25,
+      "level": "INTERMEDIATE",
+      "description": "Understand injection flaws and the habit of parameterised queries.",
+      "task": "Write a validator that accepts only a safe username format.",
+      "quiz": [
+        {
+          "question": "What is the best defence against SQL injection?",
+          "options": [
+            "Parameterised queries",
+            "Hiding the database name",
+            "Longer passwords"
+          ]
+        },
+        {
+          "question": "An allow-list validator…",
+          "options": [
+            "Accepts everything",
+            "Rejects only known bad words",
+            "Accepts only expected formats"
+          ]
+        },
+        {
+          "question": "Why is string concatenation in queries risky?",
+          "options": [
+            "Input can change the query's meaning",
+            "It is slow",
+            "It uses memory"
+          ]
+        },
+        {
+          "question": "Least privilege means…",
+          "options": [
+            "Giving everyone admin",
+            "Disabling logins",
+            "Giving only the access that is needed"
+          ]
+        },
+        {
+          "question": "Injection is when…",
+          "options": [
+            "Two networks join",
+            "A page loads slowly",
+            "Data is interpreted as code"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "sec-encryption-https",
+      "title": "Encryption, hashing and HTTPS",
+      "duration": 25,
+      "level": "INTERMEDIATE",
+      "description": "Tell encoding, hashing and encryption apart and see how HTTPS works.",
+      "task": "Hash a string in the browser and explain why it cannot be reversed.",
+      "quiz": [
+        {
+          "question": "Is Base64 a form of encryption?",
+          "options": [
+            "No, it is just encoding",
+            "Yes, it is strong",
+            "Only on Fridays"
+          ]
+        },
+        {
+          "question": "Which can NOT be reversed?",
+          "options": [
+            "A hash",
+            "Base64",
+            "Encryption with a key"
+          ]
+        },
+        {
+          "question": "What does a TLS certificate prove?",
+          "options": [
+            "The user's age",
+            "The site's identity",
+            "The site is fast"
+          ]
+        },
+        {
+          "question": "Asymmetric encryption uses…",
+          "options": [
+            "No keys",
+            "One shared key",
+            "A public and a private key"
+          ]
+        },
+        {
+          "question": "A small change in input changes a hash…",
+          "options": [
+            "Not at all",
+            "Slightly",
+            "Completely"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "sec-social-engineering-phishing",
+      "title": "Social engineering and phishing",
+      "duration": 20,
+      "level": "BEGINNER",
+      "description": "Spot phishing, scams and pressure tactics.",
+      "task": "Review three messages and flag the red flags in each.",
+      "quiz": [
+        {
+          "question": "Which is a common phishing red flag?",
+          "options": [
+            "A long email",
+            "Urgent pressure to act",
+            "A friendly greeting"
+          ]
+        },
+        {
+          "question": "A bank asks you to share your OTP by phone. You should…",
+          "options": [
+            "Share it quickly",
+            "Post it online",
+            "Refuse and contact the bank yourself"
+          ]
+        },
+        {
+          "question": "What should you do with an unexpected attachment?",
+          "options": [
+            "Not open it until verified",
+            "Open it at once",
+            "Forward it to everyone"
+          ]
+        },
+        {
+          "question": "Social engineering attacks target…",
+          "options": [
+            "Only servers",
+            "People",
+            "Only routers"
+          ]
+        },
+        {
+          "question": "If you clicked a bad link, you should…",
+          "options": [
+            "Wait and see",
+            "Report it and change passwords quickly",
+            "Hide it"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "sec-ethical-hacking-law-scope",
+      "title": "Ethical hacking: law, scope and permission",
+      "duration": 20,
+      "level": "BEGINNER",
+      "description": "Learn the rules that separate ethical hackers from criminals.",
+      "task": "Write a one-paragraph scope statement for a mock security test of your own website.",
+      "quiz": [
+        {
+          "question": "What makes hacking ethical?",
+          "options": [
+            "Permission from the owner",
+            "Good intentions only",
+            "Using free tools"
+          ]
+        },
+        {
+          "question": "What does \"scope\" define?",
+          "options": [
+            "What may be tested",
+            "The price",
+            "How fast to type"
+          ]
+        },
+        {
+          "question": "Where can beginners practise legally?",
+          "options": [
+            "Any website they like",
+            "Their own lab or intentionally vulnerable apps",
+            "Their school's servers without asking"
+          ]
+        },
+        {
+          "question": "Found a flaw in a stranger's site. You should…",
+          "options": [
+            "Report it responsibly through proper channels",
+            "Exploit it",
+            "Sell it"
+          ]
+        },
+        {
+          "question": "Rules of engagement describe…",
+          "options": [
+            "Web colours",
+            "How and when testing may happen",
+            "Office dress code"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "sec-recon-vulnerability-scanning",
+      "title": "Reconnaissance and vulnerability assessment",
+      "duration": 25,
+      "level": "INTERMEDIATE",
+      "description": "Understand the stages of a security assessment and what scanners can and cannot do.",
+      "task": "Draw the five stages of an assessment and match a safe tool to each.",
+      "quiz": [
+        {
+          "question": "Which stage comes first?",
+          "options": [
+            "Scanning",
+            "Reporting",
+            "Planning and scope"
+          ]
+        },
+        {
+          "question": "A false positive is…",
+          "options": [
+            "A missed real issue",
+            "A strong password",
+            "A reported issue that is not real"
+          ]
+        },
+        {
+          "question": "Why verify scanner results?",
+          "options": [
+            "It is optional for fun",
+            "Scanners can be wrong",
+            "Scanners are slow"
+          ]
+        },
+        {
+          "question": "Reconnaissance means…",
+          "options": [
+            "Deleting logs",
+            "Rebooting servers",
+            "Gathering information"
+          ]
+        },
+        {
+          "question": "What belongs in the final stage?",
+          "options": [
+            "A new exploit",
+            "A report with fixes",
+            "A bigger scan"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "sec-owasp-top-10",
+      "title": "The OWASP Top 10 and secure coding",
+      "duration": 28,
+      "level": "INTERMEDIATE",
+      "description": "Tour the most common web risks and the habits that prevent them.",
+      "task": "Pick three OWASP categories and write one prevention habit for each.",
+      "quiz": [
+        {
+          "question": "Where must access control be enforced?",
+          "options": [
+            "Only by hiding buttons",
+            "On the server",
+            "In CSS"
+          ]
+        },
+        {
+          "question": "Which is a top web risk?",
+          "options": [
+            "Broken access control",
+            "Large images",
+            "Dark mode"
+          ]
+        },
+        {
+          "question": "Why update dependencies?",
+          "options": [
+            "To change the colours",
+            "They may contain known vulnerabilities",
+            "To make code longer"
+          ]
+        },
+        {
+          "question": "Debug mode in production is…",
+          "options": [
+            "Best practice",
+            "Required",
+            "A misconfiguration risk"
+          ]
+        },
+        {
+          "question": "What does OWASP publish?",
+          "options": [
+            "Free security guidance and the Top 10",
+            "Paid exploits",
+            "Passwords"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "sec-capstone-defence-plan",
+      "title": "Capstone: build a personal security plan",
+      "duration": 35,
+      "level": "INTERMEDIATE",
+      "description": "Combine everything into a practical defence plan and a small checker tool.",
+      "task": "Create a security checklist for your own accounts and score yourself.",
+      "quiz": [
+        {
+          "question": "What should you fix first?",
+          "options": [
+            "The biggest gaps",
+            "Nothing",
+            "The easiest cosmetic issue"
+          ]
+        },
+        {
+          "question": "How often should you review your plan?",
+          "options": [
+            "Once in ten years",
+            "Regularly, such as monthly",
+            "Never"
+          ]
+        },
+        {
+          "question": "Backups protect…",
+          "options": [
+            "Availability and integrity after an incident",
+            "Nothing",
+            "Only photos"
+          ]
+        },
+        {
+          "question": "Which belongs in a personal plan?",
+          "options": [
+            "Sharing passwords",
+            "Ignoring phishing",
+            "MFA, updates and backups"
+          ]
+        },
+        {
+          "question": "Security is best described as…",
+          "options": [
+            "A one-time product",
+            "Only for companies",
+            "An ongoing habit"
+          ]
+        }
+      ]
+    }
+  ]
+});
+schoolCourses.push({
+  "slug": "advanced-javascript",
+  "title": "Advanced JavaScript",
+  "description": "Closures, prototypes and classes, promises and the event loop, modules, error handling, APIs and performance patterns.",
+  "category": "advanced",
+  "color": "amber",
+  "label": "ADVANCED JS",
+  "level": "Advanced",
+  "lessonNotes": "Advanced JavaScript is about understanding how the language really works: scope, this, the event loop and modules, so you can write reliable, fast code.",
+  "example": "const counter = (() => { let n = 0; return () => ++n; })();\ncounter(); console.log(counter());",
+  "lessons": [
+    {
+      "slug": "adv-js-closures-scope",
+      "title": "Scope and closures",
+      "duration": 25,
+      "level": "ADVANCED",
+      "description": "Understand lexical scope and use closures to keep private state.",
+      "task": "Build a counter factory whose count cannot be changed from outside.",
+      "quiz": [
+        {
+          "question": "What is a closure?",
+          "options": [
+            "A function with access to its creation scope",
+            "A closed file",
+            "A CSS rule"
+          ]
+        },
+        {
+          "question": "Why use closures for counters?",
+          "options": [
+            "To make it slower",
+            "To avoid functions",
+            "To keep the count private"
+          ]
+        },
+        {
+          "question": "Do two makeCounter() calls share a count?",
+          "options": [
+            "Yes, always",
+            "Only on Tuesdays",
+            "No, each has its own"
+          ]
+        },
+        {
+          "question": "Which keyword avoids the classic loop-capture bug?",
+          "options": [
+            "var",
+            "let",
+            "eval"
+          ]
+        },
+        {
+          "question": "Closures can cause…",
+          "options": [
+            "Memory held longer than expected",
+            "Faster pages always",
+            "Syntax errors always"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "adv-js-this-prototypes-classes",
+      "title": "this, prototypes and classes",
+      "duration": 28,
+      "level": "ADVANCED",
+      "description": "Learn how objects inherit and what this really points to.",
+      "task": "Create a class with a method and a subclass that extends it.",
+      "quiz": [
+        {
+          "question": "Which keyword creates a subclass?",
+          "options": [
+            "extends",
+            "inherits",
+            "under"
+          ]
+        },
+        {
+          "question": "What does super.speak() do?",
+          "options": [
+            "Deletes the method",
+            "Calls the parent method",
+            "Creates a new class"
+          ]
+        },
+        {
+          "question": "Arrow functions…",
+          "options": [
+            "Cannot return values",
+            "Always have their own this",
+            "Use the surrounding this"
+          ]
+        },
+        {
+          "question": "Classes in JavaScript are mainly…",
+          "options": [
+            "A different language",
+            "Syntax over prototypes",
+            "Only for CSS"
+          ]
+        },
+        {
+          "question": "Why might a method lose this?",
+          "options": [
+            "It was passed as a callback unbound",
+            "It used const",
+            "It was too long"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "adv-js-async-promises",
+      "title": "Promises, async/await and the event loop",
+      "duration": 30,
+      "level": "ADVANCED",
+      "description": "Control asynchronous code and understand the order things run.",
+      "task": "Run three requests in parallel with Promise.all and handle one failure.",
+      "quiz": [
+        {
+          "question": "Which runs first?",
+          "options": [
+            "A setTimeout 0 callback",
+            "They are random",
+            "A promise .then callback"
+          ]
+        },
+        {
+          "question": "Promise.all rejects when…",
+          "options": [
+            "Any promise rejects",
+            "All promises resolve",
+            "Never"
+          ]
+        },
+        {
+          "question": "Which waits for every promise regardless of failure?",
+          "options": [
+            "Promise.fail",
+            "Promise.race",
+            "Promise.allSettled"
+          ]
+        },
+        {
+          "question": "What does await do?",
+          "options": [
+            "Blocks the whole browser",
+            "Cancels the promise",
+            "Pauses the async function until the promise settles"
+          ]
+        },
+        {
+          "question": "The event loop…",
+          "options": [
+            "Compiles CSS",
+            "Draws the page",
+            "Moves queued callbacks onto the free call stack"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "adv-js-modules-tooling",
+      "title": "Modules and modern tooling",
+      "duration": 25,
+      "level": "ADVANCED",
+      "description": "Split code into modules and understand bundlers, npm and linting.",
+      "task": "Split a small app into two modules with import and export.",
+      "quiz": [
+        {
+          "question": "Which keyword shares a function from a module?",
+          "options": [
+            "share",
+            "publish",
+            "export"
+          ]
+        },
+        {
+          "question": "Which script type enables modules in browsers?",
+          "options": [
+            "module",
+            "import",
+            "es"
+          ]
+        },
+        {
+          "question": "What does a bundler do?",
+          "options": [
+            "Combines and optimises files",
+            "Writes HTML",
+            "Hosts the site"
+          ]
+        },
+        {
+          "question": "npm is used to…",
+          "options": [
+            "Edit images",
+            "Manage packages",
+            "Run CSS"
+          ]
+        },
+        {
+          "question": "Modules help avoid…",
+          "options": [
+            "All bugs",
+            "Global name clashes",
+            "Typing code"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "adv-js-error-handling-debugging",
+      "title": "Error handling and debugging",
+      "duration": 25,
+      "level": "ADVANCED",
+      "description": "Handle failure gracefully and debug with the browser tools.",
+      "task": "Wrap a risky call in try/catch and create a custom error.",
+      "quiz": [
+        {
+          "question": "Which block always runs?",
+          "options": [
+            "catch",
+            "try only",
+            "finally"
+          ]
+        },
+        {
+          "question": "Why create custom errors?",
+          "options": [
+            "Because JavaScript requires it",
+            "To carry meaningful details",
+            "To slow code"
+          ]
+        },
+        {
+          "question": "An empty catch block…",
+          "options": [
+            "Hides problems",
+            "Is required",
+            "Fixes them"
+          ]
+        },
+        {
+          "question": "Where do you set breakpoints?",
+          "options": [
+            "The CSS file",
+            "The title tag",
+            "The browser's Sources panel"
+          ]
+        },
+        {
+          "question": "What should users see on failure?",
+          "options": [
+            "A raw stack trace",
+            "A kind, clear message",
+            "Nothing"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "adv-js-fetch-apis-json",
+      "title": "Working with APIs and JSON",
+      "duration": 28,
+      "level": "ADVANCED",
+      "description": "Fetch, validate and display data from REST APIs safely.",
+      "task": "Fetch a list, handle loading and errors, and render it with textContent.",
+      "quiz": [
+        {
+          "question": "What does res.json() do?",
+          "options": [
+            "Deletes JSON",
+            "Sends JSON",
+            "Parses the response body as JSON"
+          ]
+        },
+        {
+          "question": "Why validate API data?",
+          "options": [
+            "JSON is always safe",
+            "To make it bigger",
+            "It may not match what you expect"
+          ]
+        },
+        {
+          "question": "What cancels a fetch?",
+          "options": [
+            "AbortController",
+            "CancelRequest",
+            "StopFetch"
+          ]
+        },
+        {
+          "question": "CORS is enforced by…",
+          "options": [
+            "The CSS",
+            "The browser, based on server headers",
+            "The keyboard"
+          ]
+        },
+        {
+          "question": "Safest way to show a title from an API?",
+          "options": [
+            "eval",
+            "innerHTML",
+            "textContent"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "adv-js-performance-patterns",
+      "title": "Performance and clean-code patterns",
+      "duration": 28,
+      "level": "ADVANCED",
+      "description": "Make pages faster and code easier to maintain.",
+      "task": "Debounce a search input and memoise an expensive function.",
+      "quiz": [
+        {
+          "question": "What does debounce do?",
+          "options": [
+            "Deletes it",
+            "Runs it twice",
+            "Delays a function until events stop"
+          ]
+        },
+        {
+          "question": "Memoisation caches…",
+          "options": [
+            "Images",
+            "Results of pure function calls",
+            "Passwords"
+          ]
+        },
+        {
+          "question": "What should you do before optimising?",
+          "options": [
+            "Add more code",
+            "Measure",
+            "Rewrite everything"
+          ]
+        },
+        {
+          "question": "Which is a clean-code habit?",
+          "options": [
+            "Single-letter names everywhere",
+            "One huge function",
+            "Small clearly named functions"
+          ]
+        },
+        {
+          "question": "Lazy-loading images…",
+          "options": [
+            "Delays offscreen loading",
+            "Makes images bigger",
+            "Removes alt text"
+          ]
+        }
+      ]
+    }
+  ]
+});
+schoolCourses.push({
+  "slug": "sql-essentials",
+  "title": "SQL Essentials",
+  "description": "Query and design relational databases: SELECT, changing data, aggregates, joins, constraints and database security.",
+  "category": "sql",
+  "color": "teal",
+  "label": "SQL",
+  "level": "Beginner to intermediate",
+  "lessonNotes": "SQL is the language of data. Learn to read with SELECT, change data carefully, summarise with GROUP BY and connect tables with JOIN. SQL examples here are read-only code blocks.",
+  "example": "SELECT course, COUNT(*) AS students\nFROM students\nGROUP BY course\nORDER BY students DESC;",
+  "lessons": [
+    {
+      "slug": "sql-intro-select",
+      "title": "Introduction to SQL and SELECT",
+      "duration": 22,
+      "level": "BEGINNER",
+      "description": "Learn what databases are and read data with SELECT.",
+      "task": "Write queries to list names and filter the top scores from a students table.",
+      "quiz": [
+        {
+          "question": "Which keyword chooses the table?",
+          "options": [
+            "SORT",
+            "WHERE",
+            "FROM"
+          ]
+        },
+        {
+          "question": "Which filters rows?",
+          "options": [
+            "GROUP",
+            "LIMIT",
+            "WHERE"
+          ]
+        },
+        {
+          "question": "How do you sort highest first?",
+          "options": [
+            "ORDER score UP",
+            "ORDER BY score DESC",
+            "SORT score HIGH"
+          ]
+        },
+        {
+          "question": "What does LIMIT 5 do?",
+          "options": [
+            "Adds 5 rows",
+            "Deletes 5 rows",
+            "Returns at most 5 rows"
+          ]
+        },
+        {
+          "question": "A table is made of…",
+          "options": [
+            "Only images",
+            "Rows and columns",
+            "Only text files"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "sql-insert-update-delete",
+      "title": "INSERT, UPDATE and DELETE",
+      "duration": 22,
+      "level": "BEGINNER",
+      "description": "Change data safely with INSERT, UPDATE and DELETE.",
+      "task": "Add a student, fix a score and remove a duplicate, always with WHERE.",
+      "quiz": [
+        {
+          "question": "Which adds a new row?",
+          "options": [
+            "INSERT",
+            "SELECT",
+            "ORDER"
+          ]
+        },
+        {
+          "question": "What happens with UPDATE and no WHERE?",
+          "options": [
+            "One random row",
+            "Every row is updated",
+            "Nothing"
+          ]
+        },
+        {
+          "question": "A safe habit before DELETE is…",
+          "options": [
+            "Restart the server",
+            "Run a SELECT with the same WHERE",
+            "Delete twice"
+          ]
+        },
+        {
+          "question": "Which changes existing data?",
+          "options": [
+            "LIMIT",
+            "UPDATE",
+            "FROM"
+          ]
+        },
+        {
+          "question": "Transactions help by…",
+          "options": [
+            "Making text bold",
+            "Sorting data",
+            "Applying several changes all-or-nothing"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "sql-filtering-functions",
+      "title": "Filtering, patterns and aggregate functions",
+      "duration": 25,
+      "level": "BEGINNER",
+      "description": "Use AND/OR, LIKE, IN and COUNT, SUM and AVG.",
+      "task": "Count students per course and find the average score.",
+      "quiz": [
+        {
+          "question": "Which matches names starting with A?",
+          "options": [
+            "LIKE 'A%'",
+            "= 'A*'",
+            "STARTS 'A'"
+          ]
+        },
+        {
+          "question": "Which filters groups after GROUP BY?",
+          "options": [
+            "LIMIT",
+            "WHERE",
+            "HAVING"
+          ]
+        },
+        {
+          "question": "Which gives the average?",
+          "options": [
+            "AVG",
+            "MEAN",
+            "MID"
+          ]
+        },
+        {
+          "question": "COUNT(*) returns…",
+          "options": [
+            "The sum of values",
+            "The largest value",
+            "The number of rows"
+          ]
+        },
+        {
+          "question": "IN is used to…",
+          "options": [
+            "Join tables",
+            "Insert rows",
+            "Match any value in a list"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "sql-joins-relationships",
+      "title": "Relationships and JOINs",
+      "duration": 28,
+      "level": "INTERMEDIATE",
+      "description": "Connect tables with primary keys, foreign keys and JOIN.",
+      "task": "Join students to courses and list who is enrolled where.",
+      "quiz": [
+        {
+          "question": "What is a primary key?",
+          "options": [
+            "A unique identifier for a row",
+            "A sorting option",
+            "A password"
+          ]
+        },
+        {
+          "question": "A foreign key…",
+          "options": [
+            "Deletes rows",
+            "Encrypts data",
+            "References a row in another table"
+          ]
+        },
+        {
+          "question": "Which JOIN keeps all rows from the left table?",
+          "options": [
+            "LEFT JOIN",
+            "INNER JOIN",
+            "MIDDLE JOIN"
+          ]
+        },
+        {
+          "question": "INNER JOIN returns…",
+          "options": [
+            "All rows from both tables",
+            "No rows",
+            "Only rows that match in both tables"
+          ]
+        },
+        {
+          "question": "Why split data into tables?",
+          "options": [
+            "To use more space",
+            "Because SQL needs 3 tables",
+            "To avoid repeating data"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "sql-design-security",
+      "title": "Database design and SQL security",
+      "duration": 28,
+      "level": "INTERMEDIATE",
+      "description": "Design tables well and protect a database from misuse.",
+      "task": "Design tables for a small school and list three security rules.",
+      "quiz": [
+        {
+          "question": "What does UNIQUE enforce?",
+          "options": [
+            "Encryption",
+            "Sorting",
+            "No duplicate values in a column"
+          ]
+        },
+        {
+          "question": "Why add NOT NULL?",
+          "options": [
+            "To hide data",
+            "To require a value",
+            "To speed up the internet"
+          ]
+        },
+        {
+          "question": "Which is a good database security rule?",
+          "options": [
+            "Use the admin account everywhere",
+            "Expose the port publicly",
+            "Use least-privilege accounts"
+          ]
+        },
+        {
+          "question": "Normalisation aims to…",
+          "options": [
+            "Add more columns",
+            "Delete tables",
+            "Reduce duplicated data"
+          ]
+        },
+        {
+          "question": "Where should passwords be hashed?",
+          "options": [
+            "Never",
+            "In the application before storing",
+            "In the browser title"
           ]
         }
       ]

@@ -1788,5 +1788,649 @@ window.TWD_CONTENT = {
    }
   ],
   "lang": "html"
+ },
+ "sec-security-mindset": {
+  "concept": "Security is about protecting things that matter. The CIA triad names three goals: Confidentiality (only the right people can see data), Integrity (data is not changed without permission) and Availability (systems work when needed). Every attack and every defence can be described in these terms. Good defenders also think about threats (who or what could cause harm), vulnerabilities (weaknesses) and risk (how likely and how bad).",
+  "code": "const assets = [\n  { name: \"Bank app PIN\", c: 5, i: 5, a: 3 },\n  { name: \"Family photos\", c: 4, i: 3, a: 3 },\n  { name: \"School website\", c: 1, i: 5, a: 5 },\n];\nfor (const x of assets) {\n  const top = [\"c\", \"i\", \"a\"].sort((p, q) => x[q] - x[p])[0].toUpperCase();\n  console.log(`${x.name}: most important is ${top}`);\n}",
+  "takeaways": [
+   "C, I and A describe what you are protecting.",
+   "Risk = likelihood x impact.",
+   "Defence in depth means several layers, not one wall."
+  ],
+  "mistakes": [
+   "Thinking security is only about passwords.",
+   "Ignoring availability, since an offline service is also a failure."
+  ],
+  "refs": [
+   {
+    "t": "W3Schools: Cyber Security tutorial",
+    "u": "https://www.w3schools.com/cybersecurity/index.php"
+   },
+   {
+    "t": "NIST Cybersecurity Framework",
+    "u": "https://www.nist.gov/cyberframework"
+   },
+   {
+    "t": "OWASP Foundation",
+    "u": "https://owasp.org/"
+   }
+  ],
+  "lang": "js"
+ },
+ "sec-passwords-authentication": {
+  "concept": "Length beats complexity. A long passphrase is hard to guess and easy to remember. Sites should never store passwords; they store a salted hash made with a slow algorithm such as bcrypt, scrypt or Argon2. Multi-factor authentication (MFA) adds something you have, like an app code or a security key, so a stolen password alone is not enough. Use a password manager so every account has a unique password.",
+  "code": "function entropyBits(pw) {\n  let pool = 0;\n  if (/[a-z]/.test(pw)) pool += 26;\n  if (/[A-Z]/.test(pw)) pool += 26;\n  if (/[0-9]/.test(pw)) pool += 10;\n  if (/[^a-zA-Z0-9]/.test(pw)) pool += 32;\n  return Math.round(pw.length * Math.log2(pool || 1));\n}\nfor (const p of [\"Password1!\", \"purple-tractor-lantern-seven\"]) {\n  console.log(p, \"->\", entropyBits(p), \"bits (estimate)\");\n}",
+  "takeaways": [
+   "Long passphrases beat short complex passwords.",
+   "Sites store salted hashes, never passwords.",
+   "MFA stops most account takeovers."
+  ],
+  "mistakes": [
+   "Reusing one password across sites.",
+   "Using SMS codes when an authenticator app or key is available."
+  ],
+  "refs": [
+   {
+    "t": "OWASP Authentication Cheat Sheet",
+    "u": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+   },
+   {
+    "t": "W3Schools: Cyber Security",
+    "u": "https://www.w3schools.com/cybersecurity/index.php"
+   },
+   {
+    "t": "Have I Been Pwned",
+    "u": "https://haveibeenpwned.com/"
+   }
+  ],
+  "lang": "js"
+ },
+ "sec-network-basics": {
+  "concept": "Devices on a network have IP addresses. DNS translates names like example.com into IP addresses. TCP and UDP carry data between ports, which are numbered doors on a device: HTTP uses 80, HTTPS 443, SSH 22, DNS 53. A firewall allows or blocks traffic by rules. Knowing normal network behaviour is the first step to spotting abnormal behaviour.",
+  "code": "const ports = { 22: \"SSH\", 25: \"SMTP (email)\", 53: \"DNS\", 80: \"HTTP\", 443: \"HTTPS\", 3306: \"MySQL\" };\nfor (const [port, name] of Object.entries(ports)) console.log(port.padEnd(5), name);\nconsole.log(\"Browsers use port 443 for\", location.protocol === \"https:\" ? \"HTTPS\" : \"this preview\");",
+  "takeaways": [
+   "IP = address, port = door, DNS = phone book.",
+   "HTTPS runs on 443 and encrypts traffic.",
+   "Firewalls apply allow and deny rules."
+  ],
+  "mistakes": [
+   "Opening every port \"to make it work\".",
+   "Using plain HTTP for logins."
+  ],
+  "refs": [
+   {
+    "t": "MDN: How the web works",
+    "u": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_Web_works"
+   },
+   {
+    "t": "Cloudflare Learning Center",
+    "u": "https://www.cloudflare.com/learning/"
+   },
+   {
+    "t": "W3Schools: Cyber Security",
+    "u": "https://www.w3schools.com/cybersecurity/index.php"
+   }
+  ],
+  "lang": "js"
+ },
+ "sec-web-attacks-xss": {
+  "concept": "Cross-site scripting (XSS) happens when a site puts untrusted input into a page as HTML, so an attacker's script runs in other visitors' browsers. The fix is to treat all user input as data: set text with textContent, escape HTML when building strings, and add a Content-Security-Policy header as a second layer. Validate on the server too.",
+  "code": "const escapeHtml = (s) => s.replace(/[&<>\"']/g, (c) => ({ \"&\": \"&amp;\", \"<\": \"&lt;\", \">\": \"&gt;\", '\"': \"&quot;\", \"'\": \"&#39;\" })[c]);\nconst comment = '<img src=x onerror=\"alert(1)\">Nice post';\nconsole.log(\"unsafe:\", comment);\nconsole.log(\"safe  :\", escapeHtml(comment));\nconst out = document.createElement(\"p\");\nout.textContent = comment; // shown as text, nothing runs\ndocument.body.append(out);",
+  "takeaways": [
+   "Never insert untrusted input with innerHTML.",
+   "textContent and escaping turn input into plain data.",
+   "CSP limits the damage if a bug slips through."
+  ],
+  "mistakes": [
+   "Trying to block bad words instead of escaping output.",
+   "Only validating in the browser."
+  ],
+  "refs": [
+   {
+    "t": "OWASP: Cross Site Scripting",
+    "u": "https://owasp.org/www-community/attacks/xss/"
+   },
+   {
+    "t": "MDN: Content Security Policy",
+    "u": "https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP"
+   },
+   {
+    "t": "OWASP XSS Prevention Cheat Sheet",
+    "u": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html"
+   }
+  ],
+  "lang": "js"
+ },
+ "sec-injection-input-validation": {
+  "concept": "Injection happens when input is mixed into a command or query so that data is treated as code, such as SQL injection. Defences: use parameterised queries or prepared statements, validate input with an allow-list (accept only what is expected), and run databases with least privilege. Never build queries by joining strings with user input.",
+  "code": "const validUsername = (s) => /^[a-z0-9_]{3,16}$/.test(s);\nfor (const t of [\"amina_k\", \"x\", \"admin'; DROP TABLE users;--\", \"Bob Smith\"]) {\n  console.log(JSON.stringify(t), \"->\", validUsername(t) ? \"accepted\" : \"rejected\");\n}\n// With a database you would also use: db.query(\"SELECT * FROM users WHERE name = $1\", [name])",
+  "takeaways": [
+   "Treat input as data, never as code.",
+   "Allow-lists beat block-lists.",
+   "Parameterised queries stop SQL injection."
+  ],
+  "mistakes": [
+   "Building SQL with string concatenation.",
+   "Giving the app database an admin account."
+  ],
+  "refs": [
+   {
+    "t": "OWASP: SQL Injection",
+    "u": "https://owasp.org/www-community/attacks/SQL_Injection"
+   },
+   {
+    "t": "OWASP Top 10",
+    "u": "https://owasp.org/www-project-top-ten/"
+   },
+   {
+    "t": "W3Schools: SQL Injection",
+    "u": "https://www.w3schools.com/sql/sql_injection.asp"
+   }
+  ],
+  "lang": "js"
+ },
+ "sec-encryption-https": {
+  "concept": "Encoding (Base64) only changes format and is not secure. Hashing turns data into a fixed fingerprint and cannot be reversed, which is good for integrity checks and password storage. Encryption scrambles data so only someone with the key can read it: symmetric (one shared key, fast) or asymmetric (public and private keys). HTTPS uses TLS, which combines these to protect traffic and prove the site's identity with a certificate.",
+  "code": "async function sha256(text) {\n  const bytes = new TextEncoder().encode(text);\n  const hash = await crypto.subtle.digest(\"SHA-256\", bytes);\n  return [...new Uint8Array(hash)].map((b) => b.toString(16).padStart(2, \"0\")).join(\"\");\n}\nsha256(\"hello\").then((h) => console.log(\"hello ->\", h));\nsha256(\"hellO\").then((h) => console.log(\"hellO ->\", h));\nconsole.log(\"Base64 is not security:\", btoa(\"secret\"));",
+  "takeaways": [
+   "Encoding is reversible and not security.",
+   "Hashes are one-way fingerprints.",
+   "TLS uses certificates to prove identity."
+  ],
+  "mistakes": [
+   "Calling Base64 \"encryption\".",
+   "Using MD5 or SHA-1 for security."
+  ],
+  "refs": [
+   {
+    "t": "MDN: SubtleCrypto.digest",
+    "u": "https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/digest"
+   },
+   {
+    "t": "MDN: Transport Layer Security",
+    "u": "https://developer.mozilla.org/en-US/docs/Web/Security/Transport_Layer_Security"
+   },
+   {
+    "t": "W3Schools: Cyber Security",
+    "u": "https://www.w3schools.com/cybersecurity/index.php"
+   }
+  ],
+  "lang": "js"
+ },
+ "sec-social-engineering-phishing": {
+  "concept": "Many attacks target people, not computers. Phishing messages pretend to be a bank, boss or delivery company and push you to click, log in or pay quickly. Red flags: urgency, unexpected attachments, mismatched sender addresses, misspelt links and requests for passwords or codes. When unsure, do not use the link: go to the site yourself or call the organisation using a number you already trust.",
+  "code": "function redFlags(msg) {\n  const flags = [];\n  if (/urgent|immediately|within 24 hours|suspended/i.test(msg.text)) flags.push(\"urgency\");\n  if (/password|PIN|OTP|verify your account/i.test(msg.text)) flags.push(\"asks for secrets\");\n  if (!msg.from.endsWith(\"@mybank.co.ke\")) flags.push(\"sender domain does not match\");\n  return flags;\n}\nconsole.log(redFlags({ from: \"care@mybank-secure.xyz\", text: \"URGENT: verify your account password now\" }));",
+  "takeaways": [
+   "Urgency is the scammer's favourite tool.",
+   "Never share OTPs or passwords.",
+   "Verify through a separate trusted channel."
+  ],
+  "mistakes": [
+   "Clicking links to \"check\" if they are real.",
+   "Being embarrassed to report a mistake. Report fast."
+  ],
+  "refs": [
+   {
+    "t": "CISA: Avoiding social engineering and phishing",
+    "u": "https://www.cisa.gov/news-events/news/avoiding-social-engineering-and-phishing-attacks"
+   },
+   {
+    "t": "Google: Phishing quiz",
+    "u": "https://phishingquiz.withgoogle.com/"
+   },
+   {
+    "t": "W3Schools: Cyber Security",
+    "u": "https://www.w3schools.com/cybersecurity/index.php"
+   }
+  ],
+  "lang": "js"
+ },
+ "sec-ethical-hacking-law-scope": {
+  "concept": "Ethical hacking means testing systems with the owner's written permission to find and fix weaknesses. Testing without permission is illegal, even with good intentions. Professionals agree a scope (what may be tested), rules of engagement (how and when), and a reporting process. Practise only on your own equipment, intentionally vulnerable training labs, or programmes that publish rules, such as bug bounty platforms. Always report responsibly.",
+  "code": "const engagement = {\n  client: \"My own practice website\",\n  inScope: [\"localhost:8080 test app\"],\n  outOfScope: [\"any other website\", \"other people's accounts\"],\n  window: \"Saturdays 10:00-12:00\",\n  permission: \"Written (I own it)\",\n};\nconsole.log(engagement);\nconsole.log(\"Rule: if it is not in scope, do not touch it.\");",
+  "takeaways": [
+   "Written permission is everything.",
+   "Scope says what you may and may not test.",
+   "Report findings responsibly."
+  ],
+  "mistakes": [
+   "Testing a site \"just to see\" without permission.",
+   "Going outside the agreed scope."
+  ],
+  "refs": [
+   {
+    "t": "EC-Council: What is ethical hacking?",
+    "u": "https://www.eccouncil.org/cybersecurity/what-is-ethical-hacking/"
+   },
+   {
+    "t": "HackerOne: Hacker101 (free)",
+    "u": "https://www.hacker101.com/"
+   },
+   {
+    "t": "OWASP Testing Guide",
+    "u": "https://owasp.org/www-project-web-security-testing-guide/"
+   }
+  ],
+  "lang": "js"
+ },
+ "sec-recon-vulnerability-scanning": {
+  "concept": "A security assessment follows stages: planning and scope, reconnaissance (learning about the target from public sources), scanning (finding services and known weaknesses), analysis and verification, and reporting with fixes. Scanners find known issues quickly but produce false positives, so a human must verify results. Run scans only on systems you own or are authorised to test, and record everything for the report.",
+  "code": "const stages = [\"1 Plan & scope\", \"2 Recon (public info)\", \"3 Scan for known issues\", \"4 Verify & prioritise\", \"5 Report & fix\"];\nstages.forEach((s) => console.log(s));\nconst findings = [{ name: \"Outdated library\", severity: 7 }, { name: \"Missing security headers\", severity: 4 }, { name: \"Exposed admin page\", severity: 9 }];\nconsole.log(findings.sort((a, b) => b.severity - a.severity).map((f) => `${f.severity} ${f.name}`));",
+  "takeaways": [
+   "Stages keep testing organised and legal.",
+   "Scanners need human verification.",
+   "Prioritise by severity and impact."
+  ],
+  "mistakes": [
+   "Trusting every scanner result as true.",
+   "Scanning without written permission."
+  ],
+  "refs": [
+   {
+    "t": "OWASP Web Security Testing Guide",
+    "u": "https://owasp.org/www-project-web-security-testing-guide/"
+   },
+   {
+    "t": "TryHackMe (guided labs)",
+    "u": "https://tryhackme.com/"
+   },
+   {
+    "t": "W3Schools: Cyber Security",
+    "u": "https://www.w3schools.com/cybersecurity/index.php"
+   }
+  ],
+  "lang": "js"
+ },
+ "sec-owasp-top-10": {
+  "concept": "The OWASP Top 10 lists the most critical web application risks, such as broken access control, cryptographic failures, injection, insecure design, security misconfiguration, vulnerable and outdated components, and authentication failures. Most are prevented by habits: check permissions on the server for every request, keep dependencies updated, use secure defaults, log and monitor, and test regularly.",
+  "code": "const habits = {\n  \"Broken access control\": \"Check permissions on the server for every request\",\n  \"Injection\": \"Use parameterised queries and validate input\",\n  \"Vulnerable components\": \"Update dependencies and watch advisories\",\n  \"Security misconfiguration\": \"Disable debug mode and remove default accounts\",\n};\nfor (const [risk, habit] of Object.entries(habits)) console.log(`${risk}: ${habit}`);",
+  "takeaways": [
+   "Access control checks belong on the server.",
+   "Keep dependencies updated.",
+   "Secure defaults prevent many mistakes."
+  ],
+  "mistakes": [
+   "Hiding a button and calling it access control.",
+   "Leaving debug mode on in production."
+  ],
+  "refs": [
+   {
+    "t": "OWASP Top 10",
+    "u": "https://owasp.org/www-project-top-ten/"
+   },
+   {
+    "t": "OWASP Cheat Sheet Series",
+    "u": "https://cheatsheetseries.owasp.org/"
+   },
+   {
+    "t": "PortSwigger Web Security Academy (free)",
+    "u": "https://portswigger.net/web-security"
+   }
+  ],
+  "lang": "js"
+ },
+ "sec-capstone-defence-plan": {
+  "concept": "Finish by applying what you learned. Make a checklist covering passwords and a manager, MFA on key accounts, device updates and backups, phishing habits, safe Wi-Fi use, and privacy settings. Score yourself, fix the biggest gaps first and review monthly. Security is a habit, not a one-time product.",
+  "code": "const checklist = [\n  [\"Unique passwords with a manager\", true],\n  [\"MFA on email and banking\", true],\n  [\"Automatic updates on\", false],\n  [\"Backups in a second place\", false],\n  [\"Know how to spot phishing\", true],\n];\nconst score = Math.round((checklist.filter(([, ok]) => ok).length / checklist.length) * 100);\nconsole.log(`Security score: ${score}%`);\nchecklist.filter(([, ok]) => !ok).forEach(([t]) => console.log(\"Fix next:\", t));",
+  "takeaways": [
+   "Fix the biggest gaps first.",
+   "Review monthly.",
+   "Security is a habit."
+  ],
+  "mistakes": [
+   "Doing everything once and never reviewing.",
+   "Skipping backups."
+  ],
+  "refs": [
+   {
+    "t": "CISA: Secure Our World",
+    "u": "https://www.cisa.gov/secure-our-world"
+   },
+   {
+    "t": "EFF Surveillance Self-Defense",
+    "u": "https://ssd.eff.org/"
+   },
+   {
+    "t": "W3Schools: Cyber Security",
+    "u": "https://www.w3schools.com/cybersecurity/index.php"
+   }
+  ],
+  "lang": "js"
+ },
+ "adv-js-closures-scope": {
+  "concept": "Scope decides where a variable can be seen. Functions remember the scope in which they were created: that remembered scope is a closure. Closures let you keep private state and create function factories, but they can also keep large objects alive if you are careless.",
+  "code": "function makeCounter(start = 0) {\n  let count = start; // private\n  return { inc: () => ++count, get: () => count };\n}\nconst a = makeCounter(), b = makeCounter(10);\na.inc(); a.inc(); b.inc();\nconsole.log(a.get(), b.get()); // 2 11",
+  "takeaways": [
+   "A closure is a function plus its remembered scope.",
+   "Closures create private state.",
+   "Each factory call gets its own scope."
+  ],
+  "mistakes": [
+   "Using var in loops and capturing the same variable.",
+   "Holding references to big objects unintentionally."
+  ],
+  "refs": [
+   {
+    "t": "MDN: Closures",
+    "u": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures"
+   },
+   {
+    "t": "javascript.info: Closure",
+    "u": "https://javascript.info/closure"
+   },
+   {
+    "t": "W3Schools: JS Function Closures",
+    "u": "https://www.w3schools.com/js/js_function_closures.asp"
+   }
+  ],
+  "lang": "js"
+ },
+ "adv-js-this-prototypes-classes": {
+  "concept": "JavaScript objects inherit from other objects through the prototype chain. Classes are a cleaner syntax over that system. The value of this depends on how a function is called: as a method it is the object, in an arrow function it is inherited from the surrounding code. Use class, extends and super for clear hierarchies, and prefer composition when inheritance gets deep.",
+  "code": "class Animal {\n  constructor(name) { this.name = name; }\n  speak() { return `${this.name} makes a sound`; }\n}\nclass Dog extends Animal {\n  speak() { return super.speak() + \" (woof)\"; }\n}\nconsole.log(new Dog(\"Rex\").speak());\nconst o = { n: 1, regular() { return this.n; }, arrow: () => typeof this };\nconsole.log(o.regular(), o.arrow());",
+  "takeaways": [
+   "Classes are syntax over prototypes.",
+   "this depends on how a function is called.",
+   "Arrow functions do not have their own this."
+  ],
+  "mistakes": [
+   "Passing a method as a callback and losing this.",
+   "Deep inheritance chains."
+  ],
+  "refs": [
+   {
+    "t": "MDN: Classes",
+    "u": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes"
+   },
+   {
+    "t": "MDN: this",
+    "u": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this"
+   },
+   {
+    "t": "W3Schools: JS Classes",
+    "u": "https://www.w3schools.com/js/js_classes.asp"
+   }
+  ],
+  "lang": "js"
+ },
+ "adv-js-async-promises": {
+  "concept": "JavaScript runs one thing at a time. Slow tasks (network, timers) are handed to the browser, and their callbacks wait in queues until the call stack is free: that is the event loop. Promises represent a future value; async/await makes them read like normal code. Use Promise.all to run tasks in parallel and Promise.allSettled when some may fail.",
+  "code": "const wait = (ms, v, fail) => new Promise((res, rej) => setTimeout(() => (fail ? rej(new Error(\"failed \" + v)) : res(v)), ms));\nconsole.log(\"1 start\");\nsetTimeout(() => console.log(\"4 timeout\"), 0);\nPromise.resolve().then(() => console.log(\"3 microtask\"));\nconsole.log(\"2 end of script\");\n(async () => {\n  const r = await Promise.allSettled([wait(100, \"A\"), wait(50, \"B\", true), wait(80, \"C\")]);\n  console.log(r.map((x) => x.status));\n})();",
+  "takeaways": [
+   "Microtasks (promises) run before timers.",
+   "await pauses only the async function.",
+   "allSettled never rejects."
+  ],
+  "mistakes": [
+   "Awaiting tasks one by one that could run in parallel.",
+   "Forgetting to handle rejected promises."
+  ],
+  "refs": [
+   {
+    "t": "MDN: Using promises",
+    "u": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises"
+   },
+   {
+    "t": "MDN: The event loop",
+    "u": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Event_loop"
+   },
+   {
+    "t": "W3Schools: JS Promises",
+    "u": "https://www.w3schools.com/js/js_promise.asp"
+   }
+  ],
+  "lang": "js"
+ },
+ "adv-js-modules-tooling": {
+  "concept": "ES modules let you split code into files with export and import. Each module has its own scope, which avoids global clashes. In the browser use <script type=\"module\">. npm manages third-party packages, bundlers like Vite combine and optimise files, and linters like ESLint catch mistakes early. Keep dependencies few and updated.",
+  "code": "// math.js\nexport const add = (a, b) => a + b;\nexport default function square(x) { return x * x; }\n\n// app.js\nimport square, { add } from \"./math.js\";\nconsole.log(add(2, 3), square(4));\n\n// index.html\n// <script type=\"module\" src=\"app.js\"></script>",
+  "takeaways": [
+   "export / import share code between files.",
+   "Modules have their own scope.",
+   "Use type=\"module\" in the browser."
+  ],
+  "mistakes": [
+   "Using require() in browser code without a bundler.",
+   "Installing a package for one tiny function."
+  ],
+  "refs": [
+   {
+    "t": "MDN: JavaScript modules",
+    "u": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules"
+   },
+   {
+    "t": "Vite docs",
+    "u": "https://vite.dev/guide/"
+   },
+   {
+    "t": "W3Schools: JS Modules",
+    "u": "https://www.w3schools.com/js/js_modules.asp"
+   }
+  ],
+  "lang": "text"
+ },
+ "adv-js-error-handling-debugging": {
+  "concept": "Things fail: networks drop and users type nonsense. Use try/catch/finally to handle errors, throw meaningful errors, and create custom error classes for clearer handling. In the browser, use the Sources panel for breakpoints, the console for logging and the Network panel to inspect requests. Fail visibly to developers and kindly to users.",
+  "code": "class ValidationError extends Error {\n  constructor(field, message) { super(message); this.name = \"ValidationError\"; this.field = field; }\n}\nfunction parseAge(v) {\n  const n = Number(v);\n  if (!Number.isInteger(n) || n < 0) throw new ValidationError(\"age\", \"Age must be a positive whole number\");\n  return n;\n}\nfor (const input of [\"17\", \"abc\"]) {\n  try { console.log(\"ok\", parseAge(input)); }\n  catch (e) { console.log(e instanceof ValidationError ? `${e.name}: ${e.message}` : e); }\n  finally { console.log(\"checked\", input); }\n}",
+  "takeaways": [
+   "try/catch/finally structures failure handling.",
+   "Custom errors carry useful details.",
+   "Breakpoints beat guesswork."
+  ],
+  "mistakes": [
+   "Empty catch blocks that hide bugs.",
+   "Showing raw error text to users."
+  ],
+  "refs": [
+   {
+    "t": "MDN: Error handling",
+    "u": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Debugging_JavaScript"
+   },
+   {
+    "t": "Chrome DevTools: JavaScript debugging",
+    "u": "https://developer.chrome.com/docs/devtools/javascript"
+   },
+   {
+    "t": "W3Schools: JS Errors",
+    "u": "https://www.w3schools.com/js/js_errors.asp"
+   }
+  ],
+  "lang": "js"
+ },
+ "adv-js-fetch-apis-json": {
+  "concept": "APIs return data, usually JSON. Use fetch with async/await, check response.ok, parse with response.json(), and never trust the shape of the data: validate before using it. Use AbortController to cancel slow requests and show loading and error states. For cross-origin requests the server must send CORS headers.",
+  "code": "async function getTodos(signal) {\n  const res = await fetch(\"https://jsonplaceholder.typicode.com/todos?_limit=3\", { signal });\n  if (!res.ok) throw new Error(\"HTTP \" + res.status);\n  const data = await res.json();\n  if (!Array.isArray(data)) throw new Error(\"Unexpected data\");\n  return data.map((t) => ({ id: t.id, title: String(t.title) }));\n}\nconst ctl = new AbortController();\nsetTimeout(() => ctl.abort(), 5000);\ngetTodos(ctl.signal).then((t) => console.log(t)).catch((e) => console.error(\"Failed:\", e.message));",
+  "takeaways": [
+   "Check res.ok before parsing.",
+   "Validate data from outside.",
+   "AbortController cancels requests."
+  ],
+  "mistakes": [
+   "Assuming the API always returns what you expect.",
+   "Rendering API data with innerHTML."
+  ],
+  "refs": [
+   {
+    "t": "MDN: Fetch API",
+    "u": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch"
+   },
+   {
+    "t": "MDN: AbortController",
+    "u": "https://developer.mozilla.org/en-US/docs/Web/API/AbortController"
+   },
+   {
+    "t": "W3Schools: JS Fetch API",
+    "u": "https://www.w3schools.com/js/js_api_fetch.asp"
+   }
+  ],
+  "lang": "js"
+ },
+ "adv-js-performance-patterns": {
+  "concept": "Fast pages come from doing less work: debounce events that fire often (typing, scrolling), memoise pure functions, avoid layout thrashing, lazy-load images and split code. Clean code uses small functions, clear names and pure functions where possible. Measure first with the Performance panel and Lighthouse; do not optimise by guesswork.",
+  "code": "const debounce = (fn, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };\nconst memo = (fn) => { const cache = new Map(); return (n) => cache.has(n) ? cache.get(n) : (cache.set(n, fn(n)), cache.get(n)); };\nconst slowSquare = memo((n) => { console.log(\"computing\", n); return n * n; });\nslowSquare(9); slowSquare(9);\nconst search = debounce((q) => console.log(\"search for\", q), 300);\nsearch(\"a\"); search(\"ab\"); search(\"abc\");",
+  "takeaways": [
+   "Debounce reduces repeated work.",
+   "Memoise pure functions.",
+   "Measure before optimising."
+  ],
+  "mistakes": [
+   "Premature optimisation without measuring.",
+   "Memoising functions with side effects."
+  ],
+  "refs": [
+   {
+    "t": "web.dev: Performance",
+    "u": "https://web.dev/learn/performance/"
+   },
+   {
+    "t": "MDN: Performance",
+    "u": "https://developer.mozilla.org/en-US/docs/Web/Performance"
+   },
+   {
+    "t": "W3Schools: JS Functions",
+    "u": "https://www.w3schools.com/js/js_functions.asp"
+   }
+  ],
+  "lang": "js"
+ },
+ "sql-intro-select": {
+  "concept": "A relational database stores data in tables of rows and columns. SQL (Structured Query Language) asks questions of that data. SELECT chooses columns, FROM chooses the table, WHERE filters rows, ORDER BY sorts and LIMIT restricts how many rows you get. SQL keywords are not case sensitive, but writing them in capitals makes queries easier to read.",
+  "code": "-- students(id, name, course, score)\nSELECT name, score\nFROM students\nWHERE score >= 70\nORDER BY score DESC\nLIMIT 5;",
+  "takeaways": [
+   "SELECT columns FROM table.",
+   "WHERE filters rows, ORDER BY sorts.",
+   "LIMIT keeps results small."
+  ],
+  "mistakes": [
+   "Using SELECT * everywhere on big tables.",
+   "Forgetting the semicolon in scripts."
+  ],
+  "refs": [
+   {
+    "t": "W3Schools: SQL Tutorial",
+    "u": "https://www.w3schools.com/sql/"
+   },
+   {
+    "t": "W3Schools: SQL SELECT",
+    "u": "https://www.w3schools.com/sql/sql_select.asp"
+   },
+   {
+    "t": "MDN: Relational databases",
+    "u": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Introduction"
+   }
+  ],
+  "lang": "text"
+ },
+ "sql-insert-update-delete": {
+  "concept": "INSERT adds new rows, UPDATE changes existing rows and DELETE removes rows. UPDATE and DELETE without a WHERE clause affect every row, which is a classic disaster. Test with a SELECT using the same WHERE first, and use transactions when changing several tables together.",
+  "code": "INSERT INTO students (name, course, score)\nVALUES ('Amina', 'SQL', 88);\n\nUPDATE students SET score = 92\nWHERE name = 'Amina';\n\n-- Check first!\nSELECT * FROM students WHERE id = 7;\nDELETE FROM students WHERE id = 7;",
+  "takeaways": [
+   "Always add WHERE to UPDATE and DELETE.",
+   "SELECT first, then change.",
+   "Use transactions for multi-step changes."
+  ],
+  "mistakes": [
+   "Running DELETE FROM table; without WHERE.",
+   "Skipping backups before bulk changes."
+  ],
+  "refs": [
+   {
+    "t": "W3Schools: SQL INSERT",
+    "u": "https://www.w3schools.com/sql/sql_insert.asp"
+   },
+   {
+    "t": "W3Schools: SQL UPDATE",
+    "u": "https://www.w3schools.com/sql/sql_update.asp"
+   },
+   {
+    "t": "W3Schools: SQL DELETE",
+    "u": "https://www.w3schools.com/sql/sql_delete.asp"
+   }
+  ],
+  "lang": "text"
+ },
+ "sql-filtering-functions": {
+  "concept": "Combine conditions with AND, OR and NOT. LIKE matches text patterns (% is any characters), IN checks a list, BETWEEN checks a range. Aggregate functions summarise many rows into one value: COUNT, SUM, AVG, MIN and MAX. GROUP BY computes them per group and HAVING filters the groups.",
+  "code": "SELECT course, COUNT(*) AS students, AVG(score) AS average\nFROM students\nWHERE score IS NOT NULL\nGROUP BY course\nHAVING COUNT(*) >= 3\nORDER BY average DESC;\n\nSELECT name FROM students WHERE name LIKE 'A%' AND course IN ('SQL','HTML');",
+  "takeaways": [
+   "LIKE and IN make filtering expressive.",
+   "Aggregates summarise rows.",
+   "HAVING filters groups, WHERE filters rows."
+  ],
+  "mistakes": [
+   "Using WHERE instead of HAVING on aggregates.",
+   "Forgetting NULL values in averages."
+  ],
+  "refs": [
+   {
+    "t": "W3Schools: SQL GROUP BY",
+    "u": "https://www.w3schools.com/sql/sql_groupby.asp"
+   },
+   {
+    "t": "W3Schools: SQL LIKE",
+    "u": "https://www.w3schools.com/sql/sql_like.asp"
+   },
+   {
+    "t": "W3Schools: COUNT, AVG, SUM",
+    "u": "https://www.w3schools.com/sql/sql_count_avg_sum.asp"
+   }
+  ],
+  "lang": "text"
+ },
+ "sql-joins-relationships": {
+  "concept": "Good databases split data into related tables to avoid repetition. A primary key uniquely identifies a row; a foreign key points to a row in another table. JOIN combines rows: INNER JOIN returns only matches, LEFT JOIN keeps every row from the left table even when there is no match. Always join on the key columns.",
+  "code": "SELECT s.name, c.title\nFROM students AS s\nINNER JOIN enrollments AS e ON e.student_id = s.id\nINNER JOIN courses AS c ON c.id = e.course_id\nORDER BY s.name;\n\n-- Students with no enrollment:\nSELECT s.name FROM students s\nLEFT JOIN enrollments e ON e.student_id = s.id\nWHERE e.student_id IS NULL;",
+  "takeaways": [
+   "Primary key identifies, foreign key links.",
+   "INNER = matches only, LEFT = keep all left rows.",
+   "Join on key columns."
+  ],
+  "mistakes": [
+   "Forgetting the ON condition and creating huge results.",
+   "Mixing up LEFT and INNER JOIN."
+  ],
+  "refs": [
+   {
+    "t": "W3Schools: SQL JOIN",
+    "u": "https://www.w3schools.com/sql/sql_join.asp"
+   },
+   {
+    "t": "W3Schools: SQL LEFT JOIN",
+    "u": "https://www.w3schools.com/sql/sql_join_left.asp"
+   },
+   {
+    "t": "W3Schools: SQL Keys",
+    "u": "https://www.w3schools.com/sql/sql_primarykey.asp"
+   }
+  ],
+  "lang": "text"
+ },
+ "sql-design-security": {
+  "concept": "Design tables with clear primary keys, sensible data types, NOT NULL and UNIQUE constraints and foreign keys so bad data is rejected by the database itself. Normalise to avoid duplicated data. For security: use parameterised queries, give applications least-privilege accounts, hash passwords in the application, encrypt backups and never expose a database directly to the internet.",
+  "code": "CREATE TABLE students (\n  id SERIAL PRIMARY KEY,\n  email TEXT NOT NULL UNIQUE,\n  full_name TEXT NOT NULL,\n  created_at TIMESTAMPTZ NOT NULL DEFAULT now()\n);\n\nCREATE TABLE enrollments (\n  student_id INT NOT NULL REFERENCES students(id) ON DELETE CASCADE,\n  course_id INT NOT NULL,\n  PRIMARY KEY (student_id, course_id)\n);",
+  "takeaways": [
+   "Constraints keep bad data out.",
+   "Normalise to avoid duplication.",
+   "Least privilege and parameterised queries."
+  ],
+  "mistakes": [
+   "Storing passwords in plain text.",
+   "Exposing the database port publicly."
+  ],
+  "refs": [
+   {
+    "t": "W3Schools: SQL Constraints",
+    "u": "https://www.w3schools.com/sql/sql_constraints.asp"
+   },
+   {
+    "t": "OWASP SQL Injection Prevention",
+    "u": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+   },
+   {
+    "t": "W3Schools: SQL Create Table",
+    "u": "https://www.w3schools.com/sql/sql_create_table.asp"
+   }
+  ],
+  "lang": "text"
  }
 };

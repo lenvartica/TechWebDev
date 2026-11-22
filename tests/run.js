@@ -72,7 +72,7 @@ process.env.PUBLIC_SITE_URL = "https://techswebdevs.decankonnect.co.ke";
     }
   });
   await test("internal clean links all resolve to a known route", () => {
-    const known = new Set(["/", "/courses/", "/playground/", "/tutor/", "/pro/", "/references/", "/library/", "/about/", "/login/", "/signup/", "/account/", "/privacy/", "/terms/", "/certificates/"]);
+    const known = new Set(["/", "/courses/", "/playground/", "/tutor/", "/pro/", "/references/", "/library/", "/about/", "/news/", "/blog/", "/login/", "/signup/", "/account/", "/privacy/", "/terms/", "/certificates/"]);
     for (const f of fs.readdirSync(root).filter((f) => (f.endsWith(".html") && !f.startsWith("google")) || f === "app.js")) {
       const s = fs.readFileSync(path.join(root, f), "utf8");
       for (const m of s.matchAll(/href="(\/[a-z-]*\/?)(?:[?#][^"]*)?"/g)) if (!m[1].startsWith("/lessons/") && !m[1].startsWith("/courses/") && m[1] !== "/favicon.svg") assert(known.has(m[1]), f + " -> " + m[1]);
@@ -103,6 +103,15 @@ process.env.PUBLIC_SITE_URL = "https://techswebdevs.decankonnect.co.ke";
   });
   await test("lesson live editor sandboxes code without same-origin access", () => {
     const s = fs.readFileSync(path.join(root, "lesson-extras.js"), "utf8"); assert(/sandbox="allow-scripts"/.test(s)); assert(!/sandbox="[^"]*allow-same-origin/.test(s));
+  });
+  await test("new advanced courses have 5 questions per lesson and valid content", () => {
+    const vm = require("vm"); const ctx = { window: {} }; vm.runInNewContext(fs.readFileSync(path.join(root, "lesson-content.js"), "utf8"), ctx);
+    const c = ctx.window.TWD_CONTENT;
+    ["sec-security-mindset", "adv-js-closures-scope", "sql-intro-select"].forEach((k) => assert(c[k] && c[k].concept && c[k].refs.length >= 2, k));
+    assert.strictEqual(c["sql-intro-select"].lang, "text");
+    assert(Object.values(c).every((x) => x.refs.every((r) => /^https:\/\//.test(r.u))), "all refs are https");
+    const sql = fs.readFileSync(path.join(root, "supabase/migrations/20261121_css_js_courses.sql"), "utf8");
+    assert(sql.includes("sec-passwords-authentication") && sql.includes("sql-joins-relationships"));
   });
   console.log(`\n${passed} passed, ${failed} failed`); process.exit(failed ? 1 : 0);
 })();

@@ -97,6 +97,14 @@
       "destination": "/api/articles?kind=list"
     },
     {
+      "source": "/blog/",
+      "destination": "/api/articles?kind=list"
+    },
+    {
+      "source": "/blog/:slug/",
+      "destination": "/api/articles?kind=article&slug=:slug"
+    },
+    {
       "source": "/articles/:slug/",
       "destination": "/api/articles?kind=article&slug=:slug"
     },

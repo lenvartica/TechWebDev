@@ -2,7 +2,7 @@ const { siteOrigin, loadCatalog, escapeXml } = require("../lib/site");
 const { rest } = require("../lib/supa");
 
 // Static public routes. Private/auth routes are intentionally excluded.
-const PAGES = ["/", "/courses/", "/playground/", "/tutor/", "/about/", "/library/", "/references/", "/pro/", "/privacy/", "/terms/"];
+const PAGES = ["/", "/courses/", "/playground/", "/tutor/", "/about/", "/news/", "/blog/", "/library/", "/references/", "/pro/", "/privacy/", "/terms/"];
 const NS = 'xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"';
 
 // lastmod comes from the date a content file actually changed (set by the deploy), never "now".

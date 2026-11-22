@@ -73,6 +73,25 @@
     addEventListener("scroll", update, { passive: true }); update();
   }
 
+  function codeBlock(content) {
+    const block = document.createElement("section");
+    block.className = "lesson-block live-block";
+    block.innerHTML = `<p class="eyebrow">EXAMPLE / READ AND COPY</p><h2>Study the code<span class="hero-period">.</span></h2><pre class="code-static"><code>${esc(content.code)}</code></pre><p class="live-hint"><button class="button ghost" type="button" data-copy-code>Copy code</button> This example is read-only; try it in your own tool.</p>`;
+    block.querySelector("[data-copy-code]").addEventListener("click", (e) => { try { navigator.clipboard.writeText(content.code); e.target.textContent = "Copied"; } catch (_) {} });
+    return block;
+  }
+  const CHANNELS = [["freeCodeCamp", "freecodecamp"], ["Traversy Media", "TraversyMedia"], ["Kevin Powell", "KevinPowell"], ["Fireship", "Fireship"], ["Web Dev Simplified", "WebDevSimplified"], ["NetworkChuck", "NetworkChuck"], ["The Cyber Mentor", "TCMSecurityAcademy"], ["John Hammond", "_JohnHammond"]];
+  function watchBlock(lesson, course) {
+    const cat = course && course.category;
+    const pick = cat === "cybersecurity" ? ["NetworkChuck", "The Cyber Mentor", "John Hammond", "freeCodeCamp"] : cat === "css" ? ["Kevin Powell", "freeCodeCamp", "Traversy Media"] : ["freeCodeCamp", "Traversy Media", "Web Dev Simplified", "Fireship"];
+    const q = encodeURIComponent(`${lesson.title} tutorial`);
+    const w3 = { css: "css", javascript: "js", sql: "sql", cybersecurity: "cybersecurity" }[cat] || "html";
+    const chips = CHANNELS.filter(([n]) => pick.includes(n)).map(([n, h]) => `<a class="chip" href="https://www.youtube.com/@${h}/search?query=${q}" target="_blank" rel="noopener noreferrer">${esc(n)} ↗</a>`).join("");
+    const block = document.createElement("section");
+    block.className = "lesson-block watch-block";
+    block.innerHTML = `<p class="eyebrow">WATCH AND LEARN / VIDEO</p><h2>See it explained<span class="hero-period">.</span></h2><p><a class="text-link" href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener noreferrer">Search YouTube for “${esc(lesson.title)}” ↗</a></p><div class="chip-row">${chips}</div><p class="live-hint">Also try the <a class="text-link" href="https://www.w3schools.com/${w3}/" target="_blank" rel="noopener noreferrer">W3Schools ${esc(w3.toUpperCase())} tutorial ↗</a> or <a class="text-link" href="/tutor/?lesson=${encodeURIComponent(lesson.slug)}">ask the AI tutor about this lesson</a>.</p>`;
+    return block;
+  }
   window.TWD_enhanceLesson = function (lesson, course, root) {
     const content = (window.TWD_CONTENT || {})[lesson.slug];
     if (!content || !root) return false;
@@ -80,14 +99,16 @@
     const notes = root.querySelector(".teaching-block");
     if (!column || !notes) return false;
     notes.innerHTML = `<p class="eyebrow">LESSON NOTES / THE IDEA</p><h2>Here's the idea to carry forward<span class="hero-period">.</span></h2><p>${esc(content.concept)}</p><div class="insights">${list("Key takeaways", "REMEMBER", content.takeaways, "good")}${list("Common mistakes", "WATCH OUT", content.mistakes, "warn")}</div>`;
-    notes.after(liveEditor(content));
+    const ed = content.lang === "text" ? codeBlock(content) : liveEditor(content);
+    notes.after(ed);
+    ed.after(watchBlock(lesson, course));
     const quiz = column.querySelector(".quiz-block");
     const refs = referencesBlock(content);
     if (quiz && refs) quiz.insertAdjacentHTML("beforebegin", refs);
     const aside = root.querySelector(".lesson-aside");
     if (aside) aside.querySelector(".lesson-progress-box")?.before(pathDots(lesson, course));
     const minutes = root.querySelector(".lesson-heading .eyebrow");
-    if (minutes) minutes.insertAdjacentHTML("beforeend", ` / ${content.lang === "js" ? "RUNNABLE JS" : "LIVE EXAMPLE"}`);
+    if (minutes) minutes.insertAdjacentHTML("beforeend", ` / ${content.lang === "js" ? "RUNNABLE JS" : content.lang === "text" ? "CODE EXAMPLE" : "LIVE EXAMPLE"}`);
     progressBar();
     return true;
   };
