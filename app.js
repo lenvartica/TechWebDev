@@ -4,13 +4,10 @@ const lessons = window.TWD_LESSONS || [];
 const config = window.SCHOOL_CONFIG || {};
 const hasCloudConfig = Boolean(config.supabaseUrl && config.supabaseAnonKey && window.supabase?.createClient);
 const progressKey = "techswebdev-local-progress";
-const UUID_RE = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
-// Invite links are short codes (/i/K7M2QX) or, for older links, the inviter's UUID.
 const inviteFromUrl = () => {
-  const pathInvite = location.pathname.match(/\/(?:invite=|i\/)([A-Za-z0-9-]{4,36})\/?$/)?.[1];
-  const raw = new URLSearchParams(location.search).get("invite") || pathInvite || "";
-  if (UUID_RE.test(raw)) return raw;
-  return /^[A-Za-z0-9]{4,10}$/.test(raw) ? raw.toUpperCase() : null;
+  const pathInvite = location.pathname.match(/\/invite=([0-9a-f-]{36})\/?$/i)?.[1];
+  const inviteId = new URLSearchParams(location.search).get("invite") || pathInvite || "";
+  return /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(inviteId) ? inviteId : null;
 };
 let db = null;
 let session = null;
@@ -186,7 +183,7 @@ async function renderLesson() {
     const points = Number(profile?.invite_points || 0);
     const requiredPoints = proLessonIndex(lesson) * 100;
     const permanentLock = getPermanentProLocks()[lesson.slug];
-    const inviteHref = session ? "/account/#invite" : "/signup/";
+    const inviteHref = session ? "/account/#invite-rewards" : "/signup/";
     root.innerHTML = `<section class="pro-gate"><p class="eyebrow">PRO COURSE / INVITE REWARD</p><h1>Unlock this lesson<span class="hero-period">.</span></h1><p>${permanentLock ? "This lesson is locked after completion until Pro access is active again." : `Each confirmed invite earns 100 points. This lesson unlocks at ${requiredPoints} points; your current balance is ${points}.`}</p><a class="button button-lime" href="${inviteHref}">${session ? "Get your invite link" : "Create an account"} <span aria-hidden="true">↗</span></a><a class="text-link" href="/courses/">Back to all courses</a></section>`;
     showToast(permanentLock ? "This pro lesson is locked until Pro is active again." : "Pro lesson locked. Earn more invite points or activate Pro.", "error");
     return;
@@ -404,18 +401,17 @@ async function renderAccount() {
   const invitedBy = inviteFromUrl();
   let referralError = null;
   if (invitedBy && invitedBy !== session.user.id) {
-    const { error } = UUID_RE.test(invitedBy) ? await db.rpc("claim_referral", { p_inviter_id: invitedBy }) : await db.rpc("claim_referral_code", { p_code: invitedBy });
+    const { error } = await db.rpc("claim_referral", { p_inviter_id: invitedBy });
     referralError = error?.message || null;
   }
-  if (window.TWD_accountHub) { await window.TWD_accountHub(root, { db, session, referralError, lessons, escapeHtml, setMessage, showToast }); return; }
   const [{ data: profile }, { data: progress }, { data: certificates }] = await Promise.all([
-    db.from("profiles").select("display_name,is_pro,invite_points").eq("id", session.user.id).maybeSingle(),
+    db.from("profiles").select("display_name,is_pro,invite_points,invite_code").eq("id", session.user.id).maybeSingle(),
     db.from("lesson_progress").select("lesson_slug,best_score,completed").eq("user_id", session.user.id),
     db.from("certificates").select("id,course_title,issued_at").eq("user_id", session.user.id)
   ]);
   const done = (progress || []).filter((row) => row.completed).length;
   const name = profile?.display_name || session.user.user_metadata?.display_name || session.user.user_metadata?.full_name || session.user.user_metadata?.name || session.user.email;
-  const inviteLink = `${location.origin}/invite=${session.user.id}`;
+  const inviteLink = profile?.invite_code ? `${location.origin}/i/${profile.invite_code}` : `${location.origin}/invite=${session.user.id}`;
   const invitePoints = Number(profile?.invite_points || 0);
   const unlockedProLessons = Math.min(3, Math.floor(invitePoints / 100));
   root.innerHTML = `<div class="account-welcome"><div><p class="eyebrow">SIGNED IN AS</p><h2>${escapeHtml(name)}</h2><p>${profile?.is_pro ? "PRO MEMBER" : "LEARNER ACCOUNT"}</p></div><button class="small-button" id="sign-out" type="button">Sign out</button></div><div class="account-stats"><div><strong>${done}</strong><span>LESSONS PASSED</span></div><div><strong>${lessons.length ? Math.round(done / lessons.length * 100) : 0}%</strong><span>OVERALL PROGRESS</span></div><div><strong>${(certificates || []).length}</strong><span>CERTIFICATES</span></div></div><div class="account-links"><a href="/courses/">Keep learning <span>↗</span></a><a href="/certificates/">Your certificates <span>↗</span></a><a href="/pro/">${profile?.is_pro ? "Pro access active" : "Explore Pro"} <span>↗</span></a></div><section class="account-danger"><div><h3>Delete account</h3><p>This permanently removes your saved progress, drafts, tutor sessions, and certificates.</p></div><button class="small-button" id="delete-account" type="button">Delete my account</button></section><p class="form-status" id="account-action-status" role="status"></p>`;

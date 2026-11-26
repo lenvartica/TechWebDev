@@ -13,6 +13,7 @@ import { onRequest as blogList } from "../functions/blog/index.js";
 import { onRequest as blogItem } from "../functions/blog/[slug].js";
 import { onRequest as artList } from "../functions/articles/index.js";
 import { onRequest as artItem } from "../functions/articles/[slug].js";
+import { onRequest as inviteCode } from "../functions/i/[code].js";
 import { onRequest as verify } from "../functions/verify/[id].js";
 import { onRequest as robots } from "../functions/robots.txt.js";
 import { onRequest as sitemap } from "../functions/sitemap.xml.js";
@@ -20,7 +21,7 @@ import { redirectLesson } from "../functions/_shared/lesson-redirect.js";
 
 const exact = { "/api/admin": admin, "/api/tutor": tutor, "/api/news": news, "/api/site": site, "/api/delete-account": del, "/robots.txt": robots, "/sitemap.xml": sitemap,
   "/lesson": redirectLesson, "/lesson.html": redirectLesson, "/blog": blogList, "/articles": artList };
-const dynamic = [["lessons", lessonPage], ["courses", coursePage], ["p", cmsPage], ["blog", blogItem], ["articles", artItem], ["verify", verify]];
+const dynamic = [["lessons", lessonPage], ["courses", coursePage], ["p", cmsPage], ["blog", blogItem], ["articles", artItem], ["verify", verify], ["i", inviteCode]];
 
 async function route(context) {
   const url = new URL(context.request.url);
@@ -28,7 +29,7 @@ async function route(context) {
   const handler = exact[path];
   if (handler) return handler(context);
   const m = path.match(/^\/([a-z]+)\/([^/]+)$/);
-  if (m) for (const [prefix, h] of dynamic) if (m[1] === prefix) return h({ ...context, params: { slug: decodeURIComponent(m[2]), id: decodeURIComponent(m[2]) } });
+  if (m) for (const [prefix, h] of dynamic) if (m[1] === prefix) return h({ ...context, params: { slug: decodeURIComponent(m[2]), id: decodeURIComponent(m[2]), code: decodeURIComponent(m[2]) } });
   return context.env.ASSETS.fetch(context.request);
 }
 

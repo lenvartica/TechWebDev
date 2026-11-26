@@ -77,7 +77,7 @@ fs.writeFileSync(path.join(dist, "_headers"), `/*
 // Only these paths run Functions (the rest is served as free static files).
 fs.writeFileSync(path.join(dist, "_routes.json"), JSON.stringify({
   version: 1,
-  include: ["/api/*", "/lessons/*", "/courses/*", "/p/*", "/blog", "/blog/*", "/articles", "/articles/*", "/verify/*", "/invite=*", "/sitemap.xml", "/sitemap-*", "/robots.txt", "/lesson", "/lesson.html", "/google*"],
+  include: ["/api/*", "/lessons/*", "/courses/*", "/p/*", "/blog", "/blog/*", "/articles", "/articles/*", "/verify/*", "/i/*", "/invite=*", "/sitemap.xml", "/sitemap-*", "/robots.txt", "/lesson", "/lesson.html", "/google*"],
   exclude: []
 }, null, 2) + "\n");
 
