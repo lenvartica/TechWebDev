@@ -4,9 +4,9 @@ const { siteOrigin, loadCatalog, escapeHtml, isSlug } = require("../lib/site");
 const { shell, read } = require("../lib/html");
 const { render } = require("../lib/markdown");
 const { rest } = require("../lib/supa");
-const fs = require("fs");
-const path = require("path");
-const ogFor = (origin, slug) => `${origin}/og/${fs.existsSync(path.join(__dirname, "..", "og", slug + ".png")) ? slug : "default"}.png`;
+const generated = require("../lib/generated");
+const ogSet = new Set(generated.ogSlugs || []);
+const ogFor = (origin, slug) => `${origin}/og/${ogSet.has(slug) ? slug : "default"}.png`;
 
 const VIDEO_ID = /^[A-Za-z0-9_-]{11}$/;
 

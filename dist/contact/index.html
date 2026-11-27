@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="theme-color" content="#f3f3ed"/>
+  <meta name="application-name" content="TECHS WEB DEV SCHOOL"/>
+  <meta name="author" content="Lenny Muriuki, Decan Konnect Technologies, Kenya"/>
+  <meta name="robots" content="index, follow"/>
+  <meta name="description" content="Contact TechsWebDev School and Decan Konnect Technologies for course support, partnerships, bug reports, or student inquiries."/>
+  <title>Contact Us | TechsWebDev</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+  <link rel="canonical" href="https://techswebdevs.decankonnect.co.ke/contact/"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/styles.css"/>
+  <meta property="og:site_name" content="TECHS WEB DEV SCHOOL"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:locale" content="en_KE"/>
+  <meta property="og:title" content="Contact Us | TechsWebDev"/>
+  <meta property="og:description" content="Reach TechsWebDev School by email, phone, WhatsApp, or our support form."/>
+  <meta property="og:url" content="https://techswebdevs.decankonnect.co.ke/contact/"/>
+  <meta property="og:image" content="https://techswebdevs.decankonnect.co.ke/og/default.png"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Contact Us | TechsWebDev"/>
+  <meta name="twitter:description" content="Reach TechsWebDev School by email, phone, WhatsApp, or our support form."/>
+  <meta name="twitter:image" content="https://techswebdevs.decankonnect.co.ke/og/default.png"/>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/public-config.js" defer></script>
+  <script src="/curriculum.js" defer></script>
+  <script src="/site-config.js" defer></script>
+  <script src="/icons.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body data-page="contact">
+  <header class="site-header app-header"></header>
+  <main class="inner-page">
+    <nav class="breadcrumbs" aria-label="Breadcrumb" style="font-size:.85rem;margin-bottom:.75rem"><a href="/">Home</a> / <span aria-current="page">Contact Us</span></nav>
+    <section class="page-intro compact-intro">
+      <p class="eyebrow">SUPPORT &amp; INQUIRIES</p>
+      <h1>Contact TechsWebDev<span class="hero-period">.</span></h1>
+      <p>Questions about lessons, certificates, or partnerships? Send us a message or reach us directly.</p>
+    </section>
+    <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;max-width:960px">
+      <form id="contact-form" style="border:1px solid #d6d6cc;border-radius:14px;padding:1.25rem;background:#fff;display:grid;gap:.8rem">
+        <div style="position:absolute;left:-9999px" aria-hidden="true"><label>Leave blank <input type="text" name="website" tabindex="-1" autocomplete="off"/></label></div>
+        <label>Full name * <input type="text" name="name" required minlength="2" maxlength="80" style="width:100%;padding:.55rem;border:1px solid #ccc;border-radius:8px"/></label>
+        <label>Email address * <input type="email" name="email" required maxlength="120" style="width:100%;padding:.55rem;border:1px solid #ccc;border-radius:8px"/></label>
+        <label>Topic *
+          <select name="topic" required style="width:100%;padding:.55rem;border:1px solid #ccc;border-radius:8px">
+            <option value="">Choose a topic…</option>
+            <option value="Course Help">Course or Lesson Help</option>
+            <option value="Certificates">Certificates &amp; Verification</option>
+            <option value="Bug Report">Bug or Technical Issue</option>
+            <option value="Partnership">School / Business Partnership</option>
+          </select>
+        </label>
+        <fieldset style="border:1px solid #e2e2d8;border-radius:8px;padding:.65rem">
+          <legend style="font-size:.85rem">Preferred reply method</legend>
+          <label style="margin-right:1rem"><input type="radio" name="reply_via" value="Email" checked/> Email</label>
+          <label><input type="radio" name="reply_via" value="WhatsApp"/> WhatsApp</label>
+        </fieldset>
+        <label>Message * <textarea name="message" required minlength="10" maxlength="1000" rows="5" style="width:100%;padding:.55rem;border:1px solid #ccc;border-radius:8px"></textarea></label>
+        <label style="font-size:.86rem"><input type="checkbox" name="consent" required/> I agree to the <a href="/privacy/">Privacy Policy</a> for handling this inquiry.</label>
+        <button class="button button-lime" type="submit">Send message ↗</button>
+        <p id="contact-status" role="status" class="form-status"></p>
+      </form>
+      <aside style="border:1px solid #d6d6cc;border-radius:14px;padding:1.25rem;background:#fafaf6;display:grid;gap:.75rem;align-content:start">
+        <h2 style="margin-top:0">Direct channels</h2>
+        <p><strong>Founder:</strong> Lenny Muriuki · Decan Konnect Technologies (Kenya)</p>
+        <p><strong>Email:</strong> <a href="mailto:lennymuriuki7@gmail.com">lennymuriuki7@gmail.com</a></p>
+        <p><strong>Phone:</strong> <a href="tel:+254758176628">+254 758 176 628</a></p>
+        <p><strong>WhatsApp Study Group:</strong> <a href="https://chat.whatsapp.com/GEIVBf7Mx21EBqZn2FOaHF" target="_blank" rel="noopener noreferrer">Join community ↗</a></p>
+        <p><strong>Help Center:</strong> <a href="/faq/">Read FAQs ↗</a></p>
+      </aside>
+    </section>
+  </main>
+  <footer class="site-footer app-footer"></footer>
+  <script>
+    document.getElementById("contact-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const fd = new FormData(this);
+      const status = document.getElementById("contact-status");
+      if (fd.get("website")) return; // honeypot
+      const name = String(fd.get("name") || "").trim();
+      const email = String(fd.get("email") || "").trim();
+      const topic = String(fd.get("topic") || "");
+      const msg = String(fd.get("message") || "").trim();
+      if (name.length < 2 || !email.includes("@") || !topic || msg.length < 10) {
+        status.textContent = "Please complete all required fields.";
+        status.classList.add("is-error");
+        return;
+      }
+      status.classList.remove("is-error");
+      const subject = encodeURIComponent(`[TechsWebDev ${topic}] from ${name}`);
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nPreferred reply: ${fd.get("reply_via")}\n\n${msg}`);
+      status.textContent = "Validation passed! Opening your email client to send…";
+      window.location.href = `mailto:lennymuriuki7@gmail.com?subject=${subject}&body=${body}`;
+    });
+  </script>
+</body>
+</html>

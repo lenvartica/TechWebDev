@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="theme-color" content="#f3f3ed"/>
+  <meta name="application-name" content="TECHS WEB DEV SCHOOL"/>
+  <meta name="author" content="Lenny Muriuki, Decan Konnect Technologies, Kenya"/>
+  <meta name="robots" content="noindex, nofollow"/>
+  <meta name="description" content="Your TechsWebDev Learner Portal: track courses, run code, complete quizzes, view certificates, and check your inbox."/>
+  <title>Learner Portal | TechsWebDev</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+  <link rel="canonical" href="https://techswebdevs.decankonnect.co.ke/account/"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/styles.css"/>
+  <meta property="og:site_name" content="TECHS WEB DEV SCHOOL"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:locale" content="en_KE"/>
+  <meta property="og:title" content="Learner Portal | TechsWebDev"/>
+  <meta property="og:description" content="Your TechsWebDev Learner Portal: track courses, run code, complete quizzes, view certificates, and check your inbox."/>
+  <meta property="og:url" content="https://techswebdevs.decankonnect.co.ke/account/"/>
+  <meta property="og:image" content="https://techswebdevs.decankonnect.co.ke/og/default.png"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Learner Portal | TechsWebDev"/>
+  <meta name="twitter:description" content="Your TechsWebDev Learner Portal: track courses, run code, complete quizzes, view certificates, and check your inbox."/>
+  <meta name="twitter:image" content="https://techswebdevs.decankonnect.co.ke/og/default.png"/>
+  <style>
+    :root{--lp-bg:#f3f3ed;--lp-panel:#fafaf6;--lp-ink:#17201d;--lp-muted:#6b7269;--lp-line:#dcdcd2;--lp-lime:#d8fa66;--lp-blue:#425de5;--lp-coral:#f17c61}
+    :root[data-theme=dark]{--lp-bg:#0f1512;--lp-panel:#18201c;--lp-ink:#eef1e8;--lp-muted:#9aa398;--lp-line:#2a342f}
+    body[data-page="account"]{background:var(--lp-bg);color:var(--lp-ink);margin:0}
+    body.lp-active .site-header,body.lp-active .site-footer,body.lp-active .page-intro{display:none}
+    .lp-shell{display:grid;grid-template-columns:255px 1fr;min-height:100vh;font-family:"Space Grotesk",system-ui,sans-serif}
+    .lp-side{position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column;gap:.75rem;padding:1.1rem .85rem;background:#17201d;color:#e9ede2}
+    .lp-brand{display:flex;align-items:center;gap:.7rem;padding:.2rem .5rem 0;text-decoration:none;color:#fff}
+    .lp-brand-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--lp-lime);color:#17201d;font-weight:800;flex:none}
+    .lp-brand small{display:block;color:#9aa598;font-size:.7rem;letter-spacing:.06em;font-family:"DM Mono",monospace}
+    .lp-nav-group{margin-top:.35rem}
+    .lp-nav-label{padding:.35rem .7rem;font:600 .68rem/1 "DM Mono",monospace;letter-spacing:.09em;color:#7f8a7d;text-transform:uppercase}
+    .lp-nav{display:flex;flex-direction:column;gap:.16rem}
+    .lp-nav button{display:flex;align-items:center;gap:.65rem;width:100%;text-align:left;padding:.55rem .75rem;border:0;border-radius:10px;background:transparent;color:#c9d0c3;font:inherit;font-size:.9rem;cursor:pointer;transition:background .15s,color .15s,transform .15s}
+    .lp-nav button:hover{background:#243029;color:#fff;transform:translateX(3px)}
+    .lp-nav button[aria-current="true"]{background:var(--lp-lime);color:#17201d;font-weight:700}
+    .lp-ico{width:1.2rem;text-align:center;flex:none}
+    .lp-pill{margin-left:auto;padding:.1rem .45rem;border-radius:99px;background:#f17c61;color:#fff;font-size:.7rem;font-weight:700}
+    .lp-side-foot{margin-top:auto;padding-top:.75rem;border-top:1px solid #26312b;display:flex;flex-direction:column;gap:.35rem;font-size:.84rem}
+    .lp-side-foot a,.lp-side-foot button{color:#aab4a4;text-decoration:none;padding:.42rem .65rem;border-radius:8px;border:1px solid #2c3832;background:transparent;font:inherit;cursor:pointer;text-align:left}
+    .lp-side-foot a:hover,.lp-side-foot button:hover{background:#243029;color:#fff}
+    .lp-main{min-width:0;display:flex;flex-direction:column}
+    .lp-topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:.75rem;padding:.8rem 1.4rem;background:color-mix(in srgb,var(--lp-bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--lp-line)}
+    .lp-topbar h1{margin:0;font-size:1.25rem}
+    .lp-grow{flex:1}
+    .lp-hello{color:var(--lp-muted);font-size:.88rem}
+    .lp-menu-btn{display:none;background:transparent;border:1px solid var(--lp-line);border-radius:9px;padding:.4rem .65rem;cursor:pointer;color:var(--lp-ink)}
+    .lp-top-btn{background:transparent;border:1px solid var(--lp-line);border-radius:9px;padding:.4rem .7rem;cursor:pointer;color:var(--lp-ink);font:inherit;font-size:.85rem}
+    .lp-view{padding:1.4rem;max-width:1180px;width:100%;box-sizing:border-box}
+    .lp-welcome{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.2rem;padding:1.5rem;border-radius:18px;color:#f3f5ec;background:radial-gradient(circle at 85% 15%,rgba(216,250,102,.32),transparent 45%),linear-gradient(135deg,#17201d,#2a3b8f);margin-bottom:1.2rem}
+    .lp-welcome h2{margin:.2rem 0 .35rem;font-size:1.75rem;color:#fff}
+    .lp-welcome p{margin:0;color:#d4dbe8}
+    .lp-welcome .eyebrow{font:11px "DM Mono",monospace;letter-spacing:.08em;color:#b8c6ff}
+    .lp-quick{display:flex;flex-wrap:wrap;gap:.5rem}
+    .lp-quick button,.lp-quick a{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:9px;padding:.5rem .85rem;font:inherit;font-size:.85rem;cursor:pointer;text-decoration:none}
+    .lp-quick button:hover,.lp-quick a:hover{background:var(--lp-lime);color:#17201d;border-color:var(--lp-lime)}
+    .lp-stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.9rem;margin-bottom:1.2rem}
+    .lp-stat{display:flex;flex-direction:column;align-items:flex-start;gap:.15rem;padding:1rem;background:var(--lp-panel);border:1px solid var(--lp-line);border-radius:15px;text-align:left;cursor:pointer;font:inherit;color:var(--lp-ink);transition:transform .15s}
+    .lp-stat:hover{transform:translateY(-2px)}
+    .lp-stat strong{font-size:1.75rem;line-height:1.1}
+    .lp-stat span{color:var(--lp-muted);font-size:.82rem}
+    .lp-stat-ico{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;margin-bottom:.35rem;font-size:.95rem;background:color-mix(in srgb,var(--lp-lime) 40%,transparent)}
+    .lp-panel{margin-top:1rem;padding:1.2rem;background:var(--lp-panel);border:1px solid var(--lp-line);border-radius:16px}
+    .lp-panel h3{margin:0 0 .65rem}
+    .lp-grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;margin-top:1rem}
+    .lp-card{padding:1rem;background:var(--lp-panel);border:1px solid var(--lp-line);border-radius:14px;display:flex;flex-direction:column;gap:.45rem}
+    .lp-card h4{margin:0;font-size:1.05rem}
+    .lp-card p{margin:0;color:var(--lp-muted);font-size:.88rem}
+    .lp-btn{display:inline-flex;align-items:center;gap:.35rem;padding:.5rem .85rem;border:1px solid var(--lp-ink);border-radius:9px;background:var(--lp-lime);color:#17201d;font:inherit;font-weight:600;font-size:.86rem;cursor:pointer;text-decoration:none}
+    .lp-btn.ghost{background:transparent;border-color:var(--lp-line);color:var(--lp-ink)}
+    .lp-btn.danger{background:#ffd9d4;color:#7a1f10;border-color:#c25b4a}
+    .lp-tabs{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1rem}
+    .lp-tabs button{padding:.4rem .8rem;border-radius:99px;border:1px solid var(--lp-line);background:var(--lp-panel);color:var(--lp-ink);font:inherit;font-size:.84rem;cursor:pointer}
+    .lp-tabs button[aria-pressed="true"]{background:var(--lp-ink);color:var(--lp-bg);border-color:var(--lp-ink)}
+    .lp-progress{height:9px;border-radius:99px;background:var(--lp-line);overflow:hidden}
+    .lp-progress>b{display:block;height:100%;background:#6d9a14;border-radius:99px}
+    .lp-inbox-item{padding:1rem;border:1px solid var(--lp-line);border-radius:12px;margin-bottom:.65rem;background:var(--lp-panel);display:flex;flex-direction:column;gap:.35rem}
+    .lp-inbox-item.is-unread{border-left:4px solid var(--lp-blue);background:color-mix(in srgb,var(--lp-blue) 6%,var(--lp-panel))}
+    .lp-inbox-item.is-personal{border-left-color:#6d9a14}
+    .lp-badge{display:inline-block;padding:.15rem .5rem;border-radius:99px;font-size:.72rem;font-weight:700;background:var(--lp-line);color:var(--lp-ink)}
+    .lp-badge.personal{background:var(--lp-lime);color:#17201d}
+    .lp-input,.lp-select,.lp-textarea{width:100%;box-sizing:border-box;padding:.55rem .75rem;border:1px solid var(--lp-line);border-radius:9px;background:var(--lp-bg);color:var(--lp-ink);font:inherit}
+    .lp-bottom-nav{display:none}
+    .lp-scrim{display:none}
+    @media(max-width:860px){
+      .lp-shell{grid-template-columns:1fr;padding-bottom:68px}
+      .lp-side{position:fixed;z-index:60;inset:0 auto 0 0;width:265px;transform:translateX(-105%);transition:transform .22s}
+      body.lp-nav-open .lp-side{transform:none}
+      body.lp-nav-open .lp-scrim{display:block;position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.48)}
+      .lp-menu-btn{display:inline-block}
+      .lp-hello{display:none}
+      .lp-view{padding:1rem}
+      .lp-bottom-nav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;inset:auto 0 0 0;z-index:45;background:#17201d;border-top:1px solid #2b3831;padding:.35rem .25rem}
+      .lp-bottom-nav button{display:flex;flex-direction:column;align-items:center;gap:.15rem;background:transparent;border:0;color:#b7c1b4;font:inherit;font-size:.68rem;padding:.3rem .1rem;cursor:pointer}
+      .lp-bottom-nav button[aria-current="true"]{color:var(--lp-lime);font-weight:700}
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/public-config.js" defer></script>
+  <script src="/curriculum.js" defer></script>
+  <script src="/site-config.js" defer></script>
+  <script src="/icons.js" defer></script>
+  <script src="/progress-ui.js" defer></script>
+  <script src="/app.js" defer></script>
+  <script src="/dashboard.js" defer></script>
+</head>
+<body data-page="account">
+  <header class="site-header app-header"></header>
+  <main class="inner-page account-page">
+    <section class="page-intro compact-intro">
+      <p class="eyebrow">LEARNER PORTAL</p>
+      <h1>Your learning desk<span class="hero-period">.</span></h1>
+      <p id="account-email">Sign in to open your personalized dashboard, courses, playground, and inbox.</p>
+    </section>
+    <section id="account-content" class="account-content"></section>
+  </main>
+  <footer class="site-footer app-footer"></footer>
+</body>
+</html>

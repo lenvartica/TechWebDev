@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="theme-color" content="#f3f3ed"/>
+  <meta name="application-name" content="TECHS WEB DEV SCHOOL"/>
+  <meta name="author" content="Lenny Muriuki, Decan Konnect Technologies, Kenya"/>
+  <meta name="robots" content="index, follow"/>
+  <meta name="description" content="Cookie Policy and local storage disclosure for TechsWebDev School."/>
+  <title>Cookie Policy | TechsWebDev</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+  <link rel="canonical" href="https://techswebdevs.decankonnect.co.ke/cookies/"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/styles.css"/>
+  <meta property="og:site_name" content="TECHS WEB DEV SCHOOL"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:locale" content="en_KE"/>
+  <meta property="og:title" content="Cookie Policy | TechsWebDev"/>
+  <meta property="og:description" content="Cookie Policy and local storage disclosure for TechsWebDev School."/>
+  <meta property="og:url" content="https://techswebdevs.decankonnect.co.ke/cookies/"/>
+  <meta property="og:image" content="https://techswebdevs.decankonnect.co.ke/og/default.png"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Cookie Policy | TechsWebDev"/>
+  <meta name="twitter:description" content="Cookie Policy and local storage disclosure for TechsWebDev School."/>
+  <meta name="twitter:image" content="https://techswebdevs.decankonnect.co.ke/og/default.png"/>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/public-config.js" defer></script>
+  <script src="/curriculum.js" defer></script>
+  <script src="/site-config.js" defer></script>
+  <script src="/icons.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body data-page="cookies">
+  <header class="site-header app-header"></header>
+  <main class="inner-page legal-page">
+    <nav class="breadcrumbs" aria-label="Breadcrumb" style="font-size:.85rem;margin-bottom:.75rem"><a href="/">Home</a> / <span aria-current="page">Cookie Policy</span></nav>
+    <section class="page-intro compact-intro">
+      <p class="eyebrow">LEGAL &amp; PRIVACY</p>
+      <h1>Cookie Policy<span class="hero-period">.</span></h1>
+      <p>How TechsWebDev uses essential browser storage and authentication cookies.</p>
+    </section>
+    <article style="max-width:780px;display:grid;gap:1rem">
+      <h2>1. Essential Storage</h2>
+      <p>We use browser <code>localStorage</code> and essential session storage to keep you signed in (via Supabase Auth), remember your light/dark theme preference, track read notifications, and save local lesson progress when browsing as a guest.</p>
+      <h2>2. Third-Party Services</h2>
+      <p>Embedded reference videos use privacy-enhanced <code>youtube-nocookie.com</code> URLs. We do not sell your personal data or run invasive ad trackers.</p>
+      <h2>3. Managing Preferences</h2>
+      <p>You can clear your browser storage at any time or reset your cookie consent banner below.</p>
+      <div><button class="small-button" type="button" onclick="try{localStorage.removeItem('twd-cookie-ok');alert('Cookie preference reset.');}catch{}">Reset cookie consent</button></div>
+    </article>
+  </main>
+  <footer class="site-footer app-footer"></footer>
+</body>
+</html>

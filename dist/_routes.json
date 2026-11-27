@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "include": [
+    "/api/*",
+    "/lessons/*",
+    "/courses/*",
+    "/p/*",
+    "/blog",
+    "/blog/*",
+    "/articles",
+    "/articles/*",
+    "/verify/*",
+    "/i/*",
+    "/invite=*",
+    "/sitemap.xml",
+    "/sitemap-*",
+    "/robots.txt",
+    "/lesson",
+    "/lesson.html",
+    "/google*"
+  ],
+  "exclude": []
+}

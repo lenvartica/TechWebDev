@@ -61,9 +61,9 @@ process.env.PUBLIC_SITE_URL = "https://techswebdevs.decankonnect.co.ke";
     r = await call(require("../api/verify"), { id: "DKS-2026-000001" }); assert(r.body.includes("REVOKED"));
     global.fetch = async () => ({ ok: true, json: async () => [] }); r = await call(require("../api/verify"), { id: "DKS-2026-000009" }); assert.strictEqual(r.code, 404);
   });
-  await test("Cloudflare Pages config (_headers, _redirects, wrangler.toml) is valid and redirect targets exist", () => {
+  await test("Cloudflare config (_headers, _redirects, wrangler.jsonc) is valid and redirect targets exist", () => {
     assert(fs.existsSync(path.join(root, "_headers")), "missing _headers");
-    assert(fs.existsSync(path.join(root, "wrangler.toml")), "missing wrangler.toml");
+    assert(fs.existsSync(path.join(root, "wrangler.jsonc")), "missing wrangler.jsonc");
     const redir = fs.readFileSync(path.join(root, "_redirects"), "utf8");
     redir.split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith("#")).forEach((line) => {
       const parts = line.split(/\s+/);

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="theme-color" content="#f3f3ed"/>
+  <meta name="application-name" content="TECHS WEB DEV SCHOOL"/>
+  <meta name="author" content="Lenny Muriuki, Decan Konnect Technologies, Kenya"/>
+  <meta name="robots" content="index, follow"/>
+  <meta name="description" content="Practice HTML, CSS, JavaScript, Python, SQL, and Cybersecurity with interactive W3Schools-style coding challenges and live preview."/>
+  <title>Interactive Coding Challenges | TechsWebDev</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+  <link rel="canonical" href="https://techswebdevs.decankonnect.co.ke/challenges/"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/styles.css"/>
+  <meta property="og:site_name" content="TECHS WEB DEV SCHOOL"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:locale" content="en_KE"/>
+  <meta property="og:title" content="Interactive Coding Challenges | TechsWebDev"/>
+  <meta property="og:description" content="Practice HTML, CSS, JavaScript, Python, SQL, and Cybersecurity with interactive coding challenges."/>
+  <meta property="og:url" content="https://techswebdevs.decankonnect.co.ke/challenges/"/>
+  <meta property="og:image" content="https://techswebdevs.decankonnect.co.ke/og/default.png"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Interactive Coding Challenges | TechsWebDev"/>
+  <meta name="twitter:description" content="Practice HTML, CSS, JavaScript, Python, SQL, and Cybersecurity with interactive coding challenges."/>
+  <meta name="twitter:image" content="https://techswebdevs.decankonnect.co.ke/og/default.png"/>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/public-config.js" defer></script>
+  <script src="/curriculum.js" defer></script>
+  <script src="/site-config.js" defer></script>
+  <script src="/icons.js" defer></script>
+  <script src="/progress-ui.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body data-page="challenges">
+  <header class="site-header app-header"></header>
+  <main class="inner-page">
+    <nav class="breadcrumbs" aria-label="Breadcrumb" style="font-size:.85rem;margin-bottom:.75rem"><a href="/">Home</a> / <a href="/courses/">Courses</a> / <span aria-current="page">Challenges</span></nav>
+    <section class="page-intro compact-intro">
+      <p class="eyebrow">HANDS-ON LABS</p>
+      <h1>Coding challenges<span class="hero-period">.</span></h1>
+      <p>Pick a technology tab, edit the starter code, run it in the sandboxed preview, and check your solution.</p>
+    </section>
+    <div class="lesson-controls" style="margin:1.25rem 0">
+      <div class="filter-list" id="ch-tabs" role="group" aria-label="Challenge categories"></div>
+    </div>
+    <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.25rem;align-items:start">
+      <div id="ch-list" style="display:grid;gap:.85rem"></div>
+      <div style="border:1px solid #d4d4ca;border-radius:14px;padding:1.1rem;background:#fafaf6;position:sticky;top:1rem">
+        <p class="eyebrow" id="ch-cat">SELECT A CHALLENGE</p>
+        <h2 id="ch-title" style="margin:.2rem 0 .5rem">HTML Semantic Card</h2>
+        <p id="ch-prompt" style="margin:0 0 .85rem"></p>
+        <textarea id="ch-code" rows="9" style="width:100%;box-sizing:border-box;font-family:'DM Mono',monospace;font-size:.86rem;padding:.75rem;border:1px solid #c9c9be;border-radius:10px" aria-label="Challenge code editor"></textarea>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin:.75rem 0">
+          <button class="button button-lime" type="button" id="ch-run">▶ Run & Check</button>
+          <button class="small-button" type="button" id="ch-reset">Reset</button>
+          <button class="small-button" type="button" id="ch-hint">Show hint</button>
+        </div>
+        <p id="ch-status" role="status" style="min-height:1.3rem;font-weight:600;margin:.3rem 0"></p>
+        <iframe id="ch-frame" title="Challenge sandbox preview" sandbox="allow-scripts" style="width:100%;height:240px;border:1px solid #d4d4ca;border-radius:10px;background:#fff"></iframe>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer app-footer"></footer>
+  <script>
+    (function () {
+      const CHALLENGES = [
+        { id: "html-card", cat: "HTML", title: "Semantic Profile Card", prompt: "Include an <article>, an <h2> heading, and an <img> with a non-empty alt attribute.", starter: "<article>\n  <h2>Ada Lovelace</h2>\n  <img src=\"/favicon.svg\" alt=\"\" width=\"48\">\n  <p>First computer programmer.</p>\n</article>", hint: "Add descriptive text inside alt=\"...\" on the <img> tag.", check: (c) => /<article[\s>]/i.test(c) && /<h2[\s>]/i.test(c) && /alt=["'][^"']+["']/i.test(c) },
+        { id: "css-flex", cat: "CSS", title: "Flexbox Centering", prompt: "Use display: flex, justify-content: center, and align-items: center to center the badge.", starter: "<style>\n.stage {\n  height: 160px;\n  background: #17201d;\n  color: #d8fa66;\n  font-family: sans-serif;\n}\n</style>\n<div class=\"stage\">Centered!</div>", hint: "Add display: flex; justify-content: center; align-items: center; inside .stage { ... }.", check: (c) => /display\s*:\s*flex/i.test(c) && /justify-content\s*:\s*center/i.test(c) && /align-items\s*:\s*center/i.test(c) },
+        { id: "js-filter", cat: "JavaScript", title: "Filter Passing Scores", prompt: "Use .filter() to keep only scores >= 70 and render the result.", starter: "<div id=\"out\"></div>\n<script>\nconst scores = [55, 72, 88, 61, 95];\n// TODO: filter scores >= 70\nconst passing = scores;\ndocument.getElementById('out').textContent = 'Passing: ' + passing.join(', ');\n<\/script>", hint: "Replace `scores;` with `scores.filter(s => s >= 70);`.", check: (c) => /\.filter\s*\(/.test(c) && /70/.test(c) },
+        { id: "py-fn", cat: "Python", title: "Python Average Function", prompt: "Write a Python function def average(nums): that returns sum(nums) / len(nums).", starter: "# Write your Python function below:\ndef average(nums):\n    pass\n", hint: "Replace pass with: return sum(nums) / len(nums)", check: (c) => /def\s+average\s*\(/.test(c) && /return\s+sum\s*\(/.test(c) && /len\s*\(/.test(c) },
+        { id: "sql-join", cat: "SQL", title: "SQL SELECT & WHERE", prompt: "Write a SQL query using SELECT, FROM students, and WHERE score >= 80.", starter: "-- Query top students\nSELECT name, score\nFROM students\n-- Add WHERE clause\n;", hint: "Add: WHERE score >= 80 before the semicolon.", check: (c) => /select\s+/i.test(c) && /from\s+students/i.test(c) && /where\s+score\s*>=\s*80/i.test(c) },
+        { id: "sec-xss", cat: "Cybersecurity", title: "Prevent XSS with textContent", prompt: "Safely display untrusted user input using .textContent instead of .innerHTML.", starter: "<p id=\"comment\"></p>\n<script>\nconst userText = '<img src=x onerror=alert(1)>';\ndocument.getElementById('comment').innerHTML = userText;\n<\/script>", hint: "Change .innerHTML to .textContent.", check: (c) => /\.textContent\s*=/.test(c) && !/\.innerHTML\s*=/.test(c) }
+      ];
+      const cats = ["All", ...new Set(CHALLENGES.map((c) => c.cat))];
+      let activeCat = "All", current = CHALLENGES[0];
+      const tabsEl = document.getElementById("ch-tabs");
+      const listEl = document.getElementById("ch-list");
+      const codeEl = document.getElementById("ch-code");
+      const frameEl = document.getElementById("ch-frame");
+      const statusEl = document.getElementById("ch-status");
+
+      const loadChallenge = (ch) => {
+        current = ch;
+        document.getElementById("ch-cat").textContent = `${ch.cat.toUpperCase()} CHALLENGE`;
+        document.getElementById("ch-title").textContent = ch.title;
+        document.getElementById("ch-prompt").textContent = ch.prompt;
+        codeEl.value = ch.starter;
+        statusEl.textContent = "";
+        frameEl.srcdoc = ch.cat === "Python" || ch.cat === "SQL" ? `<pre style="font-family:monospace;padding:1rem">${ch.starter.replace(/</g, "&lt;")}</pre>` : ch.starter;
+      };
+
+      const render = () => {
+        tabsEl.replaceChildren(...cats.map((cat) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = `filter-button${activeCat === cat ? " is-active" : ""}`;
+          b.setAttribute("aria-pressed", String(activeCat === cat));
+          b.textContent = cat;
+          b.onclick = () => { activeCat = cat; render(); };
+          return b;
+        }));
+        const shown = CHALLENGES.filter((c) => activeCat === "All" || c.cat === activeCat);
+        listEl.replaceChildren(...shown.map((ch) => {
+          const card = document.createElement("article");
+          card.style.cssText = `border:1px solid ${ch.id === current.id ? "#17201d" : "#d4d4ca"};border-radius:12px;padding:1rem;background:#fff;cursor:pointer`;
+          const tag = document.createElement("span"); tag.className = "lesson-tag"; tag.textContent = ch.cat;
+          const h3 = document.createElement("h3"); h3.style.margin = ".4rem 0 .2rem"; h3.textContent = ch.title;
+          const p = document.createElement("p"); p.style.margin = "0"; p.textContent = ch.prompt;
+          card.append(tag, h3, p);
+          card.onclick = () => { loadChallenge(ch); render(); };
+          return card;
+        }));
+      };
+
+      document.getElementById("ch-run").onclick = () => {
+        const val = codeEl.value;
+        frameEl.srcdoc = current.cat === "Python" || current.cat === "SQL" ? `<pre style="font-family:monospace;padding:1rem">${val.replace(/</g, "&lt;")}</pre>` : val;
+        const ok = current.check(val);
+        statusEl.style.color = ok ? "#146c2e" : "#b84028";
+        statusEl.textContent = ok ? "✔ Challenge passed! Great job." : "Not quite yet — check the requirements or click Show hint.";
+      };
+      document.getElementById("ch-reset").onclick = () => loadChallenge(current);
+      document.getElementById("ch-hint").onclick = () => { statusEl.style.color = "#425de5"; statusEl.textContent = "Hint: " + current.hint; };
+
+      loadChallenge(current);
+      render();
+    })();
+  </script>
+</body>
+</html>

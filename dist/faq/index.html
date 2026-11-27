@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="theme-color" content="#f3f3ed"/>
+  <meta name="application-name" content="TECHS WEB DEV SCHOOL"/>
+  <meta name="author" content="Lenny Muriuki, Decan Konnect Technologies, Kenya"/>
+  <meta name="robots" content="index, follow"/>
+  <meta name="description" content="Frequently Asked Questions and Help Center for TechsWebDev School: courses, coding playground, certificates, streaks, and Pro access."/>
+  <title>FAQs &amp; Help Center | TechsWebDev</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+  <link rel="canonical" href="https://techswebdevs.decankonnect.co.ke/faq/"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/styles.css"/>
+  <meta property="og:site_name" content="TECHS WEB DEV SCHOOL"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:locale" content="en_KE"/>
+  <meta property="og:title" content="FAQs &amp; Help Center | TechsWebDev"/>
+  <meta property="og:description" content="Answers on courses, coding challenges, certificates, XP streaks, and support at TechsWebDev."/>
+  <meta property="og:url" content="https://techswebdevs.decankonnect.co.ke/faq/"/>
+  <meta property="og:image" content="https://techswebdevs.decankonnect.co.ke/og/default.png"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="FAQs &amp; Help Center | TechsWebDev"/>
+  <meta name="twitter:description" content="Answers on courses, coding challenges, certificates, XP streaks, and support at TechsWebDev."/>
+  <meta name="twitter:image" content="https://techswebdevs.decankonnect.co.ke/og/default.png"/>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are the core courses free?","acceptedAnswer":{"@type":"Answer","text":"Yes. HTML, CSS, JavaScript, Python, SQL, React, Node.js, Mobile, AI, Cloud, Data Science, and Cybersecurity lessons are free to start."}},{"@type":"Question","name":"How do certificates work?","acceptedAnswer":{"@type":"Answer","text":"Complete every lesson quiz in a course with at least 70% to become eligible for a verifiable course-completion certificate."}},{"@type":"Question","name":"How do I contact support?","acceptedAnswer":{"@type":"Answer","text":"Use our Contact page, email lennymuriuki7@gmail.com, or join the TechsWebDev WhatsApp study group."}}]}
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/public-config.js" defer></script>
+  <script src="/curriculum.js" defer></script>
+  <script src="/site-config.js" defer></script>
+  <script src="/icons.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body data-page="faq">
+  <header class="site-header app-header"></header>
+  <main class="inner-page">
+    <nav class="breadcrumbs" aria-label="Breadcrumb" style="font-size:.85rem;margin-bottom:.75rem"><a href="/">Home</a> / <span aria-current="page">FAQs &amp; Help Center</span></nav>
+    <section class="page-intro compact-intro">
+      <p class="eyebrow">HELP CENTER</p>
+      <h1>Frequently Asked Questions<span class="hero-period">.</span></h1>
+      <p>Search answers by topic, or reach out to our team if you still need a hand.</p>
+    </section>
+    <div class="lesson-controls" style="margin:1.25rem 0">
+      <div class="filter-list" id="faq-cats" role="group" aria-label="Filter FAQ topics"></div>
+      <label class="search-box"><span aria-hidden="true">⌕</span><span class="visually-hidden">Search FAQs</span><input id="faq-search" type="search" placeholder="Search questions…"/></label>
+    </div>
+    <section id="faq-list" style="display:grid;gap:.75rem;max-width:860px"></section>
+    <section style="margin-top:2rem;padding:1.25rem;border:1px solid #d6d6cc;border-radius:14px;background:#fafaf6;max-width:860px">
+      <h2 style="margin-top:0">Still need help?</h2>
+      <p>Contact Lenny Muriuki at <a href="mailto:lennymuriuki7@gmail.com">lennymuriuki7@gmail.com</a>, send a message on our <a href="/contact/">Contact page</a>, or join our <a href="https://chat.whatsapp.com/GEIVBf7Mx21EBqZn2FOaHF" target="_blank" rel="noopener noreferrer">WhatsApp study group ↗</a>.</p>
+    </section>
+  </main>
+  <footer class="site-footer app-footer"></footer>
+  <script>
+    (function () {
+      const FAQS = [
+        { cat: "Getting Started", q: "Are the core courses free?", a: "Yes. HTML, CSS, JavaScript, Python, SQL, React, Node.js, Flutter, AI, Cloud, Data Science, and Cybersecurity foundations are free to learn." },
+        { cat: "Getting Started", q: "Do I need prior coding experience?", a: "No. Start with HTML Foundations and follow our Career Learning Paths step by step." },
+        { cat: "Dashboard & XP", q: "How are XP points and daily streaks calculated?", a: "You earn 100 XP the first time you pass each lesson quiz (70%+). Streaks count Africa/Nairobi calendar days where you complete at least one lesson." },
+        { cat: "Dashboard & XP", q: "Where do admin messages appear?", a: "Personal messages sent by an instructor or admin appear directly in your Learner Portal under the Notifications (Inbox) tab." },
+        { cat: "Certificates", q: "How do I earn and verify a certificate?", a: "Pass every lesson quiz in a course. Once eligible, issue your certificate in the Certificates tab; anyone can verify its ID at /verify/CERT-ID/." },
+        { cat: "Technical", q: "Why does the Code Playground use a sandboxed preview?", a: "Code runs inside an isolated iframe with sandbox=\"allow-scripts\" so your experiments stay safe without accessing your account session." }
+      ];
+      let cat = "All", query = "";
+      const cats = ["All", ...new Set(FAQS.map((f) => f.cat))];
+      const catsEl = document.getElementById("faq-cats"), listEl = document.getElementById("faq-list"), searchEl = document.getElementById("faq-search");
+      const draw = () => {
+        catsEl.replaceChildren(...cats.map((c) => {
+          const b = document.createElement("button"); b.type = "button"; b.className = `filter-button${cat === c ? " is-active" : ""}`; b.setAttribute("aria-pressed", String(cat === c)); b.textContent = c; b.onclick = () => { cat = c; draw(); }; return b;
+        }));
+        const q = query.toLowerCase();
+        const items = FAQS.filter((f) => (cat === "All" || f.cat === cat) && (!q || `${f.q} ${f.a}`.toLowerCase().includes(q)));
+        listEl.replaceChildren(...(items.length ? items.map((f) => {
+          const det = document.createElement("details");
+          det.style.cssText = "border:1px solid #d6d6cc;border-radius:12px;padding:1rem;background:#fff";
+          const sum = document.createElement("summary"); sum.style.cssText = "font-weight:700;cursor:pointer"; sum.textContent = `[${f.cat}] ${f.q}`;
+          const p = document.createElement("p"); p.style.margin = ".65rem 0"; p.textContent = f.a;
+          const fb = document.createElement("div"); fb.style.cssText = "font-size:.82rem;color:#555;display:flex;gap:.5rem;align-items:center";
+          const lbl = document.createElement("span"); lbl.textContent = "Was this helpful?";
+          const yes = document.createElement("button"); yes.type = "button"; yes.className = "small-button"; yes.textContent = "Yes";
+          const no = document.createElement("button"); no.type = "button"; no.className = "small-button"; no.textContent = "No";
+          yes.onclick = () => { fb.textContent = "Thanks for the feedback!"; };
+          no.onclick = () => { fb.textContent = "Thanks — feel free to reach out on our Contact page."; };
+          fb.append(lbl, yes, no);
+          det.append(sum, p, fb);
+          return det;
+        }) : [document.createTextNode("No matching FAQ questions found.")]));
+      };
+      searchEl.oninput = () => { query = searchEl.value; draw(); };
+      draw();
+    })();
+  </script>
+</body>
+</html>
