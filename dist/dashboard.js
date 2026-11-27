@@ -15,6 +15,11 @@
     return el;
   };
 
+  const setChildren = (el, ...kids) => {
+    const clean = kids.flat(Infinity).filter((c) => c !== null && c !== undefined && c !== false);
+    el.replaceChildren(...clean);
+  };
+
   const NAV_GROUPS = [
     {
       label: "MAIN MENU",
@@ -122,9 +127,12 @@
     const hour = new Date().getHours();
     const greeting = hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
 
-    // Create shell
-    const portalRoot = $("div", { class: "lp-shell" });
-    document.body.append(portalRoot);
+    // Create or reuse shell
+    let portalRoot = document.querySelector(".lp-shell");
+    if (!portalRoot) {
+      portalRoot = $("div", { class: "lp-shell" });
+      document.body.append(portalRoot);
+    }
 
     let activeTab = new URLSearchParams(location.search).get("tab") || "Overview";
     const validTabs = new Set(NAV_GROUPS.flatMap((g) => g.items.map(([name]) => name)));
@@ -199,7 +207,7 @@
         )
       );
 
-      portalRoot.replaceChildren(
+      setChildren(portalRoot,
         side,
         $("div", { class: "lp-main" }, topbar, view),
         $("div", { class: "lp-scrim", onclick: () => document.body.classList.remove("lp-nav-open") }),
@@ -287,7 +295,7 @@
         $("button", { type: "button", class: "lp-btn ghost", onclick: () => { activeTab = "Notifications"; renderShell(); } }, "Open Inbox →")
       );
 
-      v.replaceChildren(
+      setChildren(v,
         referralError ? $("p", { style: "color:#c0452f;font-weight:600" }, `Invite note: ${referralError}`) : null,
         welcome,
         stats,
@@ -354,7 +362,7 @@
         ) : [$("div", { class: "lp-panel" }, $("p", {}, "No courses in this view yet."), $("button", { type: "button", class: "lp-btn", onclick: () => { activeTab = "Explore Courses"; renderShell(); } }, "Explore courses →"))]));
       };
       draw();
-      v.replaceChildren(tabsBar, list);
+      setChildren(v, tabsBar, list);
     };
 
     // 4. Code Playground
@@ -382,7 +390,7 @@
     renderTabContent["Assignments"] = (v) => {
       const pending = lessons.filter((l) => !completedSlugs.has(l.slug)).slice(0, 8);
       const done = lessons.filter((l) => completedSlugs.has(l.slug)).slice(0, 8);
-      v.replaceChildren(
+      setChildren(v,
         $("div", { class: "lp-panel" },
           $("h3", {}, "Pending lesson tasks & assignments"),
           $("p", {}, "Every lesson includes a practical hands-on task. Complete the lesson and pass its quiz to mark it done."),

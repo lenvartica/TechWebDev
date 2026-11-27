@@ -73,7 +73,7 @@
     cta ? cta.before(chip) : header.append(chip); header.append(panel);
   }
   function mountAccount() {
-    if (document.body.dataset.page !== "account") return; const main = document.querySelector("main"); if (!main || document.querySelector("#journey-card")) return;
+    if (document.body.dataset.page !== "account" || document.body.classList.contains("lp-active")) return; const main = document.querySelector("main"); if (!main || document.querySelector("#journey-card")) return;
     const sec = document.createElement("section"); sec.id = "journey-card"; sec.className = "journey-card"; sec.innerHTML = `<p class="eyebrow">YOUR JOURNEY</p><h2>Level, streak and badges<span class="hero-period">.</span></h2><div class="jp-inline">${panelHtml(stats())}</div>`; main.prepend(sec);
   }
   function refresh() { document.querySelectorAll(".journey-chip, .journey-panel").forEach((n) => n.remove()); mount(); const c = document.querySelector("#journey-card .jp-inline"); if (c) c.innerHTML = panelHtml(stats()); }
