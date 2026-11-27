@@ -1,0 +1,24 @@
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+/styles.css
+  Cache-Control: public, max-age=86400
+
+/og/*
+  Cache-Control: public, max-age=604800
+
+/admindecankonnect/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+
+/account/*
+  X-Robots-Tag: noindex, nofollow
+
+/login/*
+  X-Robots-Tag: noindex, nofollow
+
+/signup/*
+  X-Robots-Tag: noindex, nofollow

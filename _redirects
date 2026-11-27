@@ -1,0 +1,16 @@
+# Cloudflare Pages clean URLs and dynamic route fallbacks
+/blog/ /news.html 200
+/certificates/ /certificate.html 200
+/faq/ /faq.html 200
+/contact/ /contact.html 200
+/cookies/ /cookies.html 200
+/challenges/ /challenges.html 200
+/lessons/:slug/ /lesson.html 200
+/courses/:slug/ /courses.html 200
+/verify/:id/ /certificate.html 200
+/sitemap.xml /api/sitemap?type=index 200
+/sitemap-pages.xml /api/sitemap?type=pages 200
+/sitemap-courses.xml /api/sitemap?type=courses 200
+/sitemap-lessons.xml /api/sitemap?type=lessons 200
+/sitemap-articles.xml /api/sitemap?type=articles 200
+/robots.txt /api/robots 200
