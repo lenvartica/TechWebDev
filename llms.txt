@@ -1,0 +1,20 @@
+# TECHS WEB DEV SCHOOL (Decan Konnect Technologies)
+
+> A hands-on programming and technology school built in Kenya by Lenny Muriuki / Decan Konnect Technologies (https://www.decankonnect.co.ke/). Learn HTML, CSS, JavaScript, TypeScript, React, Python, Node.js, SQL, Flutter, AI Engineering, Cloud & DevOps, Data Science, and Cybersecurity.
+
+## Core Pages
+- [Home](https://techswebdevs.decankonnect.co.ke/): Overview of the school and featured lessons.
+- [Course Catalog & Learning Paths](https://techswebdevs.decankonnect.co.ke/courses/): All courses, career tracks, and structured lessons.
+- [Interactive Coding Challenges](https://techswebdevs.decankonnect.co.ke/challenges/): Hands-on HTML, CSS, JavaScript, Python, SQL, and Cybersecurity challenges.
+- [Code Playground](https://techswebdevs.decankonnect.co.ke/playground/): Live sandboxed HTML, CSS, JavaScript, and Python coding environment.
+- [Quick References](https://techswebdevs.decankonnect.co.ke/references/): Concise cheat sheets for HTML, CSS, JS, Python, SQL, and Git.
+- [PDF Library](https://techswebdevs.decankonnect.co.ke/library/): Free downloadable technology guides and courses.
+- [FAQs & Help Center](https://techswebdevs.decankonnect.co.ke/faq/): Common questions and troubleshooting.
+- [Contact Us](https://techswebdevs.decankonnect.co.ke/contact/): Direct support and inquiries.
+- [About](https://techswebdevs.decankonnect.co.ke/about/): About TechsWebDev and Decan Konnect Technologies.
+
+## Sitemaps
+- [Sitemap Index](https://techswebdevs.decankonnect.co.ke/sitemap.xml)
+- [Courses Sitemap](https://techswebdevs.decankonnect.co.ke/sitemap-courses.xml)
+- [Lessons Sitemap](https://techswebdevs.decankonnect.co.ke/sitemap-lessons.xml)
+- [Articles Sitemap](https://techswebdevs.decankonnect.co.ke/sitemap-articles.xml)

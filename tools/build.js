@@ -60,7 +60,16 @@ const COURSES = [
     example: "git checkout -b feat/cloudflare-deploy" },
   { slug: "data-science", title: "Data Science & Analytics", description: "Analyze data with Python, NumPy, Pandas DataFrames, visualization and statistical thinking.", category: "data", color: "violet", label: "DATA SCIENCE", level: "Beginner to intermediate", lessons: tech.dataSci,
     lessonNotes: "Clean your dataset first, compute summary statistics, and never confuse correlation with causation.",
-    example: "scores = [80, 90, 85]\nprint('Mean:', sum(scores) / len(scores))" }
+    example: "scores = [80, 90, 85]\nprint('Mean:', sum(scores) / len(scores))" },
+  { slug: "php-backend", title: "PHP & Server-Side Web", description: "Build server-rendered web backends with PHP syntax, form sanitization, sessions and PDO prepared statements.", category: "backend", color: "sky", label: "PHP", level: "Beginner to intermediate", lessons: tech.phpBackend,
+    lessonNotes: "PHP powers millions of websites. Escape HTML output with htmlspecialchars() and always use PDO prepared statements for SQL.",
+    example: "<?php echo htmlspecialchars('Hello TechsWebDev', ENT_QUOTES, 'UTF-8'); ?>" },
+  { slug: "nextjs-fullstack", title: "Next.js Full-Stack", description: "Build full-stack React apps with the Next.js App Router, Server Components, Route Handlers and SEO metadata.", category: "frontend", color: "lime", label: "NEXT.JS", level: "Intermediate", lessons: tech.nextjsFullstack,
+    lessonNotes: "Keep components on the server by default, export metadata on every route, and validate Route Handler inputs.",
+    example: "export const metadata = { title: 'TechsWebDev' };" },
+  { slug: "tailwind-ui", title: "Tailwind CSS & UI Systems", description: "Design fast, responsive interfaces using Tailwind CSS utility classes, mobile-first grids and accessible states.", category: "css", color: "teal", label: "TAILWIND", level: "Beginner to intermediate", lessons: tech.tailwindUi,
+    lessonNotes: "Use mobile-first breakpoints (md:, lg:) and extract reusable components when patterns repeat.",
+    example: "<div class=\"grid grid-cols-1 md:grid-cols-3 gap-6\"></div>" }
 ];
 
 const content = {};

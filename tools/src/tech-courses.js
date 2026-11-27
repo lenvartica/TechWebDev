@@ -159,4 +159,53 @@ const dataSci = [
     'python')
 ];
 
-module.exports = { py, reactTs, nodeApis, mobile, aiEng, cloudDevops, dataSci };
+const phpBackend = [
+  L('php-syntax-forms', 'PHP syntax, variables and form handling', 22, 'BEGINNER', 'Write server-side PHP scripts and safely handle form submissions.', 'Write a PHP snippet that sanitizes a submitted username with htmlspecialchars.',
+    'PHP runs on the server and generates HTML or JSON responses. Variables start with $, strings concatenate with ., and associative arrays store key-value pairs. Always escape user-supplied text with htmlspecialchars($input, ENT_QUOTES, "UTF-8") before echoing it into HTML to prevent XSS.',
+    '<?php\n$name = htmlspecialchars($_POST["name"] ?? "Guest", ENT_QUOTES, "UTF-8");\necho "Welcome, " . $name;\n?>',
+    ['PHP variables start with $.', 'Always escape output with htmlspecialchars().', 'Validate $_POST data on the server.'],
+    ['Echoing raw $_GET or $_POST directly into HTML.', 'Using string concatenation in SQL instead of PDO prepared statements.'],
+    [['PHP Manual', 'https://www.php.net/manual/en/getting-started.php'], ['W3Schools: PHP Tutorial', 'w3:php/default.asp']],
+    [Q('What symbol starts every PHP variable?', '$', '@', '#'), Q('Which function prevents XSS when outputting user text in PHP?', 'htmlspecialchars()', 'echo_raw()', 'strlen()'), Q('How do you concatenate strings in PHP?', 'With a dot .', 'With &', 'With ->')],
+    'text'),
+  L('php-pdo-sessions', 'PHP sessions, OOP and PDO database queries', 26, 'INTERMEDIATE', 'Use PHP sessions for login state and PDO prepared statements for SQL.', 'Write a PDO prepared statement to look up a user by email.',
+    'Sessions ($_SESSION) let PHP remember a signed-in user across requests—always call session_start() and regenerate the session ID on login. For databases, use PDO with prepared statements (:email placeholders) so user input can never alter the SQL query.',
+    '<?php\n$stmt = $pdo->prepare("SELECT id, display_name FROM profiles WHERE id = :id");\n$stmt->execute(["id" => $userId]);\n$user = $stmt->fetch();\n?>',
+    ['Use PDO prepared statements for all database queries.', 'Call session_regenerate_id(true) after login.', 'Store password hashes with password_hash() and verify with password_verify().'],
+    ['Using deprecated mysql_* functions.', 'Storing plain-text passwords in the database.'],
+    [['PHP PDO Manual', 'https://www.php.net/manual/en/book.pdo.php'], ['OWASP PHP Security', 'https://cheatsheetseries.owasp.org/cheatsheets/PHP_Configuration_Cheat_Sheet.html']],
+    [Q('Why use PDO prepared statements?', 'They prevent SQL injection', 'They style HTML tables', 'They compress images'), Q('Which PHP function securely hashes passwords?', 'password_hash()', 'md5()', 'base64_encode()'), Q('What array holds PHP session data?', '$_SESSION', '$_COOKIE_ONLY', '$_HTML')],
+    'text')
+];
+
+const nextjsFullstack = [
+  L('next-app-router', 'Next.js App Router, layouts and server components', 26, 'INTERMEDIATE', 'Organize pages with the Next.js App Router, shared layouts and server components.', 'Map out app/layout.tsx and app/courses/page.tsx in a Next.js project.',
+    'In the Next.js App Router, folders inside app/ define routes: app/page.tsx is /, and app/courses/page.tsx is /courses. Components are Server Components by default, meaning they run on the server and ship zero extra client JavaScript unless you add "use client" at the top.',
+    '// app/courses/page.tsx (Server Component)\nexport default function CoursesPage() {\n  return <main><h1>All Courses</h1></main>;\n}',
+    ['Folder names inside app/ map directly to URL routes.', 'Server Components keep client bundles small.', 'Use "use client" only for interactive state or browser APIs.'],
+    ['Adding "use client" to every file unnecessarily.', 'Exposing server-only environment variables with NEXT_PUBLIC_.'],
+    [['Next.js App Router Docs', 'https://nextjs.org/docs/app'], ['React Server Components', 'https://react.dev/reference/rsc/server-components']],
+    [Q('Where do routes live in the Next.js App Router?', 'Inside the app/ directory', 'Inside styles/', 'Inside public/only'), Q('Are App Router components Server or Client by default?', 'Server Components', 'Client Components', 'Web Workers'), Q('Which directive marks a Client Component?', '"use client"', '"use browser"', '"client-only"')],
+    'js'),
+  L('next-api-deploy', 'Next.js Route Handlers, SEO metadata and deployment', 25, 'INTERMEDIATE', 'Create API Route Handlers, export dynamic SEO metadata and deploy.', 'Export a Next.js metadata object with title and description.',
+    'Next.js lets you export a static metadata object or async generateMetadata() function from any page.tsx to set unique <title>, <meta name="description">, and Open Graph tags. Route Handlers (app/api/*/route.ts) handle POST/GET API requests cleanly.',
+    'export const metadata = {\n  title: "Courses | TECHS WEB DEV SCHOOL",\n  description: "Explore web, mobile, AI, and cybersecurity courses."\n};',
+    ['Export metadata on every route for unique SEO titles.', 'Keep secrets out of NEXT_PUBLIC_ variables.', 'Validate request bodies in every Route Handler.'],
+    ['Forgetting to handle non-200 error responses in Route Handlers.', 'Leaving default starter metadata on production pages.'],
+    [['Next.js Metadata Docs', 'https://nextjs.org/docs/app/building-your-application/optimizing/metadata'], ['Next.js Route Handlers', 'https://nextjs.org/docs/app/building-your-application/routing/route-handlers']],
+    [Q('How do you set page title and description in Next.js App Router?', 'Export a metadata object or generateMetadata()', 'Edit node_modules', 'Use inline <font> tags'), Q('Which prefix exposes an env var to the browser?', 'NEXT_PUBLIC_', 'SECRET_', 'PRIVATE_'), Q('Where do API endpoints live in App Router?', 'app/api/*/route.ts', 'public/api.html', 'styles/api.css')],
+    'js')
+];
+
+const tailwindUi = [
+  L('tw-utility-responsive', 'Tailwind CSS utility classes and responsive design', 22, 'BEGINNER', 'Style layouts rapidly with Tailwind utility classes and mobile-first breakpoints.', 'Build a responsive 3-column card grid using Tailwind grid and md:/lg: prefixes.',
+    'Tailwind CSS provides small, composable utility classes like p-6 (padding), rounded-xl (border radius), bg-slate-900, and text-lime-300. Breakpoints are mobile-first: grid-cols-1 applies on phones, md:grid-cols-2 on tablets, and lg:grid-cols-3 on desktops.',
+    '<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 p-6">\n  <article class="rounded-xl border p-5 bg-white shadow-sm">Card 1</article>\n  <article class="rounded-xl border p-5 bg-white shadow-sm">Card 2</article>\n</section>',
+    ['Mobile-first prefixes (sm:, md:, lg:) scale layouts cleanly.', 'Utility classes eliminate dead CSS in production builds.', 'Use focus-visible:ring for accessible keyboard focus states.'],
+    ['Writing huge unreadable class strings instead of extracting reusable components.', 'Ignoring color contrast when picking utility shades.'],
+    [['Tailwind CSS Docs', 'https://tailwindcss.com/docs/utility-first'], ['Tailwind Responsive Design', 'https://tailwindcss.com/docs/responsive-design']],
+    [Q('Are Tailwind breakpoints mobile-first or desktop-first?', 'Mobile-first', 'Desktop-first', 'Print-only'), Q('What does gap-6 control in a grid or flex container?', 'Spacing between child items', 'Font size', 'Border width'), Q('Which prefix styles hover states in Tailwind?', 'hover:', 'onhover:', 'mouse:')],
+    'html')
+];
+
+module.exports = { py, reactTs, nodeApis, mobile, aiEng, cloudDevops, dataSci, phpBackend, nextjsFullstack, tailwindUi };

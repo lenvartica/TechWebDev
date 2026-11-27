@@ -70,9 +70,17 @@ module.exports = async function pageHandler(request, response) {
     const canonical = `${origin}/courses/${course.slug}/`;
     const title = `${course.title} | Course Syllabus | TECHS WEB DEV SCHOOL`;
     const description = `${course.description} ${list.length} lessons with practice tasks and quizzes.`;
-    const jsonLd = { "@context": "https://schema.org", "@type": "Course", name: course.title, description: course.description, url: canonical, provider: { "@type": "Organization", name: "TECHS WEB DEV SCHOOL", sameAs: origin }, hasCourseInstance: undefined };
-    delete jsonLd.hasCourseInstance;
-    const body = `<nav aria-label="Breadcrumb"><a href="/courses/">Courses</a></nav><section class="page-intro"><h1>${escapeHtml(course.title)}</h1><p>${escapeHtml(course.description)}</p></section><ol>${list.map((l) => `<li><a href="/lessons/${l.slug}/">${escapeHtml(l.title)}</a> — ${escapeHtml(l.level)}, ${Number(l.duration) || 0} min</li>`).join("")}</ol>`;
+    const jsonLd = {
+      "@context": "https://schema.org",
+      "@graph": [
+        { "@type": "Course", name: course.title, description: course.description, url: canonical, provider: { "@type": "Organization", name: "TECHS WEB DEV SCHOOL", sameAs: "https://www.decankonnect.co.ke/" } },
+        { "@type": "BreadcrumbList", itemListElement: [["Home", `${origin}/`], ["Courses", `${origin}/courses/`], [course.title, canonical]].map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })) }
+      ]
+    };
+    const first = list[0];
+    const notesBlock = course.lessonNotes ? `<section style="margin:1.5rem 0;padding:1.25rem;border:1px solid #d6d6cc;border-radius:14px;background:#fafaf6"><h2 style="margin-top:0">Course overview</h2><p>${escapeHtml(course.lessonNotes)}</p>${course.example ? `<pre class="code-static"><code>${escapeHtml(course.example)}</code></pre>` : ""}</section>` : "";
+    const lessonCards = list.map((l, idx) => `<li style="list-style:none;margin:0"><a href="/lessons/${l.slug}/" style="display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 1.15rem;border:1px solid #d6d6cc;border-radius:12px;background:#fff;text-decoration:none;color:inherit"><div style="min-width:0"><strong style="display:block;font-size:1.05rem">${idx + 1}. ${escapeHtml(l.title)}</strong><span style="display:block;color:#5f675e;font-size:.9rem;margin-top:.2rem">${escapeHtml(l.description)}</span><small style="display:inline-block;margin-top:.35rem;color:#425de5;font-family:var(--mono)">${escapeHtml(l.level)} · ${Number(l.duration) || 15} MIN</small></div><span class="button button-lime" style="flex-shrink:0;min-height:38px">Start ↗</span></a></li>`).join("");
+    const body = `<nav aria-label="Breadcrumb" style="font-size:.88rem;margin-bottom:.75rem"><a href="/">Home</a> / <a href="/courses/">Courses</a> / <span aria-current="page">${escapeHtml(course.title)}</span></nav><section class="page-intro"><h1>${escapeHtml(course.title)}<span class="hero-period">.</span></h1><p>${escapeHtml(course.description)}</p><div style="display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1rem">${first ? `<a class="button button-lime" href="/lessons/${first.slug}/">Start first lesson ↗</a>` : ""}<a class="small-button" href="/courses/">All courses</a><a class="small-button" href="/challenges/">Coding challenges</a></div></section>${notesBlock}<section aria-labelledby="syllabus-heading"><h2 id="syllabus-heading">Course lessons (${list.length})</h2><ol style="display:grid;gap:.75rem;padding:0;margin:1rem 0">${lessonCards}</ol></section>`;
     return response.status(200).send(shell("courses.html", { title, description, canonical, jsonLd, body, image: ogFor(origin, course.slug) }));
   }
   return notFound(response);

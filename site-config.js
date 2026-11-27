@@ -24,6 +24,35 @@
     document.body.prepend(el("div", { class: "twd-maint", role: "status", text: m.message || "We are doing some maintenance. Some features may be unavailable for a while." }));
   }
 
+  // Build an inline SVG icon node for a social platform
+  const socialSvgNode = (platform) => {
+    const icons = window.TWD_ICONS && window.TWD_ICONS.SOCIAL;
+    if (!icons) return null;
+    const inner = icons[platform] || icons.website;
+    if (!inner) return null;
+    const wrap = el("span", {});
+    wrap.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${inner}</svg>`;
+    return wrap.firstChild;
+  };
+
+  // Best-effort guess of platform from label/url (for old-format socials without .platform)
+  const guessPlat = (label, url) => {
+    const t = ((label || "") + " " + (url || "")).toLowerCase();
+    if (/whatsapp|wa\.me|chat\.whatsapp/.test(t)) return "whatsapp";
+    if (/youtube|youtu\.be/.test(t)) return "youtube";
+    if (/twitter|x\.com/.test(t)) return "x";
+    if (/facebook|fb\.com/.test(t)) return "facebook";
+    if (/instagram/.test(t)) return "instagram";
+    if (/linkedin/.test(t)) return "linkedin";
+    if (/github/.test(t)) return "github";
+    if (/telegram|t\.me/.test(t)) return "telegram";
+    if (/tiktok/.test(t)) return "tiktok";
+    if (/discord/.test(t)) return "discord";
+    if (/mailto:/.test(t)) return "email";
+    if (/tel:/.test(t)) return "phone";
+    return "website";
+  };
+
   function footer() {
     const f = document.querySelector(".app-footer"); if (!f || f.querySelector(".twd-footer-extra")) return;
     const cfg = data.settings.footer || {}; const links = (cfg.links || []).filter((l) => safeUrl(l.url)); const socials = (cfg.socials || []).filter((l) => safeUrl(l.url));
@@ -32,7 +61,21 @@
     const box = el("div", { class: "twd-footer-extra" });
     if (cfg.text) box.append(el("p", { text: cfg.text }));
     if (links.length || pages.length) box.append(el("nav", { "aria-label": "More links" }, [...links, ...pages].map((l) => a(l.label, l.url))));
-    if (socials.length) box.append(el("div", { class: "twd-socials", "aria-label": "Follow us" }, socials.map((l) => a(l.label, l.url, "chip"))));
+    if (socials.length) {
+      const socialNav = el("nav", { class: "twd-socials", "aria-label": "Follow us" });
+      socials.forEach((s) => {
+        const platform = s.platform || guessPlat(s.label, s.url);
+        const link = document.createElement("a");
+        link.href = s.url;
+        link.className = "twd-social-link";
+        if (/^https:/i.test(s.url)) { link.target = "_blank"; link.rel = "noopener noreferrer"; }
+        const ico = socialSvgNode(platform);
+        if (ico) link.appendChild(ico);
+        link.appendChild(document.createTextNode(s.label || platform));
+        socialNav.appendChild(link);
+      });
+      box.append(socialNav);
+    }
     f.append(box);
   }
 

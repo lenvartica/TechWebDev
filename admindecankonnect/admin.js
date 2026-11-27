@@ -253,21 +253,96 @@
     v.replaceChildren($("p", {}, "Create pages such as FAQ, Contact, Scholarships or Community Rules. Published pages get their own link preview automatically."), list, editor); say("");
   });
 
+  // ---- Social links editor: platform dropdown + URL per row, with live SVG preview ----
+  const SOCIAL_PLATFORMS = [
+    ["whatsapp", "WhatsApp"],
+    ["youtube", "YouTube"],
+    ["x", "X (Twitter)"],
+    ["facebook", "Facebook"],
+    ["instagram", "Instagram"],
+    ["linkedin", "LinkedIn"],
+    ["github", "GitHub"],
+    ["telegram", "Telegram"],
+    ["tiktok", "TikTok"],
+    ["discord", "Discord"],
+    ["email", "Email"],
+    ["phone", "Phone"],
+    ["website", "Website"]
+  ];
+  const socialIcon = (platform) => {
+    const icons = window.TWD_ICONS && window.TWD_ICONS.SOCIAL;
+    if (!icons || !icons[platform]) return "";
+    return `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[platform]}</svg>`;
+  };
+
+  const socialEditor = (existingSocials) => {
+    const rows = [];
+    const container = $("div", { class: "social-rows" });
+
+    const addRow = (platform = "", label = "", url = "") => {
+      const platSel = $("select", { "aria-label": "Platform" }, SOCIAL_PLATFORMS.map(([val, lbl]) => $("option", { value: val }, lbl)));
+      platSel.value = platform || "whatsapp";
+      const preview = $("span", { class: "social-preview" });
+      const updatePreview = () => { preview.innerHTML = socialIcon(platSel.value); };
+      platSel.onchange = updatePreview;
+      updatePreview();
+      const labelIn = $("input", { type: "text", maxlength: "60", placeholder: "Display label", value: label || "" });
+      const urlIn = $("input", { type: "text", maxlength: "500", placeholder: "https://… or mailto: or tel:", value: url || "" });
+      const removeBtn = $("button", { type: "button", class: "danger", style: "padding:.35rem .6rem;font-size:.8rem", onclick: () => { const idx = rows.indexOf(row); if (idx > -1) rows.splice(idx, 1); row.remove(); } }, "✕");
+      const row = $("div", { class: "social-row", style: "display:grid;grid-template-columns:28px 130px 1fr 1fr auto;gap:.5rem;align-items:center;margin-bottom:.5rem" }, preview, platSel, labelIn, urlIn, removeBtn);
+      row._data = () => ({ platform: platSel.value, label: labelIn.value.trim(), url: urlIn.value.trim() });
+      rows.push(row);
+      container.append(row);
+    };
+
+    // Seed from existing socials
+    (existingSocials || []).forEach(s => {
+      const plat = s.platform || guessPlat(s.label, s.url);
+      addRow(plat, s.label, s.url);
+    });
+
+    const addBtn = $("button", { type: "button", class: "ghost", style: "margin-top:.4rem", onclick: () => addRow() }, "+ Add social link");
+    const wrap = $("div", {}, $("label", {}, "Social & contact links"), $("small", {}, "Pick a platform, enter a label and URL. These show with SVG icons in the footer."), container, addBtn);
+    wrap.getData = () => rows.map(r => r._data()).filter(d => d.url);
+    return wrap;
+  };
+
+  // Best-effort guess of platform from label/url for migrating old data
+  const guessPlat = (label, url) => {
+    const t = ((label || "") + " " + (url || "")).toLowerCase();
+    if (/whatsapp|wa\.me|chat\.whatsapp/.test(t)) return "whatsapp";
+    if (/youtube|youtu\.be/.test(t)) return "youtube";
+    if (/twitter|x\.com/.test(t)) return "x";
+    if (/facebook|fb\.com/.test(t)) return "facebook";
+    if (/instagram/.test(t)) return "instagram";
+    if (/linkedin/.test(t)) return "linkedin";
+    if (/github/.test(t)) return "github";
+    if (/telegram|t\.me/.test(t)) return "telegram";
+    if (/tiktok/.test(t)) return "tiktok";
+    if (/discord/.test(t)) return "discord";
+    if (/mailto:/.test(t)) return "email";
+    if (/tel:/.test(t)) return "phone";
+    return "website";
+  };
+
   tabs["Site settings"] = (v) => run(async () => {
     const { settings } = await call("settings.get"); const g = settings.general || {}, ft = settings.footer || {}, se = settings.seo || {}, ce = settings.certificate || {};
     const save = (key, value) => run(async () => { await call("settings.save", { key, value }); say("Saved. Visitors see changes within about a minute."); });
     const A = {}, B = {}, C = {}, D = {};
-    A.maint = check(g.maintenance && g.maintenance.on); const ftLinks = $("textarea", { rows: "4", placeholder: "Label | https://… (one per line)" }); ftLinks.value = lines(ft.links); const soc = $("textarea", { rows: "4", placeholder: "YouTube | https://youtube.com/@you" }); soc.value = lines(ft.socials);
+    A.maint = check(g.maintenance && g.maintenance.on); const ftLinks = $("textarea", { rows: "4", placeholder: "Label | https://… (one per line)" }); ftLinks.value = lines(ft.links);
     const ftText = $("textarea", { rows: "2", maxlength: "300" }); ftText.value = ft.text || ""; const kw = $("textarea", { rows: "2" }); kw.value = se.keywords || "";
     D.show = check(ce.show_signatures !== false);
+
+    const socEdit = socialEditor(ft.socials);
+
     const prev = $("div", { class: "og-preview" }); const paint = () => { prev.replaceChildren($("img", { src: C.img.value || "/og/default.png", alt: "Link preview image", onerror: function () { this.src = "/og/default.png"; } }), $("div", {}, $("small", {}, location.host), $("strong", {}, (g.site_name || "TECHS WEB DEV SCHOOL")), $("span", {}, C.desc.value || "Your description appears here when the link is shared."))); };
     C.img = $("input", { value: se.og_image_url || "", placeholder: "https://… 1200×630 image" }); C.desc = $("input", { maxlength: "200", value: se.description || "" }); C.tw = $("input", { value: se.twitter_handle || "", placeholder: "@yourhandle" }); C.img.oninput = C.desc.oninput = paint; paint();
     v.replaceChildren(
       $("div", { class: "panel" }, $("h2", {}, "General & maintenance"), ...field(A, "site_name", "Site name", $("input", { maxlength: "60", value: g.site_name || "" })), ...field(A, "tagline", "Tagline", $("input", { maxlength: "140", value: g.tagline || "" })), ...field(A, "contact_email", "Contact email", $("input", { value: g.contact_email || "" })),
         $("label", {}, A.maint, " Show a maintenance banner on every page"), ...field(A, "mm", "Banner message", $("input", { maxlength: "300", value: (g.maintenance && g.maintenance.message) || "" })),
         $("p", {}, $("button", { type: "button", onclick: () => save("general", { site_name: A.site_name.value, tagline: A.tagline.value, contact_email: A.contact_email.value, maintenance: { on: A.maint.checked, message: A.mm.value } }) }, "Save general"))),
-      $("div", { class: "panel" }, $("h2", {}, "Footer & social links"), $("label", {}, "Footer message"), ftText, $("label", {}, "Footer links"), ftLinks, $("label", {}, "Social links"), soc,
-        $("p", {}, $("button", { type: "button", onclick: () => save("footer", { text: ftText.value, links: parseLines(ftLinks.value), socials: parseLines(soc.value) }) }, "Save footer"))),
+      $("div", { class: "panel" }, $("h2", {}, "Footer & social links"), $("label", {}, "Footer message"), ftText, $("label", {}, "Footer links (extra pages)"), ftLinks, socEdit,
+        $("p", {}, $("button", { type: "button", onclick: () => save("footer", { text: ftText.value, links: parseLines(ftLinks.value), socials: socEdit.getData() }) }, "Save footer"))),
       $("div", { class: "panel" }, $("h2", {}, "Link previews (WhatsApp, Facebook, X, LinkedIn, Telegram)"), $("p", {}, "Every page already ships preview tags with a generated 1200×630 image. Course and lesson links use their course image. Set a default description and optional image URL here, and a handle for X/Twitter cards."),
         $("label", {}, "Default description"), C.desc, $("label", {}, "Custom preview image URL (optional)"), C.img, $("label", {}, "X / Twitter handle"), C.tw, $("label", {}, "Keywords"), kw, $("label", {}, "Preview"), prev,
         $("p", {}, $("button", { type: "button", onclick: () => save("seo", { description: C.desc.value, og_image_url: C.img.value, twitter_handle: C.tw.value, keywords: kw.value }) }, "Save previews"), " ", $("a", { href: "https://developers.facebook.com/tools/debug/", target: "_blank", rel: "noopener" }, "Refresh a link on Facebook ↗"))),
