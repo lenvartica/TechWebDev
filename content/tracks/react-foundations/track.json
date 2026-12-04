@@ -1,0 +1,11 @@
+{
+  "id": "track-react-foundations",
+  "slug": "react-foundations",
+  "title": "React Foundations",
+  "subtitle": "Build your first component-driven interfaces",
+  "description": "A free, practical introduction to React components, JSX, and reusable UI.",
+  "category": "Frontend",
+  "is_premium": false,
+  "price_kes": 0,
+  "sort_order": 1
+}

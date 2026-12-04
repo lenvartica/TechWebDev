@@ -18,6 +18,7 @@ import { onRequest as verify } from "../functions/verify/[id].js";
 import { onRequest as robots } from "../functions/robots.txt.js";
 import { onRequest as sitemap } from "../functions/sitemap.xml.js";
 import { redirectLesson } from "../functions/_shared/lesson-redirect.js";
+import learningApi from "../src/index.ts";
 
 const exact = { "/api/admin": admin, "/api/tutor": tutor, "/api/news": news, "/api/site": site, "/api/delete-account": del, "/robots.txt": robots, "/sitemap.xml": sitemap,
   "/lesson": redirectLesson, "/lesson.html": redirectLesson, "/blog": blogList, "/articles": artList };
@@ -35,6 +36,10 @@ async function route(context) {
 
 export default {
   fetch(request, env, ctx) {
+    const pathname = new URL(request.url).pathname;
+    if (pathname === "/api/v2" || pathname.startsWith("/api/v2/")) {
+      return learningApi.fetch(request, env, ctx);
+    }
     const context = { request, env, waitUntil: (p) => ctx.waitUntil(p), params: {} };
     context.next = () => route(context);
     return middleware(context);

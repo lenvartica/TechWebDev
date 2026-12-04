@@ -1,0 +1,30 @@
+name = "techwebdev"
+main = "worker/index.js"
+compatibility_date = "2025-09-01"
+keep_vars = true
+
+[build]
+command = "node tools/cf-build.js"
+
+[vars]
+PUBLIC_SITE_URL = "https://techswebdevs.decankonnect.co.ke"
+SUPABASE_URL = "https://rieglkrqmtoutxhgcaaz.supabase.co"
+SUPABASE_ANON_KEY = "sb_publishable_sl1IsgSpLlxbCnuZtGItuQ_ZsptVUKL"
+LEARNING_API_ORIGIN = "https://techswebdevs.decankonnect.co.ke"
+PAYMENTS_MOCK_MODE = "false"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "techwebdev-learning"
+database_id = "00000000-0000-0000-0000-000000000000" # Replace with the ID from `wrangler d1 create`.
+
+[[r2_buckets]]
+binding = "BOOKS_BUCKET"
+bucket_name = "techwebdev-books"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+html_handling = "auto-trailing-slash"
+not_found_handling = "404-page"
+run_worker_first = ["/api/*", "/lessons/*", "/courses/*", "/p/*", "/blog", "/blog/*", "/articles", "/articles/*", "/verify/*", "/i/*", "/invite=*", "/sitemap.xml", "/sitemap-*", "/robots.txt", "/lesson", "/lesson.html", "/google*"]

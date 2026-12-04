@@ -10,7 +10,22 @@
   "vars": {
     "PUBLIC_SITE_URL": "https://techswebdevs.decankonnect.co.ke",
     "SUPABASE_URL": "https://rieglkrqmtoutxhgcaaz.supabase.co",
-    "SUPABASE_ANON_KEY": "sb_publishable_sl1IsgSpLlxbCnuZtGItuQ_ZsptVUKL"
+    "SUPABASE_ANON_KEY": "sb_publishable_sl1IsgSpLlxbCnuZtGItuQ_ZsptVUKL",
+    "LEARNING_API_ORIGIN": "https://techswebdevs.decankonnect.co.ke",
+    "PAYMENTS_MOCK_MODE": "false"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "techwebdev-learning",
+      "database_id": "00000000-0000-0000-0000-000000000000"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "BOOKS_BUCKET",
+      "bucket_name": "techwebdev-books"
+    }
   },
   "assets": {
     "directory": "./dist",
